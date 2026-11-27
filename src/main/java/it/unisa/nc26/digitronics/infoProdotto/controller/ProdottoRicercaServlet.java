@@ -63,7 +63,32 @@ public class ProdottoRicercaServlet extends HttpServlet {
             throw new ServletException("Errore nella ricerca dei prodotti", e);
         }
 
-        // Convertire la lista di prodotti in formato JSON
+        // Rispondere con i risultati in formato JSON
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(risultatiInJson(risultati));
+    }
+
+    /**
+     * Gestisce le richieste HTTP POST inoltrandole al metodo doGet.
+     *
+     * @param request  l'oggetto HttpServletRequest contenente i dettagli della richiesta.
+     * @param response l'oggetto HttpServletResponse per inviare la risposta.
+     * @throws ServletException in caso di errore nella gestione della richiesta.
+     * @throws IOException      in caso di errore di input/output.
+     */
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        doGet(request, response);
+    }
+
+    /**
+     * Converte i prodotti trovati nell'array JSON restituito alla barra di ricerca.
+     *
+     * @param risultati i prodotti trovati dalla ricerca
+     * @return l'array JSON dei prodotti, come stringa
+     */
+    static String risultatiInJson(List<Prodotto> risultati) {
         JSONArray jsonRisultati = new JSONArray();
         for (Prodotto prodotto : risultati) {
             JSONObject prodottoJson = new JSONObject();
@@ -78,23 +103,6 @@ public class ProdottoRicercaServlet extends HttpServlet {
 
             jsonRisultati.add(prodottoJson);
         }
-
-        // Rispondere con i risultati in formato JSON
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(jsonRisultati.toJSONString());
-    }
-
-    /**
-     * Gestisce le richieste HTTP POST inoltrandole al metodo doGet.
-     *
-     * @param request  l'oggetto HttpServletRequest contenente i dettagli della richiesta.
-     * @param response l'oggetto HttpServletResponse per inviare la risposta.
-     * @throws ServletException in caso di errore nella gestione della richiesta.
-     * @throws IOException      in caso di errore di input/output.
-     */
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        doGet(request, response);
+        return jsonRisultati.toJSONString();
     }
 }
