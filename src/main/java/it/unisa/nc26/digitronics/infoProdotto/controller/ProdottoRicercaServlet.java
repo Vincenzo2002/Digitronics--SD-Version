@@ -8,11 +8,12 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
-
+import com.fasterxml.jackson.core.JsonFactory;
+import com.fasterxml.jackson.core.JsonGenerator;
 
 import java.io.IOException;
+import java.io.StringWriter;
+import java.io.UncheckedIOException;
 import java.util.List;
 
 /**
@@ -21,6 +22,12 @@ import java.util.List;
  */
 @WebServlet("/search")
 public class ProdottoRicercaServlet extends HttpServlet {
+
+    /**
+     * Fabbrica dei generatori JSON di Jackson: è thread-safe e costosa da creare,
+     * quindi viene condivisa da tutte le richieste.
+     */
+    private static final JsonFactory JSON_FACTORY = new JsonFactory();
 
     /**
      * Servizio per la gestione delle informazioni sui prodotti.
@@ -85,24 +92,34 @@ public class ProdottoRicercaServlet extends HttpServlet {
     /**
      * Converte i prodotti trovati nell'array JSON restituito alla barra di ricerca.
      *
+     * <p>Il JSON viene scritto in streaming con Jackson, senza creare una mappa intermedia
+     * per ogni prodotto: la conversione viene eseguita a ogni carattere digitato nella barra
+     * di ricerca ed è risultata la parte più costosa della ricerca (vedi i microbenchmark).</p>
+     *
      * @param risultati i prodotti trovati dalla ricerca
      * @return l'array JSON dei prodotti, come stringa
      */
     static String risultatiInJson(List<Prodotto> risultati) {
-        JSONArray jsonRisultati = new JSONArray();
-        for (Prodotto prodotto : risultati) {
-            JSONObject prodottoJson = new JSONObject();
-            prodottoJson.put("idProdotto", prodotto.getIdProdotto());
-            prodottoJson.put("nome", prodotto.getNome());
-            prodottoJson.put("descrizione", prodotto.getDescrizione());
-            prodottoJson.put("prezzo", prodotto.getPrezzo());
-            prodottoJson.put("vetrina", prodotto.isVetrina());
-            prodottoJson.put("immagine", prodotto.getImmagine());
-            prodottoJson.put("quantita", prodotto.getQuantità());
-            prodottoJson.put("nomecategoria", prodotto.getNomeCategoria());
-
-            jsonRisultati.add(prodottoJson);
+        StringWriter json = new StringWriter();
+        try (JsonGenerator generatore = JSON_FACTORY.createGenerator(json)) {
+            generatore.writeStartArray();
+            for (Prodotto prodotto : risultati) {
+                generatore.writeStartObject();
+                generatore.writeNumberField("idProdotto", prodotto.getIdProdotto());
+                generatore.writeStringField("nome", prodotto.getNome());
+                generatore.writeStringField("descrizione", prodotto.getDescrizione());
+                generatore.writeNumberField("prezzo", prodotto.getPrezzo());
+                generatore.writeBooleanField("vetrina", prodotto.isVetrina());
+                generatore.writeStringField("immagine", prodotto.getImmagine());
+                generatore.writeNumberField("quantita", prodotto.getQuantità());
+                generatore.writeStringField("nomecategoria", prodotto.getNomeCategoria());
+                generatore.writeEndObject();
+            }
+            generatore.writeEndArray();
+        } catch (IOException e) {
+            // Uno StringWriter non lancia IOException: il caso non si verifica
+            throw new UncheckedIOException(e);
         }
-        return jsonRisultati.toJSONString();
+        return json.toString();
     }
 }

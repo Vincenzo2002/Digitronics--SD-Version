@@ -1,0 +1,2072 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello
+# Parameters: (dimensione = 5)
+
+# Run progress: 0,00% complete, ETA 00:20:00
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,087 us/op
+# Warmup Iteration   2: 0,084 us/op
+# Warmup Iteration   3: 0,083 us/op
+# Warmup Iteration   4: 0,082 us/op
+# Warmup Iteration   5: 0,082 us/op
+# Warmup Iteration   6: 0,082 us/op
+# Warmup Iteration   7: 0,082 us/op
+# Warmup Iteration   8: 0,084 us/op
+# Warmup Iteration   9: 0,083 us/op
+# Warmup Iteration  10: 0,083 us/op
+Iteration   1: 0,082 us/op
+Iteration   2: 0,082 us/op
+Iteration   3: 0,082 us/op
+Iteration   4: 0,083 us/op
+Iteration   5: 0,082 us/op
+Iteration   6: 0,083 us/op
+Iteration   7: 0,083 us/op
+Iteration   8: 0,084 us/op
+Iteration   9: 0,082 us/op
+Iteration  10: 0,083 us/op
+
+# Run progress: 1,67% complete, ETA 00:19:54
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,086 us/op
+# Warmup Iteration   2: 0,084 us/op
+# Warmup Iteration   3: 0,084 us/op
+# Warmup Iteration   4: 0,084 us/op
+# Warmup Iteration   5: 0,083 us/op
+# Warmup Iteration   6: 0,082 us/op
+# Warmup Iteration   7: 0,082 us/op
+# Warmup Iteration   8: 0,082 us/op
+# Warmup Iteration   9: 0,082 us/op
+# Warmup Iteration  10: 0,082 us/op
+Iteration   1: 0,082 us/op
+Iteration   2: 0,082 us/op
+Iteration   3: 0,082 us/op
+Iteration   4: 0,082 us/op
+Iteration   5: 0,082 us/op
+Iteration   6: 0,082 us/op
+Iteration   7: 0,082 us/op
+Iteration   8: 0,082 us/op
+Iteration   9: 0,082 us/op
+Iteration  10: 0,082 us/op
+
+
+Result "it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello":
+  0,082 ±(99.9%) 0,001 us/op [Average]
+  (min, avg, max) = (0,082, 0,082, 0,084), stdev = 0,001
+  CI (99.9%): [0,082, 0,083] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello
+# Parameters: (dimensione = 50)
+
+# Run progress: 3,33% complete, ETA 00:19:33
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,900 us/op
+# Warmup Iteration   2: 0,827 us/op
+# Warmup Iteration   3: 0,930 us/op
+# Warmup Iteration   4: 0,931 us/op
+# Warmup Iteration   5: 0,930 us/op
+# Warmup Iteration   6: 0,941 us/op
+# Warmup Iteration   7: 0,932 us/op
+# Warmup Iteration   8: 0,930 us/op
+# Warmup Iteration   9: 0,933 us/op
+# Warmup Iteration  10: 0,940 us/op
+Iteration   1: 0,940 us/op
+Iteration   2: 0,938 us/op
+Iteration   3: 0,937 us/op
+Iteration   4: 0,931 us/op
+Iteration   5: 0,931 us/op
+Iteration   6: 0,939 us/op
+Iteration   7: 0,939 us/op
+Iteration   8: 0,940 us/op
+Iteration   9: 0,935 us/op
+Iteration  10: 0,937 us/op
+
+# Run progress: 5,00% complete, ETA 00:19:13
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,889 us/op
+# Warmup Iteration   2: 0,844 us/op
+# Warmup Iteration   3: 0,895 us/op
+# Warmup Iteration   4: 0,892 us/op
+# Warmup Iteration   5: 0,893 us/op
+# Warmup Iteration   6: 0,894 us/op
+# Warmup Iteration   7: 0,896 us/op
+# Warmup Iteration   8: 0,898 us/op
+# Warmup Iteration   9: 0,894 us/op
+# Warmup Iteration  10: 0,896 us/op
+Iteration   1: 0,890 us/op
+Iteration   2: 0,887 us/op
+Iteration   3: 0,891 us/op
+Iteration   4: 0,897 us/op
+Iteration   5: 0,896 us/op
+Iteration   6: 0,889 us/op
+Iteration   7: 0,888 us/op
+Iteration   8: 0,896 us/op
+Iteration   9: 0,896 us/op
+Iteration  10: 0,896 us/op
+
+
+Result "it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello":
+  0,915 ±(99.9%) 0,020 us/op [Average]
+  (min, avg, max) = (0,887, 0,915, 0,940), stdev = 0,023
+  CI (99.9%): [0,895, 0,935] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello
+# Parameters: (dimensione = 500)
+
+# Run progress: 6,67% complete, ETA 00:18:52
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 8,823 us/op
+# Warmup Iteration   2: 8,811 us/op
+# Warmup Iteration   3: 9,556 us/op
+# Warmup Iteration   4: 9,492 us/op
+# Warmup Iteration   5: 9,497 us/op
+# Warmup Iteration   6: 9,495 us/op
+# Warmup Iteration   7: 9,482 us/op
+# Warmup Iteration   8: 9,491 us/op
+# Warmup Iteration   9: 9,489 us/op
+# Warmup Iteration  10: 9,501 us/op
+Iteration   1: 9,500 us/op
+Iteration   2: 9,485 us/op
+Iteration   3: 9,478 us/op
+Iteration   4: 9,503 us/op
+Iteration   5: 9,486 us/op
+Iteration   6: 9,496 us/op
+Iteration   7: 9,491 us/op
+Iteration   8: 9,496 us/op
+Iteration   9: 9,494 us/op
+Iteration  10: 9,494 us/op
+
+# Run progress: 8,33% complete, ETA 00:18:32
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 8,788 us/op
+# Warmup Iteration   2: 8,887 us/op
+# Warmup Iteration   3: 9,575 us/op
+# Warmup Iteration   4: 9,602 us/op
+# Warmup Iteration   5: 9,597 us/op
+# Warmup Iteration   6: 9,569 us/op
+# Warmup Iteration   7: 9,578 us/op
+# Warmup Iteration   8: 9,538 us/op
+# Warmup Iteration   9: 9,531 us/op
+# Warmup Iteration  10: 9,520 us/op
+Iteration   1: 9,536 us/op
+Iteration   2: 9,517 us/op
+Iteration   3: 9,531 us/op
+Iteration   4: 9,533 us/op
+Iteration   5: 9,530 us/op
+Iteration   6: 9,527 us/op
+Iteration   7: 9,526 us/op
+Iteration   8: 9,529 us/op
+Iteration   9: 9,544 us/op
+Iteration  10: 9,522 us/op
+
+
+Result "it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello":
+  9,511 ±(99.9%) 0,018 us/op [Average]
+  (min, avg, max) = (9,478, 9,511, 9,544), stdev = 0,020
+  CI (99.9%): [9,493, 9,529] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.soloCopia
+# Parameters: (dimensione = 5)
+
+# Run progress: 10,00% complete, ETA 00:18:12
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,049 us/op
+# Warmup Iteration   2: 0,046 us/op
+# Warmup Iteration   3: 0,046 us/op
+# Warmup Iteration   4: 0,046 us/op
+# Warmup Iteration   5: 0,046 us/op
+# Warmup Iteration   6: 0,046 us/op
+# Warmup Iteration   7: 0,046 us/op
+# Warmup Iteration   8: 0,046 us/op
+# Warmup Iteration   9: 0,047 us/op
+# Warmup Iteration  10: 0,047 us/op
+Iteration   1: 0,047 us/op
+Iteration   2: 0,047 us/op
+Iteration   3: 0,047 us/op
+Iteration   4: 0,047 us/op
+Iteration   5: 0,046 us/op
+Iteration   6: 0,046 us/op
+Iteration   7: 0,046 us/op
+Iteration   8: 0,047 us/op
+Iteration   9: 0,047 us/op
+Iteration  10: 0,047 us/op
+
+# Run progress: 11,67% complete, ETA 00:17:51
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,051 us/op
+# Warmup Iteration   2: 0,047 us/op
+# Warmup Iteration   3: 0,046 us/op
+# Warmup Iteration   4: 0,046 us/op
+# Warmup Iteration   5: 0,046 us/op
+# Warmup Iteration   6: 0,046 us/op
+# Warmup Iteration   7: 0,046 us/op
+# Warmup Iteration   8: 0,046 us/op
+# Warmup Iteration   9: 0,046 us/op
+# Warmup Iteration  10: 0,046 us/op
+Iteration   1: 0,046 us/op
+Iteration   2: 0,046 us/op
+Iteration   3: 0,046 us/op
+Iteration   4: 0,046 us/op
+Iteration   5: 0,046 us/op
+Iteration   6: 0,046 us/op
+Iteration   7: 0,046 us/op
+Iteration   8: 0,046 us/op
+Iteration   9: 0,046 us/op
+Iteration  10: 0,046 us/op
+
+
+Result "it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.soloCopia":
+  0,046 ±(99.9%) 0,001 us/op [Average]
+  (min, avg, max) = (0,046, 0,046, 0,047), stdev = 0,001
+  CI (99.9%): [0,046, 0,047] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.soloCopia
+# Parameters: (dimensione = 50)
+
+# Run progress: 13,33% complete, ETA 00:17:31
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,433 us/op
+# Warmup Iteration   2: 0,411 us/op
+# Warmup Iteration   3: 0,440 us/op
+# Warmup Iteration   4: 0,441 us/op
+# Warmup Iteration   5: 0,440 us/op
+# Warmup Iteration   6: 0,440 us/op
+# Warmup Iteration   7: 0,441 us/op
+# Warmup Iteration   8: 0,441 us/op
+# Warmup Iteration   9: 0,441 us/op
+# Warmup Iteration  10: 0,440 us/op
+Iteration   1: 0,440 us/op
+Iteration   2: 0,439 us/op
+Iteration   3: 0,440 us/op
+Iteration   4: 0,440 us/op
+Iteration   5: 0,440 us/op
+Iteration   6: 0,438 us/op
+Iteration   7: 0,440 us/op
+Iteration   8: 0,440 us/op
+Iteration   9: 0,439 us/op
+Iteration  10: 0,440 us/op
+
+# Run progress: 15,00% complete, ETA 00:17:11
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,426 us/op
+# Warmup Iteration   2: 0,412 us/op
+# Warmup Iteration   3: 0,440 us/op
+# Warmup Iteration   4: 0,440 us/op
+# Warmup Iteration   5: 0,440 us/op
+# Warmup Iteration   6: 0,439 us/op
+# Warmup Iteration   7: 0,441 us/op
+# Warmup Iteration   8: 0,441 us/op
+# Warmup Iteration   9: 0,442 us/op
+# Warmup Iteration  10: 0,441 us/op
+Iteration   1: 0,439 us/op
+Iteration   2: 0,441 us/op
+Iteration   3: 0,440 us/op
+Iteration   4: 0,441 us/op
+Iteration   5: 0,440 us/op
+Iteration   6: 0,441 us/op
+Iteration   7: 0,442 us/op
+Iteration   8: 0,441 us/op
+Iteration   9: 0,441 us/op
+Iteration  10: 0,441 us/op
+
+
+Result "it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.soloCopia":
+  0,440 ±(99.9%) 0,001 us/op [Average]
+  (min, avg, max) = (0,438, 0,440, 0,442), stdev = 0,001
+  CI (99.9%): [0,439, 0,441] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.soloCopia
+# Parameters: (dimensione = 500)
+
+# Run progress: 16,67% complete, ETA 00:16:51
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 4,060 us/op
+# Warmup Iteration   2: 4,123 us/op
+# Warmup Iteration   3: 4,410 us/op
+# Warmup Iteration   4: 4,408 us/op
+# Warmup Iteration   5: 4,404 us/op
+# Warmup Iteration   6: 4,402 us/op
+# Warmup Iteration   7: 4,407 us/op
+# Warmup Iteration   8: 4,405 us/op
+# Warmup Iteration   9: 4,408 us/op
+# Warmup Iteration  10: 4,419 us/op
+Iteration   1: 4,415 us/op
+Iteration   2: 4,409 us/op
+Iteration   3: 4,401 us/op
+Iteration   4: 4,413 us/op
+Iteration   5: 4,402 us/op
+Iteration   6: 4,408 us/op
+Iteration   7: 4,436 us/op
+Iteration   8: 4,437 us/op
+Iteration   9: 4,431 us/op
+Iteration  10: 4,429 us/op
+
+# Run progress: 18,33% complete, ETA 00:16:30
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 4,100 us/op
+# Warmup Iteration   2: 4,142 us/op
+# Warmup Iteration   3: 4,571 us/op
+# Warmup Iteration   4: 4,421 us/op
+# Warmup Iteration   5: 4,420 us/op
+# Warmup Iteration   6: 4,436 us/op
+# Warmup Iteration   7: 4,422 us/op
+# Warmup Iteration   8: 4,432 us/op
+# Warmup Iteration   9: 4,429 us/op
+# Warmup Iteration  10: 4,421 us/op
+Iteration   1: 4,426 us/op
+Iteration   2: 4,432 us/op
+Iteration   3: 4,424 us/op
+Iteration   4: 4,422 us/op
+Iteration   5: 4,443 us/op
+Iteration   6: 4,436 us/op
+Iteration   7: 4,459 us/op
+Iteration   8: 4,451 us/op
+Iteration   9: 4,449 us/op
+Iteration  10: 4,452 us/op
+
+
+Result "it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloBenchmark.soloCopia":
+  4,429 ±(99.9%) 0,015 us/op [Average]
+  (min, avg, max) = (4,401, 4,429, 4,459), stdev = 0,017
+  CI (99.9%): [4,414, 4,444] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloTest_JU5Benchmark._Benchmark.benchmark_carrelliGrandi_metaInComune
+
+# Run progress: 20,00% complete, ETA 00:16:10
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,425 us/op
+# Warmup Iteration   2: 1,321 us/op
+# Warmup Iteration   3: 1,313 us/op
+# Warmup Iteration   4: 1,309 us/op
+# Warmup Iteration   5: 1,308 us/op
+# Warmup Iteration   6: 1,308 us/op
+# Warmup Iteration   7: 1,308 us/op
+# Warmup Iteration   8: 1,310 us/op
+# Warmup Iteration   9: 1,309 us/op
+# Warmup Iteration  10: 1,310 us/op
+Iteration   1: 1,309 us/op
+Iteration   2: 1,310 us/op
+Iteration   3: 1,310 us/op
+Iteration   4: 1,310 us/op
+Iteration   5: 1,310 us/op
+Iteration   6: 1,313 us/op
+Iteration   7: 1,310 us/op
+Iteration   8: 1,310 us/op
+Iteration   9: 1,311 us/op
+Iteration  10: 1,310 us/op
+
+# Run progress: 21,67% complete, ETA 00:15:50
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,495 us/op
+# Warmup Iteration   2: 1,392 us/op
+# Warmup Iteration   3: 1,383 us/op
+# Warmup Iteration   4: 1,382 us/op
+# Warmup Iteration   5: 1,377 us/op
+# Warmup Iteration   6: 1,377 us/op
+# Warmup Iteration   7: 1,377 us/op
+# Warmup Iteration   8: 1,377 us/op
+# Warmup Iteration   9: 1,378 us/op
+# Warmup Iteration  10: 1,378 us/op
+Iteration   1: 1,376 us/op
+Iteration   2: 1,379 us/op
+Iteration   3: 1,377 us/op
+Iteration   4: 1,377 us/op
+Iteration   5: 1,379 us/op
+Iteration   6: 1,380 us/op
+Iteration   7: 1,378 us/op
+Iteration   8: 1,379 us/op
+Iteration   9: 1,378 us/op
+Iteration  10: 1,378 us/op
+
+
+Result "it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloTest_JU5Benchmark._Benchmark.benchmark_carrelliGrandi_metaInComune":
+  1,344 ±(99.9%) 0,030 us/op [Average]
+  (min, avg, max) = (1,309, 1,344, 1,380), stdev = 0,035
+  CI (99.9%): [1,314, 1,374] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloTest_JU5Benchmark._Benchmark.benchmark_stessoProdotto_quantitaSommate
+
+# Run progress: 23,33% complete, ETA 00:15:30
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,134 us/op
+# Warmup Iteration   2: 0,120 us/op
+# Warmup Iteration   3: 0,119 us/op
+# Warmup Iteration   4: 0,119 us/op
+# Warmup Iteration   5: 0,119 us/op
+# Warmup Iteration   6: 0,119 us/op
+# Warmup Iteration   7: 0,119 us/op
+# Warmup Iteration   8: 0,119 us/op
+# Warmup Iteration   9: 0,119 us/op
+# Warmup Iteration  10: 0,119 us/op
+Iteration   1: 0,119 us/op
+Iteration   2: 0,119 us/op
+Iteration   3: 0,119 us/op
+Iteration   4: 0,119 us/op
+Iteration   5: 0,119 us/op
+Iteration   6: 0,119 us/op
+Iteration   7: 0,119 us/op
+Iteration   8: 0,119 us/op
+Iteration   9: 0,119 us/op
+Iteration  10: 0,119 us/op
+
+# Run progress: 25,00% complete, ETA 00:15:10
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,137 us/op
+# Warmup Iteration   2: 0,121 us/op
+# Warmup Iteration   3: 0,121 us/op
+# Warmup Iteration   4: 0,121 us/op
+# Warmup Iteration   5: 0,121 us/op
+# Warmup Iteration   6: 0,121 us/op
+# Warmup Iteration   7: 0,122 us/op
+# Warmup Iteration   8: 0,122 us/op
+# Warmup Iteration   9: 0,122 us/op
+# Warmup Iteration  10: 0,122 us/op
+Iteration   1: 0,122 us/op
+Iteration   2: 0,122 us/op
+Iteration   3: 0,122 us/op
+Iteration   4: 0,121 us/op
+Iteration   5: 0,121 us/op
+Iteration   6: 0,121 us/op
+Iteration   7: 0,121 us/op
+Iteration   8: 0,121 us/op
+Iteration   9: 0,121 us/op
+Iteration  10: 0,121 us/op
+
+
+Result "it.unisa.nc26.digitronics.autenticazione.controller.MergeCarrelloTest_JU5Benchmark._Benchmark.benchmark_stessoProdotto_quantitaSommate":
+  0,120 ±(99.9%) 0,001 us/op [Average]
+  (min, avg, max) = (0,119, 0,120, 0,122), stdev = 0,001
+  CI (99.9%): [0,119, 0,121] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.controller.ValidaDatiCheckoutTest_JU5Benchmark._Benchmark.benchmark_cartaScaduta_lanciaEccezione
+
+# Run progress: 26,67% complete, ETA 00:14:49
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 3,468 us/op
+# Warmup Iteration   2: 2,966 us/op
+# Warmup Iteration   3: 2,931 us/op
+# Warmup Iteration   4: 2,933 us/op
+# Warmup Iteration   5: 2,933 us/op
+# Warmup Iteration   6: 2,941 us/op
+# Warmup Iteration   7: 2,938 us/op
+# Warmup Iteration   8: 2,938 us/op
+# Warmup Iteration   9: 2,940 us/op
+# Warmup Iteration  10: 2,932 us/op
+Iteration   1: 2,953 us/op
+Iteration   2: 2,949 us/op
+Iteration   3: 2,944 us/op
+Iteration   4: 2,939 us/op
+Iteration   5: 2,942 us/op
+Iteration   6: 2,950 us/op
+Iteration   7: 2,943 us/op
+Iteration   8: 2,945 us/op
+Iteration   9: 2,947 us/op
+Iteration  10: 2,936 us/op
+
+# Run progress: 28,33% complete, ETA 00:14:29
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 3,458 us/op
+# Warmup Iteration   2: 2,942 us/op
+# Warmup Iteration   3: 2,934 us/op
+# Warmup Iteration   4: 2,927 us/op
+# Warmup Iteration   5: 2,920 us/op
+# Warmup Iteration   6: 2,925 us/op
+# Warmup Iteration   7: 2,939 us/op
+# Warmup Iteration   8: 2,934 us/op
+# Warmup Iteration   9: 2,922 us/op
+# Warmup Iteration  10: 2,921 us/op
+Iteration   1: 2,920 us/op
+Iteration   2: 2,928 us/op
+Iteration   3: 2,923 us/op
+Iteration   4: 2,921 us/op
+Iteration   5: 2,921 us/op
+Iteration   6: 2,924 us/op
+Iteration   7: 2,936 us/op
+Iteration   8: 2,930 us/op
+Iteration   9: 2,922 us/op
+Iteration  10: 2,925 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.controller.ValidaDatiCheckoutTest_JU5Benchmark._Benchmark.benchmark_cartaScaduta_lanciaEccezione":
+  2,935 ±(99.9%) 0,010 us/op [Average]
+  (min, avg, max) = (2,920, 2,935, 2,953), stdev = 0,011
+  CI (99.9%): [2,925, 2,945] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.controller.ValidaDatiCheckoutTest_JU5Benchmark._Benchmark.benchmark_datiValidi_nessunaEccezione
+
+# Run progress: 30,00% complete, ETA 00:14:09
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 2,673 us/op
+# Warmup Iteration   2: 2,317 us/op
+# Warmup Iteration   3: 2,301 us/op
+# Warmup Iteration   4: 2,298 us/op
+# Warmup Iteration   5: 2,301 us/op
+# Warmup Iteration   6: 2,290 us/op
+# Warmup Iteration   7: 2,298 us/op
+# Warmup Iteration   8: 2,295 us/op
+# Warmup Iteration   9: 2,295 us/op
+# Warmup Iteration  10: 2,292 us/op
+Iteration   1: 2,291 us/op
+Iteration   2: 2,300 us/op
+Iteration   3: 2,303 us/op
+Iteration   4: 2,298 us/op
+Iteration   5: 2,296 us/op
+Iteration   6: 2,297 us/op
+Iteration   7: 2,302 us/op
+Iteration   8: 2,300 us/op
+Iteration   9: 2,301 us/op
+Iteration  10: 2,297 us/op
+
+# Run progress: 31,67% complete, ETA 00:13:49
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 2,667 us/op
+# Warmup Iteration   2: 2,302 us/op
+# Warmup Iteration   3: 2,295 us/op
+# Warmup Iteration   4: 2,292 us/op
+# Warmup Iteration   5: 2,292 us/op
+# Warmup Iteration   6: 2,281 us/op
+# Warmup Iteration   7: 2,276 us/op
+# Warmup Iteration   8: 2,287 us/op
+# Warmup Iteration   9: 2,294 us/op
+# Warmup Iteration  10: 2,286 us/op
+Iteration   1: 2,281 us/op
+Iteration   2: 2,285 us/op
+Iteration   3: 2,290 us/op
+Iteration   4: 2,291 us/op
+Iteration   5: 2,290 us/op
+Iteration   6: 2,289 us/op
+Iteration   7: 2,287 us/op
+Iteration   8: 2,293 us/op
+Iteration   9: 2,293 us/op
+Iteration  10: 2,289 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.controller.ValidaDatiCheckoutTest_JU5Benchmark._Benchmark.benchmark_datiValidi_nessunaEccezione":
+  2,294 ±(99.9%) 0,005 us/op [Average]
+  (min, avg, max) = (2,281, 2,294, 2,303), stdev = 0,006
+  CI (99.9%): [2,288, 2,299] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.controller.ValidazioneCheckoutBenchmark.datiValidi
+
+# Run progress: 33,33% complete, ETA 00:13:28
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 2336,395 ns/op
+# Warmup Iteration   2: 2094,165 ns/op
+# Warmup Iteration   3: 2093,146 ns/op
+# Warmup Iteration   4: 2077,978 ns/op
+# Warmup Iteration   5: 2085,290 ns/op
+# Warmup Iteration   6: 2089,408 ns/op
+# Warmup Iteration   7: 2082,595 ns/op
+# Warmup Iteration   8: 2066,457 ns/op
+# Warmup Iteration   9: 2079,268 ns/op
+# Warmup Iteration  10: 2076,523 ns/op
+Iteration   1: 2068,578 ns/op
+Iteration   2: 2076,235 ns/op
+Iteration   3: 2077,162 ns/op
+Iteration   4: 2096,815 ns/op
+Iteration   5: 2099,912 ns/op
+Iteration   6: 2087,315 ns/op
+Iteration   7: 2083,656 ns/op
+Iteration   8: 2077,836 ns/op
+Iteration   9: 2083,022 ns/op
+Iteration  10: 2082,460 ns/op
+
+# Run progress: 35,00% complete, ETA 00:13:08
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 2313,747 ns/op
+# Warmup Iteration   2: 2073,688 ns/op
+# Warmup Iteration   3: 2072,569 ns/op
+# Warmup Iteration   4: 2069,936 ns/op
+# Warmup Iteration   5: 2062,208 ns/op
+# Warmup Iteration   6: 2059,405 ns/op
+# Warmup Iteration   7: 2058,186 ns/op
+# Warmup Iteration   8: 2059,055 ns/op
+# Warmup Iteration   9: 2061,674 ns/op
+# Warmup Iteration  10: 2061,525 ns/op
+Iteration   1: 2061,162 ns/op
+Iteration   2: 2057,336 ns/op
+Iteration   3: 2060,703 ns/op
+Iteration   4: 2060,560 ns/op
+Iteration   5: 2060,065 ns/op
+Iteration   6: 2065,599 ns/op
+Iteration   7: 2061,844 ns/op
+Iteration   8: 2062,263 ns/op
+Iteration   9: 2065,277 ns/op
+Iteration  10: 2063,717 ns/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.controller.ValidazioneCheckoutBenchmark.datiValidi":
+  2072,576 ±(99.9%) 11,209 ns/op [Average]
+  (min, avg, max) = (2057,336, 2072,576, 2099,912), stdev = 12,909
+  CI (99.9%): [2061,366, 2083,785] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.controller.ValidazioneCheckoutBenchmark.primoCampoErrato
+
+# Run progress: 36,67% complete, ETA 00:12:48
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 860,124 ns/op
+# Warmup Iteration   2: 829,255 ns/op
+# Warmup Iteration   3: 831,181 ns/op
+# Warmup Iteration   4: 826,892 ns/op
+# Warmup Iteration   5: 826,676 ns/op
+# Warmup Iteration   6: 825,711 ns/op
+# Warmup Iteration   7: 821,398 ns/op
+# Warmup Iteration   8: 821,674 ns/op
+# Warmup Iteration   9: 820,153 ns/op
+# Warmup Iteration  10: 823,732 ns/op
+Iteration   1: 821,298 ns/op
+Iteration   2: 824,772 ns/op
+Iteration   3: 822,581 ns/op
+Iteration   4: 821,559 ns/op
+Iteration   5: 827,327 ns/op
+Iteration   6: 827,846 ns/op
+Iteration   7: 824,756 ns/op
+Iteration   8: 822,591 ns/op
+Iteration   9: 823,715 ns/op
+Iteration  10: 828,877 ns/op
+
+# Run progress: 38,33% complete, ETA 00:12:28
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 871,266 ns/op
+# Warmup Iteration   2: 828,873 ns/op
+# Warmup Iteration   3: 828,611 ns/op
+# Warmup Iteration   4: 829,324 ns/op
+# Warmup Iteration   5: 836,530 ns/op
+# Warmup Iteration   6: 835,519 ns/op
+# Warmup Iteration   7: 834,161 ns/op
+# Warmup Iteration   8: 831,084 ns/op
+# Warmup Iteration   9: 830,824 ns/op
+# Warmup Iteration  10: 832,671 ns/op
+Iteration   1: 830,570 ns/op
+Iteration   2: 829,340 ns/op
+Iteration   3: 830,556 ns/op
+Iteration   4: 827,680 ns/op
+Iteration   5: 829,469 ns/op
+Iteration   6: 832,076 ns/op
+Iteration   7: 830,856 ns/op
+Iteration   8: 828,875 ns/op
+Iteration   9: 828,284 ns/op
+Iteration  10: 827,032 ns/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.controller.ValidazioneCheckoutBenchmark.primoCampoErrato":
+  827,003 ±(99.9%) 2,883 ns/op [Average]
+  (min, avg, max) = (821,298, 827,003, 832,076), stdev = 3,320
+  CI (99.9%): [824,120, 829,886] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo
+# Parameters: (presente = true, risultati = 1)
+
+# Run progress: 40,00% complete, ETA 00:12:07
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,132 us/op
+# Warmup Iteration   2: 0,915 us/op
+# Warmup Iteration   3: 0,907 us/op
+# Warmup Iteration   4: 0,905 us/op
+# Warmup Iteration   5: 0,905 us/op
+# Warmup Iteration   6: 0,907 us/op
+# Warmup Iteration   7: 0,906 us/op
+# Warmup Iteration   8: 0,906 us/op
+# Warmup Iteration   9: 0,905 us/op
+# Warmup Iteration  10: 0,903 us/op
+Iteration   1: 0,904 us/op
+Iteration   2: 0,905 us/op
+Iteration   3: 0,907 us/op
+Iteration   4: 0,905 us/op
+Iteration   5: 0,904 us/op
+Iteration   6: 0,906 us/op
+Iteration   7: 0,905 us/op
+Iteration   8: 0,906 us/op
+Iteration   9: 0,905 us/op
+Iteration  10: 0,904 us/op
+
+# Run progress: 41,67% complete, ETA 00:11:47
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,149 us/op
+# Warmup Iteration   2: 0,914 us/op
+# Warmup Iteration   3: 0,908 us/op
+# Warmup Iteration   4: 0,908 us/op
+# Warmup Iteration   5: 0,908 us/op
+# Warmup Iteration   6: 0,910 us/op
+# Warmup Iteration   7: 0,907 us/op
+# Warmup Iteration   8: 0,908 us/op
+# Warmup Iteration   9: 0,907 us/op
+# Warmup Iteration  10: 0,908 us/op
+Iteration   1: 0,908 us/op
+Iteration   2: 0,910 us/op
+Iteration   3: 0,907 us/op
+Iteration   4: 0,908 us/op
+Iteration   5: 0,907 us/op
+Iteration   6: 0,906 us/op
+Iteration   7: 0,909 us/op
+Iteration   8: 0,909 us/op
+Iteration   9: 0,908 us/op
+Iteration  10: 0,907 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo":
+  0,907 ±(99.9%) 0,002 us/op [Average]
+  (min, avg, max) = (0,904, 0,907, 0,910), stdev = 0,002
+  CI (99.9%): [0,905, 0,908] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo
+# Parameters: (presente = true, risultati = 10)
+
+# Run progress: 43,33% complete, ETA 00:11:27
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 5,739 us/op
+# Warmup Iteration   2: 4,795 us/op
+# Warmup Iteration   3: 4,782 us/op
+# Warmup Iteration   4: 4,796 us/op
+# Warmup Iteration   5: 4,773 us/op
+# Warmup Iteration   6: 4,794 us/op
+# Warmup Iteration   7: 4,778 us/op
+# Warmup Iteration   8: 4,787 us/op
+# Warmup Iteration   9: 4,790 us/op
+# Warmup Iteration  10: 4,793 us/op
+Iteration   1: 4,826 us/op
+Iteration   2: 4,787 us/op
+Iteration   3: 4,772 us/op
+Iteration   4: 4,767 us/op
+Iteration   5: 4,774 us/op
+Iteration   6: 4,780 us/op
+Iteration   7: 4,768 us/op
+Iteration   8: 4,779 us/op
+Iteration   9: 4,775 us/op
+Iteration  10: 4,788 us/op
+
+# Run progress: 45,00% complete, ETA 00:11:07
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 5,640 us/op
+# Warmup Iteration   2: 4,790 us/op
+# Warmup Iteration   3: 4,750 us/op
+# Warmup Iteration   4: 4,796 us/op
+# Warmup Iteration   5: 4,785 us/op
+# Warmup Iteration   6: 4,782 us/op
+# Warmup Iteration   7: 4,757 us/op
+# Warmup Iteration   8: 4,764 us/op
+# Warmup Iteration   9: 4,780 us/op
+# Warmup Iteration  10: 4,745 us/op
+Iteration   1: 4,742 us/op
+Iteration   2: 4,779 us/op
+Iteration   3: 4,761 us/op
+Iteration   4: 4,761 us/op
+Iteration   5: 4,749 us/op
+Iteration   6: 4,737 us/op
+Iteration   7: 4,748 us/op
+Iteration   8: 4,745 us/op
+Iteration   9: 4,754 us/op
+Iteration  10: 4,745 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo":
+  4,767 ±(99.9%) 0,018 us/op [Average]
+  (min, avg, max) = (4,737, 4,767, 4,826), stdev = 0,021
+  CI (99.9%): [4,749, 4,785] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo
+# Parameters: (presente = true, risultati = 50)
+
+# Run progress: 46,67% complete, ETA 00:10:47
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 27,721 us/op
+# Warmup Iteration   2: 23,696 us/op
+# Warmup Iteration   3: 23,690 us/op
+# Warmup Iteration   4: 23,619 us/op
+# Warmup Iteration   5: 23,638 us/op
+# Warmup Iteration   6: 23,621 us/op
+# Warmup Iteration   7: 23,630 us/op
+# Warmup Iteration   8: 23,675 us/op
+# Warmup Iteration   9: 23,631 us/op
+# Warmup Iteration  10: 23,638 us/op
+Iteration   1: 23,658 us/op
+Iteration   2: 23,641 us/op
+Iteration   3: 23,637 us/op
+Iteration   4: 23,633 us/op
+Iteration   5: 23,636 us/op
+Iteration   6: 23,608 us/op
+Iteration   7: 23,620 us/op
+Iteration   8: 23,636 us/op
+Iteration   9: 23,605 us/op
+Iteration  10: 23,623 us/op
+
+# Run progress: 48,33% complete, ETA 00:10:27
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 27,820 us/op
+# Warmup Iteration   2: 23,952 us/op
+# Warmup Iteration   3: 23,896 us/op
+# Warmup Iteration   4: 23,688 us/op
+# Warmup Iteration   5: 23,736 us/op
+# Warmup Iteration   6: 23,707 us/op
+# Warmup Iteration   7: 23,700 us/op
+# Warmup Iteration   8: 23,734 us/op
+# Warmup Iteration   9: 23,688 us/op
+# Warmup Iteration  10: 23,693 us/op
+Iteration   1: 23,713 us/op
+Iteration   2: 23,721 us/op
+Iteration   3: 23,677 us/op
+Iteration   4: 23,724 us/op
+Iteration   5: 23,682 us/op
+Iteration   6: 23,668 us/op
+Iteration   7: 23,717 us/op
+Iteration   8: 23,762 us/op
+Iteration   9: 23,743 us/op
+Iteration  10: 23,701 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo":
+  23,670 ±(99.9%) 0,041 us/op [Average]
+  (min, avg, max) = (23,605, 23,670, 23,762), stdev = 0,048
+  CI (99.9%): [23,629, 23,711] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo
+# Parameters: (presente = false, risultati = 1)
+
+# Run progress: 50,00% complete, ETA 00:10:06
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,104 us/op
+# Warmup Iteration   2: 0,884 us/op
+# Warmup Iteration   3: 0,875 us/op
+# Warmup Iteration   4: 0,873 us/op
+# Warmup Iteration   5: 0,871 us/op
+# Warmup Iteration   6: 0,871 us/op
+# Warmup Iteration   7: 0,870 us/op
+# Warmup Iteration   8: 0,869 us/op
+# Warmup Iteration   9: 0,870 us/op
+# Warmup Iteration  10: 0,871 us/op
+Iteration   1: 0,870 us/op
+Iteration   2: 0,870 us/op
+Iteration   3: 0,869 us/op
+Iteration   4: 0,873 us/op
+Iteration   5: 0,872 us/op
+Iteration   6: 0,870 us/op
+Iteration   7: 0,870 us/op
+Iteration   8: 0,869 us/op
+Iteration   9: 0,872 us/op
+Iteration  10: 0,870 us/op
+
+# Run progress: 51,67% complete, ETA 00:09:46
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,089 us/op
+# Warmup Iteration   2: 0,859 us/op
+# Warmup Iteration   3: 0,857 us/op
+# Warmup Iteration   4: 0,862 us/op
+# Warmup Iteration   5: 0,856 us/op
+# Warmup Iteration   6: 0,857 us/op
+# Warmup Iteration   7: 0,858 us/op
+# Warmup Iteration   8: 0,855 us/op
+# Warmup Iteration   9: 0,859 us/op
+# Warmup Iteration  10: 0,857 us/op
+Iteration   1: 0,857 us/op
+Iteration   2: 0,858 us/op
+Iteration   3: 0,857 us/op
+Iteration   4: 0,858 us/op
+Iteration   5: 0,858 us/op
+Iteration   6: 0,860 us/op
+Iteration   7: 0,858 us/op
+Iteration   8: 0,858 us/op
+Iteration   9: 0,857 us/op
+Iteration  10: 0,859 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo":
+  0,864 ±(99.9%) 0,006 us/op [Average]
+  (min, avg, max) = (0,857, 0,864, 0,873), stdev = 0,007
+  CI (99.9%): [0,859, 0,870] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo
+# Parameters: (presente = false, risultati = 10)
+
+# Run progress: 53,33% complete, ETA 00:09:26
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 5,678 us/op
+# Warmup Iteration   2: 4,684 us/op
+# Warmup Iteration   3: 4,693 us/op
+# Warmup Iteration   4: 4,695 us/op
+# Warmup Iteration   5: 4,695 us/op
+# Warmup Iteration   6: 4,688 us/op
+# Warmup Iteration   7: 4,690 us/op
+# Warmup Iteration   8: 4,684 us/op
+# Warmup Iteration   9: 4,689 us/op
+# Warmup Iteration  10: 4,687 us/op
+Iteration   1: 4,684 us/op
+Iteration   2: 4,687 us/op
+Iteration   3: 4,682 us/op
+Iteration   4: 4,689 us/op
+Iteration   5: 4,691 us/op
+Iteration   6: 4,688 us/op
+Iteration   7: 4,681 us/op
+Iteration   8: 4,684 us/op
+Iteration   9: 4,686 us/op
+Iteration  10: 4,690 us/op
+
+# Run progress: 55,00% complete, ETA 00:09:06
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 5,685 us/op
+# Warmup Iteration   2: 4,791 us/op
+# Warmup Iteration   3: 4,858 us/op
+# Warmup Iteration   4: 4,853 us/op
+# Warmup Iteration   5: 4,781 us/op
+# Warmup Iteration   6: 4,740 us/op
+# Warmup Iteration   7: 4,741 us/op
+# Warmup Iteration   8: 4,745 us/op
+# Warmup Iteration   9: 4,746 us/op
+# Warmup Iteration  10: 4,743 us/op
+Iteration   1: 4,757 us/op
+Iteration   2: 4,756 us/op
+Iteration   3: 4,754 us/op
+Iteration   4: 4,750 us/op
+Iteration   5: 4,743 us/op
+Iteration   6: 4,744 us/op
+Iteration   7: 4,737 us/op
+Iteration   8: 4,745 us/op
+Iteration   9: 4,742 us/op
+Iteration  10: 4,752 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo":
+  4,717 ±(99.9%) 0,028 us/op [Average]
+  (min, avg, max) = (4,681, 4,717, 4,757), stdev = 0,032
+  CI (99.9%): [4,689, 4,745] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo
+# Parameters: (presente = false, risultati = 50)
+
+# Run progress: 56,67% complete, ETA 00:08:46
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 27,122 us/op
+# Warmup Iteration   2: 23,463 us/op
+# Warmup Iteration   3: 23,360 us/op
+# Warmup Iteration   4: 23,397 us/op
+# Warmup Iteration   5: 23,389 us/op
+# Warmup Iteration   6: 23,413 us/op
+# Warmup Iteration   7: 23,385 us/op
+# Warmup Iteration   8: 23,408 us/op
+# Warmup Iteration   9: 23,384 us/op
+# Warmup Iteration  10: 23,400 us/op
+Iteration   1: 23,383 us/op
+Iteration   2: 23,374 us/op
+Iteration   3: 23,394 us/op
+Iteration   4: 23,391 us/op
+Iteration   5: 23,366 us/op
+Iteration   6: 23,400 us/op
+Iteration   7: 23,379 us/op
+Iteration   8: 23,374 us/op
+Iteration   9: 23,362 us/op
+Iteration  10: 23,379 us/op
+
+# Run progress: 58,33% complete, ETA 00:08:25
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 25,833 us/op
+# Warmup Iteration   2: 22,056 us/op
+# Warmup Iteration   3: 22,013 us/op
+# Warmup Iteration   4: 21,975 us/op
+# Warmup Iteration   5: 21,938 us/op
+# Warmup Iteration   6: 21,941 us/op
+# Warmup Iteration   7: 21,961 us/op
+# Warmup Iteration   8: 21,944 us/op
+# Warmup Iteration   9: 21,919 us/op
+# Warmup Iteration  10: 21,934 us/op
+Iteration   1: 21,976 us/op
+Iteration   2: 22,179 us/op
+Iteration   3: 22,193 us/op
+Iteration   4: 22,163 us/op
+Iteration   5: 22,277 us/op
+Iteration   6: 22,134 us/op
+Iteration   7: 22,165 us/op
+Iteration   8: 22,145 us/op
+Iteration   9: 22,112 us/op
+Iteration  10: 22,155 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo":
+  22,765 ±(99.9%) 0,550 us/op [Average]
+  (min, avg, max) = (21,976, 22,765, 23,400), stdev = 0,633
+  CI (99.9%): [22,215, 23,315] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_corrispondenzaEsatta_true
+
+# Run progress: 60,00% complete, ETA 00:08:05
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,145 us/op
+# Warmup Iteration   2: 0,829 us/op
+# Warmup Iteration   3: 0,821 us/op
+# Warmup Iteration   4: 0,819 us/op
+# Warmup Iteration   5: 0,820 us/op
+# Warmup Iteration   6: 0,820 us/op
+# Warmup Iteration   7: 0,821 us/op
+# Warmup Iteration   8: 0,820 us/op
+# Warmup Iteration   9: 0,819 us/op
+# Warmup Iteration  10: 0,821 us/op
+Iteration   1: 0,820 us/op
+Iteration   2: 0,820 us/op
+Iteration   3: 0,821 us/op
+Iteration   4: 0,821 us/op
+Iteration   5: 0,821 us/op
+Iteration   6: 0,824 us/op
+Iteration   7: 0,828 us/op
+Iteration   8: 0,829 us/op
+Iteration   9: 0,827 us/op
+Iteration  10: 0,830 us/op
+
+# Run progress: 61,67% complete, ETA 00:07:45
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,159 us/op
+# Warmup Iteration   2: 0,834 us/op
+# Warmup Iteration   3: 0,835 us/op
+# Warmup Iteration   4: 0,831 us/op
+# Warmup Iteration   5: 0,832 us/op
+# Warmup Iteration   6: 0,832 us/op
+# Warmup Iteration   7: 0,830 us/op
+# Warmup Iteration   8: 0,832 us/op
+# Warmup Iteration   9: 0,832 us/op
+# Warmup Iteration  10: 0,832 us/op
+Iteration   1: 0,832 us/op
+Iteration   2: 0,832 us/op
+Iteration   3: 0,833 us/op
+Iteration   4: 0,833 us/op
+Iteration   5: 0,831 us/op
+Iteration   6: 0,831 us/op
+Iteration   7: 0,832 us/op
+Iteration   8: 0,833 us/op
+Iteration   9: 0,831 us/op
+Iteration  10: 0,831 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_corrispondenzaEsatta_true":
+  0,828 ±(99.9%) 0,004 us/op [Average]
+  (min, avg, max) = (0,820, 0,828, 0,833), stdev = 0,005
+  CI (99.9%): [0,824, 0,832] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_nessunRisultato_false
+
+# Run progress: 63,33% complete, ETA 00:07:25
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,729 us/op
+# Warmup Iteration   2: 0,532 us/op
+# Warmup Iteration   3: 0,534 us/op
+# Warmup Iteration   4: 0,530 us/op
+# Warmup Iteration   5: 0,529 us/op
+# Warmup Iteration   6: 0,529 us/op
+# Warmup Iteration   7: 0,529 us/op
+# Warmup Iteration   8: 0,530 us/op
+# Warmup Iteration   9: 0,529 us/op
+# Warmup Iteration  10: 0,530 us/op
+Iteration   1: 0,529 us/op
+Iteration   2: 0,529 us/op
+Iteration   3: 0,530 us/op
+Iteration   4: 0,528 us/op
+Iteration   5: 0,529 us/op
+Iteration   6: 0,530 us/op
+Iteration   7: 0,529 us/op
+Iteration   8: 0,530 us/op
+Iteration   9: 0,529 us/op
+Iteration  10: 0,529 us/op
+
+# Run progress: 65,00% complete, ETA 00:07:05
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,730 us/op
+# Warmup Iteration   2: 0,538 us/op
+# Warmup Iteration   3: 0,540 us/op
+# Warmup Iteration   4: 0,537 us/op
+# Warmup Iteration   5: 0,536 us/op
+# Warmup Iteration   6: 0,540 us/op
+# Warmup Iteration   7: 0,541 us/op
+# Warmup Iteration   8: 0,541 us/op
+# Warmup Iteration   9: 0,542 us/op
+# Warmup Iteration  10: 0,541 us/op
+Iteration   1: 0,539 us/op
+Iteration   2: 0,536 us/op
+Iteration   3: 0,536 us/op
+Iteration   4: 0,540 us/op
+Iteration   5: 0,541 us/op
+Iteration   6: 0,540 us/op
+Iteration   7: 0,541 us/op
+Iteration   8: 0,540 us/op
+Iteration   9: 0,540 us/op
+Iteration  10: 0,536 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_nessunRisultato_false":
+  0,534 ±(99.9%) 0,005 us/op [Average]
+  (min, avg, max) = (0,528, 0,534, 0,541), stdev = 0,005
+  CI (99.9%): [0,530, 0,539] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_secondoRisultatoCorrisponde_true
+
+# Run progress: 66,67% complete, ETA 00:06:44
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,286 us/op
+# Warmup Iteration   2: 0,927 us/op
+# Warmup Iteration   3: 0,924 us/op
+# Warmup Iteration   4: 0,922 us/op
+# Warmup Iteration   5: 0,927 us/op
+# Warmup Iteration   6: 0,926 us/op
+# Warmup Iteration   7: 0,925 us/op
+# Warmup Iteration   8: 0,925 us/op
+# Warmup Iteration   9: 0,926 us/op
+# Warmup Iteration  10: 0,924 us/op
+Iteration   1: 0,922 us/op
+Iteration   2: 0,922 us/op
+Iteration   3: 0,921 us/op
+Iteration   4: 0,921 us/op
+Iteration   5: 0,922 us/op
+Iteration   6: 0,922 us/op
+Iteration   7: 0,921 us/op
+Iteration   8: 0,921 us/op
+Iteration   9: 0,921 us/op
+Iteration  10: 0,923 us/op
+
+# Run progress: 68,33% complete, ETA 00:06:24
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 1,235 us/op
+# Warmup Iteration   2: 0,921 us/op
+# Warmup Iteration   3: 0,913 us/op
+# Warmup Iteration   4: 0,912 us/op
+# Warmup Iteration   5: 0,914 us/op
+# Warmup Iteration   6: 0,910 us/op
+# Warmup Iteration   7: 0,914 us/op
+# Warmup Iteration   8: 0,913 us/op
+# Warmup Iteration   9: 0,913 us/op
+# Warmup Iteration  10: 0,912 us/op
+Iteration   1: 0,910 us/op
+Iteration   2: 0,908 us/op
+Iteration   3: 0,908 us/op
+Iteration   4: 0,908 us/op
+Iteration   5: 0,909 us/op
+Iteration   6: 0,909 us/op
+Iteration   7: 0,908 us/op
+Iteration   8: 0,938 us/op
+Iteration   9: 0,916 us/op
+Iteration  10: 0,915 us/op
+
+
+Result "it.unisa.nc26.digitronics.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_secondoRisultatoCorrisponde_true":
+  0,917 ±(99.9%) 0,007 us/op [Average]
+  (min, avg, max) = (0,908, 0,917, 0,938), stdev = 0,008
+  CI (99.9%): [0,910, 0,924] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson
+# Parameters: (risultati = 10)
+
+# Run progress: 70,00% complete, ETA 00:06:04
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 2,445 us/op
+# Warmup Iteration   2: 2,335 us/op
+# Warmup Iteration   3: 2,332 us/op
+# Warmup Iteration   4: 2,333 us/op
+# Warmup Iteration   5: 2,331 us/op
+# Warmup Iteration   6: 2,335 us/op
+# Warmup Iteration   7: 2,331 us/op
+# Warmup Iteration   8: 2,331 us/op
+# Warmup Iteration   9: 2,331 us/op
+# Warmup Iteration  10: 2,331 us/op
+Iteration   1: 2,332 us/op
+Iteration   2: 2,331 us/op
+Iteration   3: 2,331 us/op
+Iteration   4: 2,334 us/op
+Iteration   5: 2,331 us/op
+Iteration   6: 2,334 us/op
+Iteration   7: 2,331 us/op
+Iteration   8: 2,331 us/op
+Iteration   9: 2,332 us/op
+Iteration  10: 2,331 us/op
+
+# Run progress: 71,67% complete, ETA 00:05:44
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 2,442 us/op
+# Warmup Iteration   2: 2,326 us/op
+# Warmup Iteration   3: 2,322 us/op
+# Warmup Iteration   4: 2,324 us/op
+# Warmup Iteration   5: 2,322 us/op
+# Warmup Iteration   6: 2,323 us/op
+# Warmup Iteration   7: 2,321 us/op
+# Warmup Iteration   8: 2,322 us/op
+# Warmup Iteration   9: 2,322 us/op
+# Warmup Iteration  10: 2,321 us/op
+Iteration   1: 2,323 us/op
+Iteration   2: 2,322 us/op
+Iteration   3: 2,322 us/op
+Iteration   4: 2,322 us/op
+Iteration   5: 2,323 us/op
+Iteration   6: 2,322 us/op
+Iteration   7: 2,324 us/op
+Iteration   8: 2,322 us/op
+Iteration   9: 2,322 us/op
+Iteration  10: 2,323 us/op
+
+
+Result "it.unisa.nc26.digitronics.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson":
+  2,327 ±(99.9%) 0,004 us/op [Average]
+  (min, avg, max) = (2,322, 2,327, 2,334), stdev = 0,005
+  CI (99.9%): [2,323, 2,331] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson
+# Parameters: (risultati = 100)
+
+# Run progress: 73,33% complete, ETA 00:05:24
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 26,170 us/op
+# Warmup Iteration   2: 24,970 us/op
+# Warmup Iteration   3: 24,910 us/op
+# Warmup Iteration   4: 25,101 us/op
+# Warmup Iteration   5: 25,114 us/op
+# Warmup Iteration   6: 25,013 us/op
+# Warmup Iteration   7: 24,962 us/op
+# Warmup Iteration   8: 25,438 us/op
+# Warmup Iteration   9: 25,004 us/op
+# Warmup Iteration  10: 24,965 us/op
+Iteration   1: 24,937 us/op
+Iteration   2: 24,975 us/op
+Iteration   3: 24,920 us/op
+Iteration   4: 24,936 us/op
+Iteration   5: 25,008 us/op
+Iteration   6: 24,950 us/op
+Iteration   7: 24,948 us/op
+Iteration   8: 24,921 us/op
+Iteration   9: 24,899 us/op
+Iteration  10: 24,909 us/op
+
+# Run progress: 75,00% complete, ETA 00:05:03
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 26,220 us/op
+# Warmup Iteration   2: 25,069 us/op
+# Warmup Iteration   3: 24,980 us/op
+# Warmup Iteration   4: 24,964 us/op
+# Warmup Iteration   5: 24,990 us/op
+# Warmup Iteration   6: 25,049 us/op
+# Warmup Iteration   7: 24,964 us/op
+# Warmup Iteration   8: 24,976 us/op
+# Warmup Iteration   9: 25,405 us/op
+# Warmup Iteration  10: 25,247 us/op
+Iteration   1: 25,112 us/op
+Iteration   2: 25,063 us/op
+Iteration   3: 25,082 us/op
+Iteration   4: 25,011 us/op
+Iteration   5: 24,993 us/op
+Iteration   6: 25,015 us/op
+Iteration   7: 25,042 us/op
+Iteration   8: 25,085 us/op
+Iteration   9: 25,075 us/op
+Iteration  10: 25,067 us/op
+
+
+Result "it.unisa.nc26.digitronics.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson":
+  24,997 ±(99.9%) 0,059 us/op [Average]
+  (min, avg, max) = (24,899, 24,997, 25,112), stdev = 0,068
+  CI (99.9%): [24,938, 25,056] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson
+# Parameters: (risultati = 1000)
+
+# Run progress: 76,67% complete, ETA 00:04:43
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 252,014 us/op
+# Warmup Iteration   2: 237,319 us/op
+# Warmup Iteration   3: 236,473 us/op
+# Warmup Iteration   4: 236,547 us/op
+# Warmup Iteration   5: 236,549 us/op
+# Warmup Iteration   6: 236,390 us/op
+# Warmup Iteration   7: 235,988 us/op
+# Warmup Iteration   8: 235,813 us/op
+# Warmup Iteration   9: 236,289 us/op
+# Warmup Iteration  10: 235,942 us/op
+Iteration   1: 236,051 us/op
+Iteration   2: 235,924 us/op
+Iteration   3: 236,059 us/op
+Iteration   4: 236,214 us/op
+Iteration   5: 235,950 us/op
+Iteration   6: 236,779 us/op
+Iteration   7: 236,729 us/op
+Iteration   8: 236,766 us/op
+Iteration   9: 236,996 us/op
+Iteration  10: 237,340 us/op
+
+# Run progress: 78,33% complete, ETA 00:04:23
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 250,754 us/op
+# Warmup Iteration   2: 236,264 us/op
+# Warmup Iteration   3: 235,826 us/op
+# Warmup Iteration   4: 235,785 us/op
+# Warmup Iteration   5: 235,800 us/op
+# Warmup Iteration   6: 235,720 us/op
+# Warmup Iteration   7: 235,736 us/op
+# Warmup Iteration   8: 235,780 us/op
+# Warmup Iteration   9: 235,879 us/op
+# Warmup Iteration  10: 236,012 us/op
+Iteration   1: 235,695 us/op
+Iteration   2: 236,025 us/op
+Iteration   3: 236,253 us/op
+Iteration   4: 235,780 us/op
+Iteration   5: 235,842 us/op
+Iteration   6: 235,596 us/op
+Iteration   7: 235,613 us/op
+Iteration   8: 235,518 us/op
+Iteration   9: 235,592 us/op
+Iteration  10: 236,655 us/op
+
+
+Result "it.unisa.nc26.digitronics.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson":
+  236,169 ±(99.9%) 0,462 us/op [Average]
+  (min, avg, max) = (235,518, 236,169, 237,340), stdev = 0,532
+  CI (99.9%): [235,707, 236,631] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.infoProdotto.controller.RisultatiInJsonTest_JU5Benchmark._Benchmark.benchmark_centoProdotti_tuttiNelloStessoOrdine
+
+# Run progress: 80,00% complete, ETA 00:04:02
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 197,630 us/op
+# Warmup Iteration   2: 187,260 us/op
+# Warmup Iteration   3: 188,571 us/op
+# Warmup Iteration   4: 188,985 us/op
+# Warmup Iteration   5: 195,434 us/op
+# Warmup Iteration   6: 189,159 us/op
+# Warmup Iteration   7: 190,179 us/op
+# Warmup Iteration   8: 189,788 us/op
+# Warmup Iteration   9: 188,954 us/op
+# Warmup Iteration  10: 188,984 us/op
+Iteration   1: 190,496 us/op
+Iteration   2: 189,115 us/op
+Iteration   3: 190,432 us/op
+Iteration   4: 189,331 us/op
+Iteration   5: 189,338 us/op
+Iteration   6: 190,295 us/op
+Iteration   7: 189,381 us/op
+Iteration   8: 189,849 us/op
+Iteration   9: 189,108 us/op
+Iteration  10: 189,820 us/op
+
+# Run progress: 81,67% complete, ETA 00:03:42
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 201,310 us/op
+# Warmup Iteration   2: 187,187 us/op
+# Warmup Iteration   3: 190,150 us/op
+# Warmup Iteration   4: 190,107 us/op
+# Warmup Iteration   5: 190,365 us/op
+# Warmup Iteration   6: 190,560 us/op
+# Warmup Iteration   7: 190,766 us/op
+# Warmup Iteration   8: 190,440 us/op
+# Warmup Iteration   9: 189,712 us/op
+# Warmup Iteration  10: 190,063 us/op
+Iteration   1: 189,512 us/op
+Iteration   2: 189,863 us/op
+Iteration   3: 190,553 us/op
+Iteration   4: 190,691 us/op
+Iteration   5: 190,623 us/op
+Iteration   6: 189,645 us/op
+Iteration   7: 191,001 us/op
+Iteration   8: 190,656 us/op
+Iteration   9: 190,801 us/op
+Iteration  10: 190,349 us/op
+
+
+Result "it.unisa.nc26.digitronics.infoProdotto.controller.RisultatiInJsonTest_JU5Benchmark._Benchmark.benchmark_centoProdotti_tuttiNelloStessoOrdine":
+  190,043 ±(99.9%) 0,532 us/op [Average]
+  (min, avg, max) = (189,108, 190,043, 191,001), stdev = 0,613
+  CI (99.9%): [189,511, 190,575] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.infoProdotto.controller.RisultatiInJsonTest_JU5Benchmark._Benchmark.benchmark_unProdotto_contieneTuttiICampi
+
+# Run progress: 83,33% complete, ETA 00:03:22
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 2,917 us/op
+# Warmup Iteration   2: 2,580 us/op
+# Warmup Iteration   3: 2,629 us/op
+# Warmup Iteration   4: 2,625 us/op
+# Warmup Iteration   5: 2,626 us/op
+# Warmup Iteration   6: 2,610 us/op
+# Warmup Iteration   7: 2,631 us/op
+# Warmup Iteration   8: 2,625 us/op
+# Warmup Iteration   9: 2,628 us/op
+# Warmup Iteration  10: 2,627 us/op
+Iteration   1: 2,614 us/op
+Iteration   2: 2,632 us/op
+Iteration   3: 2,631 us/op
+Iteration   4: 2,629 us/op
+Iteration   5: 2,630 us/op
+Iteration   6: 2,625 us/op
+Iteration   7: 2,628 us/op
+Iteration   8: 2,631 us/op
+Iteration   9: 2,625 us/op
+Iteration  10: 2,623 us/op
+
+# Run progress: 85,00% complete, ETA 00:03:02
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 2,906 us/op
+# Warmup Iteration   2: 2,562 us/op
+# Warmup Iteration   3: 2,621 us/op
+# Warmup Iteration   4: 2,628 us/op
+# Warmup Iteration   5: 2,621 us/op
+# Warmup Iteration   6: 2,618 us/op
+# Warmup Iteration   7: 2,606 us/op
+# Warmup Iteration   8: 2,618 us/op
+# Warmup Iteration   9: 2,614 us/op
+# Warmup Iteration  10: 2,615 us/op
+Iteration   1: 2,614 us/op
+Iteration   2: 2,603 us/op
+Iteration   3: 2,617 us/op
+Iteration   4: 2,617 us/op
+Iteration   5: 2,619 us/op
+Iteration   6: 2,620 us/op
+Iteration   7: 2,605 us/op
+Iteration   8: 2,621 us/op
+Iteration   9: 2,621 us/op
+Iteration  10: 2,617 us/op
+
+
+Result "it.unisa.nc26.digitronics.infoProdotto.controller.RisultatiInJsonTest_JU5Benchmark._Benchmark.benchmark_unProdotto_contieneTuttiICampi":
+  2,621 ±(99.9%) 0,007 us/op [Average]
+  (min, avg, max) = (2,603, 2,621, 2,632), stdev = 0,008
+  CI (99.9%): [2,614, 2,628] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.registrazione.controller.DatiRegistrazioneValidiTest_JU5Benchmark._Benchmark.benchmark_datiValidi_true
+
+# Run progress: 86,67% complete, ETA 00:02:41
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,995 us/op
+# Warmup Iteration   2: 0,892 us/op
+# Warmup Iteration   3: 0,882 us/op
+# Warmup Iteration   4: 0,881 us/op
+# Warmup Iteration   5: 0,881 us/op
+# Warmup Iteration   6: 0,881 us/op
+# Warmup Iteration   7: 0,881 us/op
+# Warmup Iteration   8: 0,888 us/op
+# Warmup Iteration   9: 0,885 us/op
+# Warmup Iteration  10: 0,883 us/op
+Iteration   1: 0,882 us/op
+Iteration   2: 0,881 us/op
+Iteration   3: 0,885 us/op
+Iteration   4: 0,882 us/op
+Iteration   5: 0,884 us/op
+Iteration   6: 0,884 us/op
+Iteration   7: 0,882 us/op
+Iteration   8: 0,883 us/op
+Iteration   9: 0,884 us/op
+Iteration  10: 0,878 us/op
+
+# Run progress: 88,33% complete, ETA 00:02:21
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,990 us/op
+# Warmup Iteration   2: 0,891 us/op
+# Warmup Iteration   3: 0,888 us/op
+# Warmup Iteration   4: 0,882 us/op
+# Warmup Iteration   5: 0,879 us/op
+# Warmup Iteration   6: 0,884 us/op
+# Warmup Iteration   7: 0,880 us/op
+# Warmup Iteration   8: 0,883 us/op
+# Warmup Iteration   9: 0,881 us/op
+# Warmup Iteration  10: 0,881 us/op
+Iteration   1: 0,878 us/op
+Iteration   2: 0,880 us/op
+Iteration   3: 0,882 us/op
+Iteration   4: 0,884 us/op
+Iteration   5: 0,880 us/op
+Iteration   6: 0,883 us/op
+Iteration   7: 0,879 us/op
+Iteration   8: 0,880 us/op
+Iteration   9: 0,880 us/op
+Iteration  10: 0,879 us/op
+
+
+Result "it.unisa.nc26.digitronics.registrazione.controller.DatiRegistrazioneValidiTest_JU5Benchmark._Benchmark.benchmark_datiValidi_true":
+  0,881 ±(99.9%) 0,002 us/op [Average]
+  (min, avg, max) = (0,878, 0,881, 0,885), stdev = 0,002
+  CI (99.9%): [0,880, 0,883] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.registrazione.controller.DatiRegistrazioneValidiTest_JU5Benchmark._Benchmark.benchmark_emailSenzaDominio_false
+
+# Run progress: 90,00% complete, ETA 00:02:01
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,914 us/op
+# Warmup Iteration   2: 0,814 us/op
+# Warmup Iteration   3: 0,809 us/op
+# Warmup Iteration   4: 0,805 us/op
+# Warmup Iteration   5: 0,804 us/op
+# Warmup Iteration   6: 0,803 us/op
+# Warmup Iteration   7: 0,804 us/op
+# Warmup Iteration   8: 0,803 us/op
+# Warmup Iteration   9: 0,802 us/op
+# Warmup Iteration  10: 0,804 us/op
+Iteration   1: 0,803 us/op
+Iteration   2: 0,805 us/op
+Iteration   3: 0,804 us/op
+Iteration   4: 0,802 us/op
+Iteration   5: 0,801 us/op
+Iteration   6: 0,803 us/op
+Iteration   7: 0,803 us/op
+Iteration   8: 0,808 us/op
+Iteration   9: 0,806 us/op
+Iteration  10: 0,804 us/op
+
+# Run progress: 91,67% complete, ETA 00:01:41
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 0,910 us/op
+# Warmup Iteration   2: 0,816 us/op
+# Warmup Iteration   3: 0,810 us/op
+# Warmup Iteration   4: 0,810 us/op
+# Warmup Iteration   5: 0,810 us/op
+# Warmup Iteration   6: 0,807 us/op
+# Warmup Iteration   7: 0,806 us/op
+# Warmup Iteration   8: 0,805 us/op
+# Warmup Iteration   9: 0,807 us/op
+# Warmup Iteration  10: 0,806 us/op
+Iteration   1: 0,808 us/op
+Iteration   2: 0,807 us/op
+Iteration   3: 0,806 us/op
+Iteration   4: 0,809 us/op
+Iteration   5: 0,809 us/op
+Iteration   6: 0,804 us/op
+Iteration   7: 0,804 us/op
+Iteration   8: 0,804 us/op
+Iteration   9: 0,807 us/op
+Iteration  10: 0,805 us/op
+
+
+Result "it.unisa.nc26.digitronics.registrazione.controller.DatiRegistrazioneValidiTest_JU5Benchmark._Benchmark.benchmark_emailSenzaDominio_false":
+  0,805 ±(99.9%) 0,002 us/op [Average]
+  (min, avg, max) = (0,801, 0,805, 0,809), stdev = 0,002
+  CI (99.9%): [0,803, 0,807] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.registrazione.controller.ValidazioneRegistrazioneBenchmark.datiValidi
+
+# Run progress: 93,33% complete, ETA 00:01:20
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 827,186 ns/op
+# Warmup Iteration   2: 760,677 ns/op
+# Warmup Iteration   3: 757,214 ns/op
+# Warmup Iteration   4: 758,396 ns/op
+# Warmup Iteration   5: 758,688 ns/op
+# Warmup Iteration   6: 755,708 ns/op
+# Warmup Iteration   7: 752,642 ns/op
+# Warmup Iteration   8: 754,456 ns/op
+# Warmup Iteration   9: 754,142 ns/op
+# Warmup Iteration  10: 756,432 ns/op
+Iteration   1: 753,456 ns/op
+Iteration   2: 755,422 ns/op
+Iteration   3: 753,420 ns/op
+Iteration   4: 754,557 ns/op
+Iteration   5: 760,620 ns/op
+Iteration   6: 758,921 ns/op
+Iteration   7: 758,176 ns/op
+Iteration   8: 757,023 ns/op
+Iteration   9: 757,924 ns/op
+Iteration  10: 758,921 ns/op
+
+# Run progress: 95,00% complete, ETA 00:01:00
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 829,720 ns/op
+# Warmup Iteration   2: 753,111 ns/op
+# Warmup Iteration   3: 750,027 ns/op
+# Warmup Iteration   4: 749,559 ns/op
+# Warmup Iteration   5: 749,850 ns/op
+# Warmup Iteration   6: 749,883 ns/op
+# Warmup Iteration   7: 748,050 ns/op
+# Warmup Iteration   8: 744,464 ns/op
+# Warmup Iteration   9: 743,825 ns/op
+# Warmup Iteration  10: 746,071 ns/op
+Iteration   1: 747,851 ns/op
+Iteration   2: 747,329 ns/op
+Iteration   3: 745,360 ns/op
+Iteration   4: 746,551 ns/op
+Iteration   5: 751,310 ns/op
+Iteration   6: 747,929 ns/op
+Iteration   7: 748,448 ns/op
+Iteration   8: 746,775 ns/op
+Iteration   9: 748,133 ns/op
+Iteration  10: 748,275 ns/op
+
+
+Result "it.unisa.nc26.digitronics.registrazione.controller.ValidazioneRegistrazioneBenchmark.datiValidi":
+  752,320 ±(99.9%) 4,399 ns/op [Average]
+  (min, avg, max) = (745,360, 752,320, 760,620), stdev = 5,065
+  CI (99.9%): [747,921, 756,719] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13, OpenJDK 64-Bit Server VM, 21.0.13+9-LTS
+# VM invoker: /Users/giop378/.sdkman/candidates/java/21.0.13.0+9-tem/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 10 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: it.unisa.nc26.digitronics.registrazione.controller.ValidazioneRegistrazioneBenchmark.primoCampoErrato
+
+# Run progress: 96,67% complete, ETA 00:00:40
+# Fork: 1 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 205,551 ns/op
+# Warmup Iteration   2: 191,236 ns/op
+# Warmup Iteration   3: 190,821 ns/op
+# Warmup Iteration   4: 190,496 ns/op
+# Warmup Iteration   5: 190,243 ns/op
+# Warmup Iteration   6: 190,429 ns/op
+# Warmup Iteration   7: 190,343 ns/op
+# Warmup Iteration   8: 190,439 ns/op
+# Warmup Iteration   9: 190,352 ns/op
+# Warmup Iteration  10: 190,332 ns/op
+Iteration   1: 190,534 ns/op
+Iteration   2: 190,493 ns/op
+Iteration   3: 190,182 ns/op
+Iteration   4: 190,314 ns/op
+Iteration   5: 190,195 ns/op
+Iteration   6: 190,508 ns/op
+Iteration   7: 190,269 ns/op
+Iteration   8: 190,506 ns/op
+Iteration   9: 190,175 ns/op
+Iteration  10: 190,273 ns/op
+
+# Run progress: 98,33% complete, ETA 00:00:20
+# Fork: 2 of 2
+The Dynamic Halt is NOT Active
+# Warmup Iteration   1: 205,224 ns/op
+# Warmup Iteration   2: 191,838 ns/op
+# Warmup Iteration   3: 190,931 ns/op
+# Warmup Iteration   4: 191,191 ns/op
+# Warmup Iteration   5: 191,035 ns/op
+# Warmup Iteration   6: 191,085 ns/op
+# Warmup Iteration   7: 191,109 ns/op
+# Warmup Iteration   8: 191,104 ns/op
+# Warmup Iteration   9: 190,371 ns/op
+# Warmup Iteration  10: 190,301 ns/op
+Iteration   1: 190,230 ns/op
+Iteration   2: 190,468 ns/op
+Iteration   3: 190,372 ns/op
+Iteration   4: 190,300 ns/op
+Iteration   5: 190,087 ns/op
+Iteration   6: 189,921 ns/op
+Iteration   7: 190,468 ns/op
+Iteration   8: 190,040 ns/op
+Iteration   9: 190,134 ns/op
+Iteration  10: 189,995 ns/op
+
+
+Result "it.unisa.nc26.digitronics.registrazione.controller.ValidazioneRegistrazioneBenchmark.primoCampoErrato":
+  190,273 ±(99.9%) 0,161 ns/op [Average]
+  (min, avg, max) = (189,921, 190,273, 190,534), stdev = 0,185
+  CI (99.9%): [190,113, 190,434] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:20:14
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                                                                                                                                              (dimensione)  (presente)  (risultati)  Mode  Cnt     Score    Error  Units
+i.u.n.d.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello                                                                                                                            5         N/A          N/A  avgt   20     0,082 ±  0,001  us/op
+i.u.n.d.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello                                                                                                                           50         N/A          N/A  avgt   20     0,915 ±  0,020  us/op
+i.u.n.d.autenticazione.controller.MergeCarrelloBenchmark.mergeCarrello                                                                                                                          500         N/A          N/A  avgt   20     9,511 ±  0,018  us/op
+i.u.n.d.autenticazione.controller.MergeCarrelloBenchmark.soloCopia                                                                                                                                5         N/A          N/A  avgt   20     0,046 ±  0,001  us/op
+i.u.n.d.autenticazione.controller.MergeCarrelloBenchmark.soloCopia                                                                                                                               50         N/A          N/A  avgt   20     0,440 ±  0,001  us/op
+i.u.n.d.autenticazione.controller.MergeCarrelloBenchmark.soloCopia                                                                                                                              500         N/A          N/A  avgt   20     4,429 ±  0,015  us/op
+i.u.n.d.autenticazione.controller.MergeCarrelloTest_JU5Benchmark._Benchmark.benchmark_carrelliGrandi_metaInComune                                                                               N/A         N/A          N/A  avgt   20     1,344 ±  0,030  us/op
+i.u.n.d.autenticazione.controller.MergeCarrelloTest_JU5Benchmark._Benchmark.benchmark_stessoProdotto_quantitaSommate                                                                            N/A         N/A          N/A  avgt   20     0,120 ±  0,001  us/op
+i.u.n.d.gestioneOrdine.controller.ValidaDatiCheckoutTest_JU5Benchmark._Benchmark.benchmark_cartaScaduta_lanciaEccezione                                                                         N/A         N/A          N/A  avgt   20     2,935 ±  0,010  us/op
+i.u.n.d.gestioneOrdine.controller.ValidaDatiCheckoutTest_JU5Benchmark._Benchmark.benchmark_datiValidi_nessunaEccezione                                                                          N/A         N/A          N/A  avgt   20     2,294 ±  0,005  us/op
+i.u.n.d.gestioneOrdine.controller.ValidazioneCheckoutBenchmark.datiValidi                                                                                                                       N/A         N/A          N/A  avgt   20  2072,576 ± 11,209  ns/op
+i.u.n.d.gestioneOrdine.controller.ValidazioneCheckoutBenchmark.primoCampoErrato                                                                                                                 N/A         N/A          N/A  avgt   20   827,003 ±  2,883  ns/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo                                                                                                    N/A        true            1  avgt   20     0,907 ±  0,002  us/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo                                                                                                    N/A        true           10  avgt   20     4,767 ±  0,018  us/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo                                                                                                    N/A        true           50  avgt   20    23,670 ±  0,041  us/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo                                                                                                    N/A       false            1  avgt   20     0,864 ±  0,006  us/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo                                                                                                    N/A       false           10  avgt   20     4,717 ±  0,028  us/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.ContieneIndirizzoBenchmark.contieneIndirizzo                                                                                                    N/A       false           50  avgt   20    22,765 ±  0,550  us/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_corrispondenzaEsatta_true                  N/A         N/A          N/A  avgt   20     0,828 ±  0,004  us/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_nessunRisultato_false                      N/A         N/A          N/A  avgt   20     0,534 ±  0,005  us/op
+i.u.n.d.gestioneOrdine.service.IndirizzoAdapter.OpenStreetMapVerificaIndirizzoApiAdapterImplTest_JU5Benchmark._Benchmark.benchmark_contieneIndirizzo_secondoRisultatoCorrisponde_true           N/A         N/A          N/A  avgt   20     0,917 ±  0,007  us/op
+i.u.n.d.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson                                                                                                                            N/A         N/A           10  avgt   20     2,327 ±  0,004  us/op
+i.u.n.d.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson                                                                                                                            N/A         N/A          100  avgt   20    24,997 ±  0,059  us/op
+i.u.n.d.infoProdotto.controller.RicercaJsonBenchmark.risultatiInJson                                                                                                                            N/A         N/A         1000  avgt   20   236,169 ±  0,462  us/op
+i.u.n.d.infoProdotto.controller.RisultatiInJsonTest_JU5Benchmark._Benchmark.benchmark_centoProdotti_tuttiNelloStessoOrdine                                                                      N/A         N/A          N/A  avgt   20   190,043 ±  0,532  us/op
+i.u.n.d.infoProdotto.controller.RisultatiInJsonTest_JU5Benchmark._Benchmark.benchmark_unProdotto_contieneTuttiICampi                                                                            N/A         N/A          N/A  avgt   20     2,621 ±  0,007  us/op
+i.u.n.d.registrazione.controller.DatiRegistrazioneValidiTest_JU5Benchmark._Benchmark.benchmark_datiValidi_true                                                                                  N/A         N/A          N/A  avgt   20     0,881 ±  0,002  us/op
+i.u.n.d.registrazione.controller.DatiRegistrazioneValidiTest_JU5Benchmark._Benchmark.benchmark_emailSenzaDominio_false                                                                          N/A         N/A          N/A  avgt   20     0,805 ±  0,002  us/op
+i.u.n.d.registrazione.controller.ValidazioneRegistrazioneBenchmark.datiValidi                                                                                                                   N/A         N/A          N/A  avgt   20   752,320 ±  4,399  ns/op
+i.u.n.d.registrazione.controller.ValidazioneRegistrazioneBenchmark.primoCampoErrato                                                                                                             N/A         N/A          N/A  avgt   20   190,273 ±  0,161  ns/op
+
+Benchmark result is saved to benchmarks/dopo.json
