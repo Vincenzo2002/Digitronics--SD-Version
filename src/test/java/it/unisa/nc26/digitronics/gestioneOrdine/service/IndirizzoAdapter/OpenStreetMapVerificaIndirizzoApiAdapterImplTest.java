@@ -16,8 +16,11 @@ import static org.mockito.Mockito.*;
  * Test di unità di {@link OpenStreetMapVerificaIndirizzoApiAdapterImpl}: costruzione dell'URL,
  * interpretazione della risposta JSON di Nominatim e chiamata HTTP. Nessun test effettua chiamate
  * di rete: le risposte dell'API sono stringhe JSON scritte nel test e la connessione è un mock.
+ *
+ * <p>La classe e i test {@code contieneIndirizzo_*} sono {@code public} di proposito: JU2JMH
+ * converte in benchmark solo test pubblici (vedi {@code src/ju2jmh/java}). Non ridurne la visibilità.</p>
  */
-class OpenStreetMapVerificaIndirizzoApiAdapterImplTest {
+public class OpenStreetMapVerificaIndirizzoApiAdapterImplTest {
 
     private static final String RISPOSTA_ROMA = """
             [{"address": {"road": "Via Antonio Cantore", "city": "Roma", "postcode": "00195"}}]
@@ -49,28 +52,28 @@ class OpenStreetMapVerificaIndirizzoApiAdapterImplTest {
     // --- Indirizzo trovato ---
 
     @Test
-    void contieneIndirizzo_corrispondenzaEsatta_true() throws JsonProcessingException {
+    public void contieneIndirizzo_corrispondenzaEsatta_true() throws JsonProcessingException {
         assertTrue(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo(RISPOSTA_ROMA, "Via Antonio Cantore", "00195", "Roma"));
     }
 
     /** Città e via vengono confrontate senza distinguere maiuscole e minuscole. */
     @Test
-    void contieneIndirizzo_maiuscoleDiverse_true() throws JsonProcessingException {
+    public void contieneIndirizzo_maiuscoleDiverse_true() throws JsonProcessingException {
         assertTrue(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo(RISPOSTA_ROMA, "via antonio cantore", "00195", "ROMA"));
     }
 
     /** La via indicata può essere solo una parte del nome restituito. */
     @Test
-    void contieneIndirizzo_viaParziale_true() throws JsonProcessingException {
+    public void contieneIndirizzo_viaParziale_true() throws JsonProcessingException {
         assertTrue(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo(RISPOSTA_ROMA, "Cantore", "00195", "Roma"));
     }
 
     /** Una frazione (hamlet) vale come città. */
     @Test
-    void contieneIndirizzo_cittaComeFrazione_true() throws JsonProcessingException {
+    public void contieneIndirizzo_cittaComeFrazione_true() throws JsonProcessingException {
         String json = """
                 [{"address": {"road": "Piazza Duomo", "hamlet": "Pogerola", "postcode": "84011"}}]
                 """;
@@ -81,7 +84,7 @@ class OpenStreetMapVerificaIndirizzoApiAdapterImplTest {
 
     /** Un paese (village) vale come città. */
     @Test
-    void contieneIndirizzo_cittaComePaese_true() throws JsonProcessingException {
+    public void contieneIndirizzo_cittaComePaese_true() throws JsonProcessingException {
         String json = """
                 [{"address": {"road": "Via Roma", "village": "Furore", "postcode": "84010"}}]
                 """;
@@ -92,7 +95,7 @@ class OpenStreetMapVerificaIndirizzoApiAdapterImplTest {
 
     /** Basta che uno dei risultati corrisponda, anche se i precedenti non hanno l'indirizzo. */
     @Test
-    void contieneIndirizzo_secondoRisultatoCorrisponde_true() throws JsonProcessingException {
+    public void contieneIndirizzo_secondoRisultatoCorrisponde_true() throws JsonProcessingException {
         String json = """
                 [{"display_name": "senza address"},
                  {"address": {"road": "Via Antonio Cantore", "city": "Roma", "postcode": "00195"}}]
@@ -105,43 +108,43 @@ class OpenStreetMapVerificaIndirizzoApiAdapterImplTest {
     // --- Indirizzo non trovato ---
 
     @Test
-    void contieneIndirizzo_nessunRisultato_false() throws JsonProcessingException {
+    public void contieneIndirizzo_nessunRisultato_false() throws JsonProcessingException {
         assertFalse(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo("[]", "Via Antonio Cantore", "00195", "Roma"));
     }
 
     @Test
-    void contieneIndirizzo_rispostaNonArray_false() throws JsonProcessingException {
+    public void contieneIndirizzo_rispostaNonArray_false() throws JsonProcessingException {
         assertFalse(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo("{}", "Via Antonio Cantore", "00195", "Roma"));
     }
 
     @Test
-    void contieneIndirizzo_capDiverso_false() throws JsonProcessingException {
+    public void contieneIndirizzo_capDiverso_false() throws JsonProcessingException {
         assertFalse(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo(RISPOSTA_ROMA, "Via Antonio Cantore", "00196", "Roma"));
     }
 
     @Test
-    void contieneIndirizzo_cittaDiversa_false() throws JsonProcessingException {
+    public void contieneIndirizzo_cittaDiversa_false() throws JsonProcessingException {
         assertFalse(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo(RISPOSTA_ROMA, "Via Antonio Cantore", "00195", "Milano"));
     }
 
     @Test
-    void contieneIndirizzo_viaDiversa_false() throws JsonProcessingException {
+    public void contieneIndirizzo_viaDiversa_false() throws JsonProcessingException {
         assertFalse(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo(RISPOSTA_ROMA, "Via Nazionale", "00195", "Roma"));
     }
 
     @Test
-    void contieneIndirizzo_risultatoSenzaAddress_false() throws JsonProcessingException {
+    public void contieneIndirizzo_risultatoSenzaAddress_false() throws JsonProcessingException {
         assertFalse(OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo("[{\"display_name\": \"Roma\"}]", "Via Antonio Cantore", "00195", "Roma"));
     }
 
     @Test
-    void contieneIndirizzo_jsonNonValido_lanciaEccezione() {
+    public void contieneIndirizzo_jsonNonValido_lanciaEccezione() {
         assertThrows(JsonProcessingException.class, () -> OpenStreetMapVerificaIndirizzoApiAdapterImpl
                 .contieneIndirizzo("non è json", "Via Antonio Cantore", "00195", "Roma"));
     }
