@@ -165,6 +165,26 @@ The testing strategy, tested scenarios and local results are described in [`repo
 
 The coverage configuration, results and improvement plan are described in [`report/04_coverage.md`](report/04_coverage.md). The mutation testing configuration, results and improvement plan are described in [`report/04_mutation.md`](report/04_mutation.md).
 
+### Microbenchmarks
+
+```bash
+# Install AMBER's extended jmh-core once (required by the benchmarks profile)
+./mvnw install:install-file -Dfile=libs/jmh-core-1.37-all.jar \
+  -DgroupId=org.openjdk.jmh -DartifactId=jmh-core -Dversion=1.37-extended -Dpackaging=jar
+
+# Build target/benchmarks.jar and run the benchmarks with the fixed warm-up
+./mvnw clean -Pbenchmarks package -DskipTests
+java -jar target/benchmarks.jar -hmodel ""
+
+# Run them with AMBER's dynamic warm-up (requires the JPT service on localhost:5001)
+java -jar target/benchmarks.jar -w 100ms -r 100ms
+```
+
+* **JMH** benchmarks are in `src/jmh/java`; benchmarks generated with **JU2JMH** are in `src/ju2jmh/java`. Results are stored in [`benchmarks/`](benchmarks/).
+* The `benchmarks` profile does not change the normal build, the CI or the Docker image.
+
+The selected methods, the warm-up configuration derived from AMBER, the results and the JSON serialization improvement are described in [`report/06_benchmarking.md`](report/06_benchmarking.md).
+
 ## Continuous integration
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `./mvnw clean verify` on JDK 21 followed by PITest for every push to any branch and every pull request to `main`/`master`. The workflow can also be started manually from the Actions tab. It stores the test, JaCoCo and PITest reports and the WAR as artifacts. A separate job publishes the JaCoCo XML report to [Codecov](https://app.codecov.io/github/vincenzo2002/digitronics--sd-version) using the `CODECOV_TOKEN` repository secret. The Docker jobs depend on the build and quality gates.
