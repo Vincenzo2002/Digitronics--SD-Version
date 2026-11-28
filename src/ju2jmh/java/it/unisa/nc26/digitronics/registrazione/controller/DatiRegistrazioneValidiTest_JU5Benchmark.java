@@ -47,9 +47,11 @@ public class DatiRegistrazioneValidiTest_JU5Benchmark {
         assertFalse(RegistrazioneServlet.datiRegistrazioneValidi(null, "Rossi", "mario.rossi@studenti.unisa.it", "password1"));
     }
 
-    // Configurazione aggiunta a mano (JU2JMH non la genera): la stessa dei benchmark in src/jmh/java
+    // Configurazione aggiunta a mano (JU2JMH non la genera): la stessa dei benchmark in src/jmh/java,
+    // compreso il warmup dinamico con AMBER (vedi i benchmark in src/jmh/java per le opzioni da riga di comando)
+    @org.openjdk.jmh.annotations.DynamicHalt(model = "oscnn")
     @org.openjdk.jmh.annotations.Fork(2)
-    @org.openjdk.jmh.annotations.Warmup(iterations = 5, time = 1, timeUnit = java.util.concurrent.TimeUnit.SECONDS)
+    @org.openjdk.jmh.annotations.Warmup(iterations = 10, time = 1, timeUnit = java.util.concurrent.TimeUnit.SECONDS)
     @org.openjdk.jmh.annotations.Measurement(iterations = 10, time = 1, timeUnit = java.util.concurrent.TimeUnit.SECONDS)
     @org.openjdk.jmh.annotations.BenchmarkMode(org.openjdk.jmh.annotations.Mode.AverageTime)
     @org.openjdk.jmh.annotations.OutputTimeUnit(java.util.concurrent.TimeUnit.MICROSECONDS)

@@ -9,10 +9,15 @@ import java.util.concurrent.TimeUnit;
  * ({@link RegistrazioneServlet#datiRegistrazioneValidi}), senza il salvataggio dell'utente.
  */
 @Fork(2)
-@Warmup(iterations = 5, time = 1, timeUnit = TimeUnit.SECONDS)
+// Warmup ricavato da AMBER: warmup giudicato stabile entro 10,7 s in 59 fork su 60 (benchmarks/amber.txt)
+@Warmup(iterations = 10, time = 1, timeUnit = TimeUnit.SECONDS)
 @Measurement(iterations = 10, time = 1, timeUnit = TimeUnit.SECONDS)
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.NANOSECONDS)
+// Warmup dinamico con AMBER: decide lui quante iterazioni eseguire (le iterazioni vanno portate
+// a 100 ms con -w 100ms -r 100ms). @Warmup e @Measurement restano la configurazione fissa,
+// usata quando AMBER è disattivato con -hmodel ""
+@DynamicHalt(model = "oscnn")
 @State(Scope.Benchmark)
 public class ValidazioneRegistrazioneBenchmark {
 

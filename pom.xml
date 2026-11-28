@@ -230,12 +230,15 @@
             <id>benchmarks</id>
             <properties>
                 <jmh.version>1.37</jmh.version>
+                <!-- jmh-core esteso da AMBER (warmup dinamico con @DynamicHalt): libs/jmh-core-1.37-all.jar,
+                     da installare una volta nel repository Maven locale con install:install-file -->
+                <amber.version>1.37-extended</amber.version>
             </properties>
             <dependencies>
                 <dependency>
                     <groupId>org.openjdk.jmh</groupId>
                     <artifactId>jmh-core</artifactId>
-                    <version>${jmh.version}</version>
+                    <version>${amber.version}</version>
                     <scope>test</scope>
                 </dependency>
                 <dependency>
@@ -284,11 +287,25 @@
                             <execution>
                                 <id>default-testCompile</id>
                                 <configuration>
+                                    <!-- Il processor genera l'elenco dei benchmark con le classi di jmh-core: deve usare
+                                         quello di AMBER, altrimenti l'elenco non contiene i campi di @DynamicHalt
+                                         e il runner esteso non riesce a leggerlo -->
                                     <annotationProcessorPaths>
                                         <path>
                                             <groupId>org.openjdk.jmh</groupId>
                                             <artifactId>jmh-generator-annprocess</artifactId>
                                             <version>${jmh.version}</version>
+                                            <exclusions>
+                                                <exclusion>
+                                                    <groupId>org.openjdk.jmh</groupId>
+                                                    <artifactId>jmh-core</artifactId>
+                                                </exclusion>
+                                            </exclusions>
+                                        </path>
+                                        <path>
+                                            <groupId>org.openjdk.jmh</groupId>
+                                            <artifactId>jmh-core</artifactId>
+                                            <version>${amber.version}</version>
                                         </path>
                                     </annotationProcessorPaths>
                                 </configuration>
