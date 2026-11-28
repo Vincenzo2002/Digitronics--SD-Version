@@ -13,7 +13,6 @@ import com.fasterxml.jackson.core.JsonGenerator;
 
 import java.io.IOException;
 import java.io.StringWriter;
-import java.io.UncheckedIOException;
 import java.util.List;
 
 /**
@@ -98,8 +97,9 @@ public class ProdottoRicercaServlet extends HttpServlet {
      *
      * @param risultati i prodotti trovati dalla ricerca
      * @return l'array JSON dei prodotti, come stringa
+     * @throws IOException se la scrittura del JSON fallisce
      */
-    static String risultatiInJson(List<Prodotto> risultati) {
+    static String risultatiInJson(List<Prodotto> risultati) throws IOException {
         StringWriter json = new StringWriter();
         try (JsonGenerator generatore = JSON_FACTORY.createGenerator(json)) {
             generatore.writeStartArray();
@@ -116,9 +116,6 @@ public class ProdottoRicercaServlet extends HttpServlet {
                 generatore.writeEndObject();
             }
             generatore.writeEndArray();
-        } catch (IOException e) {
-            // Uno StringWriter non lancia IOException: il caso non si verifica
-            throw new UncheckedIOException(e);
         }
         return json.toString();
     }

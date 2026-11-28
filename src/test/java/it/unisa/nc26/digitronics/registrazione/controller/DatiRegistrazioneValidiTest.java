@@ -40,4 +40,24 @@ public class DatiRegistrazioneValidiTest {
         assertFalse(RegistrazioneServlet.datiRegistrazioneValidi(
                 null, "Rossi", "mario.rossi@studenti.unisa.it", "password1"));
     }
+
+    /** Anche il cognome è obbligatorio, a nome valido. */
+    @Test
+    public void cognomeMancante_false() {
+        assertFalse(RegistrazioneServlet.datiRegistrazioneValidi(
+                "Mario", null, "mario.rossi@studenti.unisa.it", "password1"));
+    }
+
+    /** Il cognome può contenere solo lettere, spazi e apostrofi. */
+    @Test
+    public void cognomeConCifre_false() {
+        assertFalse(RegistrazioneServlet.datiRegistrazioneValidi(
+                "Mario", "Rossi1", "mario.rossi@studenti.unisa.it", "password1"));
+    }
+
+    /** Anche l'email è obbligatoria. */
+    @Test
+    public void emailMancante_false() {
+        assertFalse(RegistrazioneServlet.datiRegistrazioneValidi("Mario", "Rossi", null, "password1"));
+    }
 }

@@ -3,6 +3,7 @@ package it.unisa.nc26.digitronics.infoProdotto.controller;
 import it.unisa.nc26.digitronics.model.bean.Prodotto;
 import org.openjdk.jmh.annotations.*;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -54,7 +55,7 @@ public class RicercaJsonBenchmark {
     }
 
     @Benchmark
-    public String risultatiInJson() {
+    public String risultatiInJson() throws IOException {
         return ProdottoRicercaServlet.risultatiInJson(prodotti);
     }
 }

@@ -8,6 +8,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.junit.jupiter.api.Test;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,7 +43,7 @@ public class RisultatiInJsonTest_JU5Benchmark {
      * Una ricerca senza risultati produce un array vuoto.
      */
     @Test
-    public void nessunProdotto_arrayVuoto() {
+    public void nessunProdotto_arrayVuoto() throws IOException {
         assertEquals("[]", ProdottoRicercaServlet.risultatiInJson(List.of()));
     }
 
