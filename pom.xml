@@ -244,10 +244,18 @@
                     <version>${jmh.version}</version>
                     <scope>test</scope>
                 </dependency>
+                <!-- Richiesto dalla classe base dei benchmark generati con JU2JMH (se.chalmers.ju2jmh.api.JU2JmhBenchmark) -->
+                <dependency>
+                    <groupId>junit</groupId>
+                    <artifactId>junit</artifactId>
+                    <version>4.13.2</version>
+                    <scope>test</scope>
+                </dependency>
             </dependencies>
             <build>
                 <plugins>
-                    <!-- Aggiunge src/jmh/java ai sorgenti di test: i benchmark vedono le classi del progetto e le librerie di test -->
+                    <!-- Aggiunge src/jmh/java (benchmark scritti a mano) e src/ju2jmh/java (benchmark generati con JU2JMH)
+                         ai sorgenti di test: i benchmark vedono le classi del progetto e le librerie di test -->
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>build-helper-maven-plugin</artifactId>
@@ -262,6 +270,7 @@
                                 <configuration>
                                     <sources>
                                         <source>src/jmh/java</source>
+                                        <source>src/ju2jmh/java</source>
                                     </sources>
                                 </configuration>
                             </execution>
