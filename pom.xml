@@ -204,6 +204,11 @@
                     <targetTests>
                         <param>it.unisa.nc26.digitronics.*</param>
                     </targetTests>
+                    <!-- Questi test richiedono le classi strumentate dal profilo openjml-rac. -->
+                    <excludedTestClasses>
+                        <param>it.unisa.nc26.digitronics.model.bean.ModelRacChecks</param>
+                        <param>it.unisa.nc26.digitronics.registrazione.service.RegistrazioneRacChecks</param>
+                    </excludedTestClasses>
                     <mutationThreshold>80</mutationThreshold>
                     <coverageThreshold>80</coverageThreshold>
                     <timeoutConstant>5000</timeoutConstant>
