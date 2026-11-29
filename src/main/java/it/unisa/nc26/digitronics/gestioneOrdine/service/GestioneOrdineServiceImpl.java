@@ -123,10 +123,10 @@ public class GestioneOrdineServiceImpl implements GestioneOrdineService {
      * Recupera un metodo di spedizione attraverso il nome.
      *
      * @param nome il nome del metodo di spedizione da recuperare
-     * @return il metodo di spedizione corrispondente al nome specificato
+     * @return il metodo di spedizione corrispondente al nome specificato, oppure {@code null} se assente
      */
     @Override
-    public MetodoSpedizione fetchMetodoSpedizioneByNome(String nome) {
+    public /*@ nullable @*/ MetodoSpedizione fetchMetodoSpedizioneByNome(String nome) {
         return metodoSpedizioneDAO.doRetrieveByName(nome);
     }
 
@@ -212,6 +212,9 @@ public class GestioneOrdineServiceImpl implements GestioneOrdineService {
      * @return la lista degli item associati all'ordine
      * @throws MyServletException se non vengono trovati item per l'ordine specificato
      */
+    /*@ also public behavior
+      @   ensures !\result.isEmpty();
+      @*/
     @Override
     public List<ItemOrdine> fetchItemOrder(int idOrdine) throws MyServletException {
         List<ItemOrdine> itemsOrdine = itemOrdineDAO.doRetrieveByOrdine(idOrdine);

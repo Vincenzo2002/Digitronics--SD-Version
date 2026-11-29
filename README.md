@@ -165,6 +165,27 @@ The testing strategy, tested scenarios and local results are described in [`repo
 
 The coverage configuration, results and improvement plan are described in [`report/04_coverage.md`](report/04_coverage.md). The mutation testing configuration, results and improvement plan are described in [`report/04_mutation.md`](report/04_mutation.md).
 
+### Formal verification with JML
+
+The [Lab 5 verification report](report/05_verification.md) documents the JML contracts and the results of static verification (ESC) and runtime assertion checking (RAC).
+
+With JDK 21 and OpenJML 21.0.29 on `PATH`, run ESC on the Model and Services selected for Lab 5.
+
+```bash
+./mvnw verify -P openjml
+```
+
+The profile supplies the classpath and runs OpenJML in one pass. Use `-Dopenjml.executable=/path/to/openjml` for an installation outside `PATH`. Maven reports a failed build when OpenJML reports unproved obligations.
+
+With JDK 21, set `OPENJML_HOME` to the directory that contains both `openjml` and `jmlruntime.jar`, then run the Lab 5 RAC cases.
+
+```bash
+export OPENJML_HOME="$HOME/Tools/openjml-21.0.29"
+./mvnw verify -P openjml-rac
+```
+
+This profile runs 18 RAC tests covering the Model, product Services, and user registration. It checks expected violations, including a rating of 0 and a simulated registration ID of 0. It writes the results to `target/surefire-reports-rac/`.
+
 ## Continuous integration
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `./mvnw clean verify` on JDK 21 followed by PITest for every push to any branch and every pull request to `main`/`master`. The workflow can also be started manually from the Actions tab. It stores the test, JaCoCo and PITest reports and the WAR as artifacts. A separate job publishes the JaCoCo XML report to [Codecov](https://app.codecov.io/github/vincenzo2002/digitronics--sd-version) using the `CODECOV_TOKEN` repository secret. The Docker jobs depend on the build and quality gates.

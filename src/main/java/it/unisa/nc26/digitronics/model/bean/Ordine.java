@@ -7,9 +7,10 @@ import java.util.Objects;
 /**
  * Classe che rappresenta un ordine effettuato da un utente.
  */
+/*@ nullable_by_default @*/
 public class Ordine {
     private int idOrdine;
-    private double totale;
+    private /*@ spec_public @*/ double totale;
     private int idUtente;
     private String cap;
     private String numeroCivico;
@@ -21,12 +22,14 @@ public class Ordine {
     private Date dataOrdine;
     private String città;
 
+    //@ public invariant 0.0 <= totale && totale <= Double.MAX_VALUE;
+
     /**
      * Restituisce l'ID dell'ordine.
      *
      * @return l'ID dell'ordine
      */
-    public int getIdOrdine() {
+    public /*@ pure @*/ int getIdOrdine() {
         return idOrdine;
     }
 
@@ -44,7 +47,8 @@ public class Ordine {
      *
      * @return il totale dell'ordine
      */
-    public double getTotale() {
+    //@ ensures \result == totale;
+    public /*@ pure @*/ double getTotale() {
         return totale;
     }
 
@@ -53,6 +57,11 @@ public class Ordine {
      *
      * @param totale il totale dell'ordine
      */
+    /*@ public normal_behavior
+      @   requires 0.0 <= totale && totale <= Double.MAX_VALUE;
+      @   assignable this.totale;
+      @   ensures this.totale == totale;
+      @*/
     public void setTotale(double totale) {
         this.totale = totale;
     }
@@ -62,7 +71,7 @@ public class Ordine {
      *
      * @return l'ID dell'utente
      */
-    public int getIdUtente() {
+    public /*@ pure @*/ int getIdUtente() {
         return idUtente;
     }
 
@@ -80,7 +89,7 @@ public class Ordine {
      *
      * @return il CAP dell'indirizzo
      */
-    public String getCap() {
+    public /*@ spec_pure @*/ String getCap() {
         return cap;
     }
 
@@ -98,7 +107,7 @@ public class Ordine {
      *
      * @return il numero civico dell'indirizzo
      */
-    public String getNumeroCivico() {
+    public /*@ spec_pure @*/ String getNumeroCivico() {
         return numeroCivico;
     }
 
@@ -116,7 +125,7 @@ public class Ordine {
      *
      * @return il nome del destinatario
      */
-    public String getNome() {
+    public /*@ spec_pure @*/ String getNome() {
         return nome;
     }
 
@@ -134,7 +143,7 @@ public class Ordine {
      *
      * @return il cognome del destinatario
      */
-    public String getCognome() {
+    public /*@ spec_pure @*/ String getCognome() {
         return cognome;
     }
 
@@ -152,7 +161,7 @@ public class Ordine {
      *
      * @return la via dell'indirizzo
      */
-    public String getVia() {
+    public /*@ spec_pure @*/ String getVia() {
         return via;
     }
 
@@ -170,7 +179,7 @@ public class Ordine {
      *
      * @return il numero di telefono del destinatario
      */
-    public String getTelefono() {
+    public /*@ pure @*/ String getTelefono() {
         return telefono;
     }
 
@@ -188,7 +197,7 @@ public class Ordine {
      *
      * @return il nome del metodo di spedizione
      */
-    public String getNomeMetodoSpedizione() {
+    public /*@ spec_pure @*/ String getNomeMetodoSpedizione() {
         return nomeMetodoSpedizione;
     }
 
@@ -206,7 +215,7 @@ public class Ordine {
      *
      * @return la data dell'ordine
      */
-    public Date getDataOrdine() {
+    public /*@ spec_pure @*/ Date getDataOrdine() {
         return dataOrdine;
     }
 
@@ -224,7 +233,7 @@ public class Ordine {
      *
      * @return la città dell'indirizzo
      */
-    public String getCittà() {
+    public /*@ spec_pure @*/ String getCittà() {
         return città;
     }
 
