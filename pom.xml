@@ -230,6 +230,124 @@
     </build>
 
     <profiles>
+        <!-- Microbenchmark JMH: attivo solo con -Pbenchmarks, così la build normale, la CI e Docker restano invariate -->
+        <profile>
+            <id>benchmarks</id>
+            <properties>
+                <jmh.version>1.37</jmh.version>
+                <!-- jmh-core esteso da AMBER (warmup dinamico con @DynamicHalt): libs/jmh-core-1.37-all.jar,
+                     da installare una volta nel repository Maven locale con install:install-file -->
+                <amber.version>1.37-extended</amber.version>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>org.openjdk.jmh</groupId>
+                    <artifactId>jmh-core</artifactId>
+                    <version>${amber.version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.openjdk.jmh</groupId>
+                    <artifactId>jmh-generator-annprocess</artifactId>
+                    <version>${jmh.version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <!-- Richiesto dalla classe base dei benchmark generati con JU2JMH (se.chalmers.ju2jmh.api.JU2JmhBenchmark) -->
+                <dependency>
+                    <groupId>junit</groupId>
+                    <artifactId>junit</artifactId>
+                    <version>4.13.2</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <!-- Aggiunge src/jmh/java (benchmark scritti a mano) e src/ju2jmh/java (benchmark generati con JU2JMH)
+                         ai sorgenti di test: i benchmark vedono le classi del progetto e le librerie di test -->
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <version>3.6.0</version>
+                        <executions>
+                            <execution>
+                                <id>add-jmh-sources</id>
+                                <phase>generate-test-sources</phase>
+                                <goals>
+                                    <goal>add-test-source</goal>
+                                </goals>
+                                <configuration>
+                                    <sources>
+                                        <source>src/jmh/java</source>
+                                        <source>src/ju2jmh/java</source>
+                                    </sources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <!-- Esegue l'annotation processor di JMH solo sulla compilazione dei test, dove si trovano i benchmark -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>default-testCompile</id>
+                                <configuration>
+                                    <!-- Il processor genera l'elenco dei benchmark con le classi di jmh-core: deve usare
+                                         quello di AMBER, altrimenti l'elenco non contiene i campi di @DynamicHalt
+                                         e il runner esteso non riesce a leggerlo -->
+                                    <annotationProcessorPaths>
+                                        <path>
+                                            <groupId>org.openjdk.jmh</groupId>
+                                            <artifactId>jmh-generator-annprocess</artifactId>
+                                            <version>${jmh.version}</version>
+                                            <exclusions>
+                                                <exclusion>
+                                                    <groupId>org.openjdk.jmh</groupId>
+                                                    <artifactId>jmh-core</artifactId>
+                                                </exclusion>
+                                            </exclusions>
+                                        </path>
+                                        <path>
+                                            <groupId>org.openjdk.jmh</groupId>
+                                            <artifactId>jmh-core</artifactId>
+                                            <version>${amber.version}</version>
+                                        </path>
+                                    </annotationProcessorPaths>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <!-- Crea target/benchmarks.jar accanto al WAR: lo shade partirebbe dal WAR, l'assembly dalle cartelle indicate -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-assembly-plugin</artifactId>
+                        <version>3.7.1</version>
+                        <executions>
+                            <execution>
+                                <id>benchmarks-jar</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>single</goal>
+                                </goals>
+                                <configuration>
+                                    <descriptors>
+                                        <descriptor>src/assembly/benchmarks.xml</descriptor>
+                                    </descriptors>
+                                    <finalName>benchmarks</finalName>
+                                    <appendAssemblyId>false</appendAssemblyId>
+                                    <attach>false</attach>
+                                    <archive>
+                                        <manifest>
+                                            <mainClass>org.openjdk.jmh.Main</mainClass>
+                                        </manifest>
+                                    </archive>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
         <profile>
             <id>openjml</id>
             <properties>
