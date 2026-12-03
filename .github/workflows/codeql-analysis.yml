@@ -1,13 +1,10 @@
 name: CodeQL Analysis
 
-# Analisi a ogni push su master, a ogni pull request verso il branch principale,
-# una volta a settimana (per le nuove regole di CodeQL anche senza modifiche al codice)
-# e manualmente dalla tab Actions.
+# Su push e pull request l'analisi parte da ci.yml (job "Security checks"), dopo
+# il successo di build e test. Qui restano l'esecuzione settimanale, per applicare
+# le nuove regole di CodeQL anche senza modifiche al codice, e l'avvio manuale.
 on:
-  push:
-    branches: [ master ]
-  pull_request:
-    branches: [ main, master ]
+  workflow_call:
   schedule:
     - cron: '17 4 * * 1'
   workflow_dispatch:
