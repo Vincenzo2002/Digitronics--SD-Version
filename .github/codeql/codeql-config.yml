@@ -1,0 +1,7 @@
+name: Configurazione CodeQL di Digitronics
+
+# docs/ contiene il Javadoc generato dallo strumento javadoc (pagine HTML e
+# JavaScript di ricerca): non è codice dell'applicazione e viene sovrascritto
+# a ogni generazione, quindi non si analizza.
+paths-ignore:
+  - docs

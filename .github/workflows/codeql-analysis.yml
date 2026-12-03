@@ -1,0 +1,70 @@
+name: CodeQL Analysis
+
+# Analisi a ogni push su master, a ogni pull request verso il branch principale,
+# una volta a settimana (per le nuove regole di CodeQL anche senza modifiche al codice)
+# e manualmente dalla tab Actions.
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Privilegio minimo: lettura del codice, scrittura dei risultati nella tab Security.
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    # Un job per linguaggio: il codice Java del backend e il JavaScript delle pagine
+    # (src/main/webapp/script). fail-fast disattivato: un errore su un linguaggio
+    # non interrompe l'analisi dell'altro.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: java
+            build-mode: manual
+          - language: javascript-typescript
+            build-mode: none
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      # Il progetto compila per Java 21: senza questo step il runner userebbe un JDK diverso.
+      - name: Set up JDK 21
+        if: matrix.language == 'java'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # security-and-quality: regole di sicurezza più quelle sulla qualità del codice.
+      # Il file di configurazione esclude il Javadoc generato in docs/.
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-and-quality
+          config-file: ./.github/codeql/codeql-config.yml
+
+      # Solo per Java: CodeQL osserva la compilazione per costruire il suo database del codice.
+      # JavaScript non si compila e viene analizzato direttamente dai sorgenti.
+      - name: Build project
+        if: matrix.build-mode == 'manual'
+        run: ./mvnw -B clean compile
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"
