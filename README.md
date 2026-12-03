@@ -218,6 +218,12 @@ The original build-and-test pipeline and its practices are described in [`report
 
 Containerization choices, recovery and persistence experiments, DockerHub publishing results, and the self-audit of the Digitronics Docker pipeline are documented in [`report/02_Docker.md`](report/02_Docker.md).
 
+### Security checks
+
+After `build-and-test`, the CI runs CodeQL ([`.github/workflows/codeql-analysis.yml`](.github/workflows/codeql-analysis.yml), Java and JavaScript, `security-and-quality` suite) and fails if there are open Dependabot alerts with high or critical severity. CodeQL also runs weekly. Secret scanning with push protection, Dependabot alerts and security updates are enabled in the repository settings. [`.github/dependabot.yml`](.github/dependabot.yml) schedules weekly Maven and GitHub Actions updates. The `master` ruleset requires CodeQL results and blocks pull requests that introduce high-severity security alerts.
+
+The security configuration, policy and metrics are described in [`report/07_security.md`](report/07_security.md).
+
 ---
 
 ## Project documentation
