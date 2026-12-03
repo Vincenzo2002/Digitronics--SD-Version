@@ -36,16 +36,24 @@ public interface GestioneOrdineService {
      * Recupera un metodo di spedizione tramite il nome.
      *
      * @param nome il nome del metodo di spedizione da recuperare
-     * @return il metodo di spedizione corrispondente al nome specificato
+     * @return il metodo di spedizione corrispondente al nome specificato, oppure {@code null} se assente
      */
-    MetodoSpedizione fetchMetodoSpedizioneByNome(String nome);
+    /*@ nullable @*/ MetodoSpedizione fetchMetodoSpedizioneByNome(String nome);
 
     /**
      * Salva un ordine nel sistema.
      *
      * @param ordine l'ordine da salvare
-     * @return l'identificativo assegnato al nuovo ordine
+     * @return l'identificativo positivo generato per il nuovo ordine
      */
+    /*@ public behavior
+      @   requires ordine != null;
+      @   requires ordine.getNome() != null && ordine.getCognome() != null;
+      @   requires ordine.getVia() != null && ordine.getNumeroCivico() != null;
+      @   requires ordine.getCap() != null && ordine.getCittà() != null;
+      @   requires ordine.getNomeMetodoSpedizione() != null && ordine.getDataOrdine() != null;
+      @   ensures \result > 0;
+      @*/
     int saveOrdine(Ordine ordine);
 
     /**
@@ -67,6 +75,11 @@ public interface GestioneOrdineService {
      *
      * @param itemOrdine l'item dell'ordine da salvare
      */
+    /*@ public behavior
+      @   requires itemOrdine != null;
+      @   requires itemOrdine.getIdOrdine() > 0;
+      @   requires itemOrdine.getNome() != null && itemOrdine.getImmagine() != null;
+      @*/
     void saveItemOrdine(ItemOrdine itemOrdine);
 
     /**

@@ -18,7 +18,7 @@ public interface AutenticazioneService {
      * @param password la password dell'utente
      * @return l'oggetto {@link Utente} corrispondente, oppure null se non trovato
      */
-    Utente retrieveUtenteEmailPassword(String email, String password);
+    /*@ nullable @*/ Utente retrieveUtenteEmailPassword(String email, String password);
 
     /**
      * Recupera il carrello associato a un utente tramite il suo ID.

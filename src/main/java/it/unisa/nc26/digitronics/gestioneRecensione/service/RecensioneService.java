@@ -18,6 +18,15 @@ public interface RecensioneService {
      * @param recensione Oggetto {@link Recensione} che rappresenta i dettagli della recensione da salvare.
      * @throws SQLException Se si verifica un errore durante l'operazione sul database.
      */
+    /*@ public behavior
+      @   requires recensione != null;
+      @   requires recensione.getTitolo() != null && !recensione.getTitolo().isEmpty();
+      @   requires recensione.getTitolo().length() <= 255;
+      @   requires recensione.getDescrizione() != null && !recensione.getDescrizione().isEmpty();
+      @   requires 1 <= recensione.getPunteggio() && recensione.getPunteggio() <= 5;
+      @   ensures recensione.getIdRecensione() == \old(recensione.getIdRecensione())
+      @        || recensione.getIdRecensione() > 0;
+      @*/
     void saveRecensione(Recensione recensione) throws SQLException;
 
     /**

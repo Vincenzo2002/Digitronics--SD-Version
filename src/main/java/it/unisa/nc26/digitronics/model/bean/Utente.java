@@ -9,6 +9,7 @@ import java.time.LocalDate;
 /**
  * Rappresenta un utente del sistema.
  */
+/*@ nullable_by_default @*/
 public class Utente {
 
     /** ID univoco dell'utente. */
@@ -24,7 +25,7 @@ public class Utente {
     private String email;
 
     /** Hash della password dell'utente (SHA-1). */
-    private String passwordHash;
+    private /*@ spec_public @*/ String passwordHash;
 
     /** Data di nascita dell'utente. */
     private LocalDate dataDiNascita;
@@ -32,12 +33,14 @@ public class Utente {
     /** Ruolo dell'utente: true se amministratore, false se utente normale. */
     private boolean ruolo;
 
+    //@ public invariant passwordHash == null || passwordHash.length() == 40;
+
     /**
      * Restituisce l'ID dell'utente.
      *
      * @return ID univoco dell'utente.
      */
-    public int getIdUtente() {
+    public /*@ pure @*/ int getIdUtente() {
         return idUtente;
     }
 
@@ -55,7 +58,7 @@ public class Utente {
      *
      * @return Nome dell'utente.
      */
-    public String getNome() {
+    public /*@ spec_pure @*/ String getNome() {
         return nome;
     }
 
@@ -73,7 +76,7 @@ public class Utente {
      *
      * @return Cognome dell'utente.
      */
-    public String getCognome() {
+    public /*@ spec_pure @*/ String getCognome() {
         return cognome;
     }
 
@@ -91,7 +94,7 @@ public class Utente {
      *
      * @return Email dell'utente.
      */
-    public String getEmail() {
+    public /*@ spec_pure @*/ String getEmail() {
         return email;
     }
 
@@ -109,7 +112,8 @@ public class Utente {
      *
      * @return Hash della password dell'utente.
      */
-    public String getPasswordHash() {
+    //@ ensures \result == passwordHash;
+    public /*@ spec_pure @*/ String getPasswordHash() {
         return passwordHash;
     }
 
@@ -121,6 +125,11 @@ public class Utente {
      *
      * @param passwordHash Password in chiaro da hashare.
      */
+    /*@ public behavior
+      @   requires passwordHash != null;
+      @   assignable this.passwordHash;
+      @   ensures this.passwordHash != null;
+      @*/
     public void setPasswordHash(String passwordHash) {
         try {
             // Crea un'istanza di MessageDigest per SHA-1
@@ -141,7 +150,7 @@ public class Utente {
      *
      * @return Data di nascita dell'utente.
      */
-    public LocalDate getDataDiNascita() {
+    public /*@ spec_pure @*/ LocalDate getDataDiNascita() {
         return dataDiNascita;
     }
 
@@ -159,7 +168,7 @@ public class Utente {
      *
      * @return {@code true} se l'utente è un amministratore, {@code false} altrimenti.
      */
-    public boolean isRuolo() {
+    public /*@ pure @*/ boolean isRuolo() {
         return ruolo;
     }
 

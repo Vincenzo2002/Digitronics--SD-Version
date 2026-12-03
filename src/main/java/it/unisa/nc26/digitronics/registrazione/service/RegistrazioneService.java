@@ -11,7 +11,14 @@ public interface RegistrazioneService {
      * Registra un utente nel sistema.
      *
      * @param utente L'utente da registrare
-     * @return Un valore intero che rappresenta l'esito della registrazione
+     * @return L'identificativo positivo generato per l'utente registrato
      */
+    /*@ public behavior
+      @   requires utente != null;
+      @   requires utente.getNome() != null && utente.getCognome() != null;
+      @   requires utente.getEmail() != null && utente.getPasswordHash() != null;
+      @   requires utente.getDataDiNascita() != null;
+      @   ensures \result > 0;
+      @*/
     int registraUtente(Utente utente);
 }

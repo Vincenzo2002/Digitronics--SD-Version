@@ -3,6 +3,7 @@ package it.unisa.nc26.digitronics.model.bean;
 /**
  * Rappresenta un prodotto disponibile nel sistema.
  */
+/*@ nullable_by_default @*/
 public class Prodotto {
 
     /** ID univoco del prodotto. */
@@ -12,29 +13,32 @@ public class Prodotto {
     private String nome;
 
     /** Prezzo del prodotto. */
-    private double prezzo;
+    private /*@ spec_public @*/ double prezzo;
 
     /** Descrizione del prodotto. */
     private String descrizione;
 
     /** Percorso o URL dell'immagine associata al prodotto. */
-    private String immagine;
+    private /*@ spec_public @*/ String immagine;
 
     /** Indica se il prodotto è in vetrina. */
     private boolean vetrina;
 
     /** Quantità disponibile in magazzino del prodotto. */
-    private int quantità;
+    private /*@ spec_public @*/ int quantità;
 
     /** Nome della categoria a cui appartiene il prodotto. */
     private String nomeCategoria;
+
+    //@ public invariant quantità >= 0;
+    //@ public invariant 0.0 <= prezzo && prezzo <= Double.MAX_VALUE;
 
     /**
      * Restituisce l'ID del prodotto.
      *
      * @return ID univoco del prodotto.
      */
-    public int getIdProdotto() {
+    public /*@ pure @*/ int getIdProdotto() {
         return idProdotto;
     }
 
@@ -52,7 +56,7 @@ public class Prodotto {
      *
      * @return Nome del prodotto.
      */
-    public String getNome() {
+    public /*@ pure @*/ String getNome() {
         return nome;
     }
 
@@ -70,7 +74,8 @@ public class Prodotto {
      *
      * @return Prezzo del prodotto.
      */
-    public double getPrezzo() {
+    //@ ensures \result == prezzo;
+    public /*@ pure @*/ double getPrezzo() {
         return prezzo;
     }
 
@@ -79,6 +84,11 @@ public class Prodotto {
      *
      * @param prezzo Nuovo prezzo del prodotto.
      */
+    /*@ public normal_behavior
+      @   requires 0.0 <= prezzo && prezzo <= Double.MAX_VALUE;
+      @   assignable this.prezzo;
+      @   ensures this.prezzo == prezzo;
+      @*/
     public void setPrezzo(double prezzo) {
         this.prezzo = prezzo;
     }
@@ -88,7 +98,7 @@ public class Prodotto {
      *
      * @return Descrizione del prodotto.
      */
-    public String getDescrizione() {
+    public /*@ pure @*/ String getDescrizione() {
         return descrizione;
     }
 
@@ -106,7 +116,8 @@ public class Prodotto {
      *
      * @return Percorso o URL dell'immagine.
      */
-    public String getImmagine() {
+    //@ ensures \result == immagine;
+    public /*@ spec_pure @*/ String getImmagine() {
         return immagine;
     }
 
@@ -115,6 +126,10 @@ public class Prodotto {
      *
      * @param immagine Nuovo percorso o URL dell'immagine.
      */
+    /*@ public normal_behavior
+      @   assignable this.immagine;
+      @   ensures this.immagine == immagine;
+      @*/
     public void setImmagine(String immagine) {
         this.immagine = immagine;
     }
@@ -124,7 +139,7 @@ public class Prodotto {
      *
      * @return {@code true} se il prodotto è in vetrina, {@code false} altrimenti.
      */
-    public boolean isVetrina() {
+    public /*@ pure @*/ boolean isVetrina() {
         return vetrina;
     }
 
@@ -142,7 +157,8 @@ public class Prodotto {
      *
      * @return Quantità disponibile in magazzino.
      */
-    public int getQuantità() {
+    //@ ensures \result == quantità;
+    public /*@ pure @*/ int getQuantità() {
         return quantità;
     }
 
@@ -151,6 +167,11 @@ public class Prodotto {
      *
      * @param quantità Nuova quantità disponibile.
      */
+    /*@ public normal_behavior
+      @   requires quantità >= 0;
+      @   assignable this.quantità;
+      @   ensures this.quantità == quantità;
+      @*/
     public void setQuantità(int quantità) {
         this.quantità = quantità;
     }
@@ -160,7 +181,7 @@ public class Prodotto {
      *
      * @return Nome della categoria.
      */
-    public String getNomeCategoria() {
+    public /*@ pure @*/ String getNomeCategoria() {
         return nomeCategoria;
     }
 

@@ -3,21 +3,25 @@ package it.unisa.nc26.digitronics.model.bean;
 /**
  * Classe che rappresenta un elemento di un ordine.
  */
+/*@ nullable_by_default @*/
 public class ItemOrdine {
     private int idItemOrdine;
     private String nome;
     private String immagine;
-    private double prezzo;
-    private int quantità;
+    private /*@ spec_public @*/ double prezzo;
+    private /*@ spec_public @*/ int quantità;
     private int idProdotto;
     private int idOrdine;
+
+    //@ public invariant quantità >= 0;
+    //@ public invariant 0.0 <= prezzo && prezzo <= Double.MAX_VALUE;
 
     /**
      * Restituisce l'ID dell'item ordine.
      *
      * @return l'ID dell'item ordine
      */
-    public int getIdItemOrdine() {
+    public /*@ pure @*/ int getIdItemOrdine() {
         return idItemOrdine;
     }
 
@@ -35,7 +39,7 @@ public class ItemOrdine {
      *
      * @return il nome dell'item ordine
      */
-    public String getNome() {
+    public /*@ spec_pure @*/ String getNome() {
         return nome;
     }
 
@@ -53,7 +57,7 @@ public class ItemOrdine {
      *
      * @return l'immagine associata all'item ordine
      */
-    public String getImmagine() {
+    public /*@ spec_pure @*/ String getImmagine() {
         return immagine;
     }
 
@@ -71,7 +75,8 @@ public class ItemOrdine {
      *
      * @return il prezzo dell'item ordine
      */
-    public double getPrezzo() {
+    //@ ensures \result == prezzo;
+    public /*@ pure @*/ double getPrezzo() {
         return prezzo;
     }
 
@@ -80,6 +85,11 @@ public class ItemOrdine {
      *
      * @param prezzo il prezzo dell'item ordine
      */
+    /*@ public normal_behavior
+      @   requires 0.0 <= prezzo && prezzo <= Double.MAX_VALUE;
+      @   assignable this.prezzo;
+      @   ensures this.prezzo == prezzo;
+      @*/
     public void setPrezzo(double prezzo) {
         this.prezzo = prezzo;
     }
@@ -89,7 +99,8 @@ public class ItemOrdine {
      *
      * @return la quantità dell'item ordine
      */
-    public int getQuantità() {
+    //@ ensures \result == quantità;
+    public /*@ pure @*/ int getQuantità() {
         return quantità;
     }
 
@@ -98,6 +109,11 @@ public class ItemOrdine {
      *
      * @param quantità la quantità dell'item ordine
      */
+    /*@ public normal_behavior
+      @   requires quantità >= 0;
+      @   assignable this.quantità;
+      @   ensures this.quantità == quantità;
+      @*/
     public void setQuantità(int quantità) {
         this.quantità = quantità;
     }
@@ -107,7 +123,7 @@ public class ItemOrdine {
      *
      * @return l'ID del prodotto associato all'item ordine
      */
-    public int getIdProdotto() {
+    public /*@ pure @*/ int getIdProdotto() {
         return idProdotto;
     }
 
@@ -125,7 +141,7 @@ public class ItemOrdine {
      *
      * @return l'ID dell'ordine a cui l'item appartiene
      */
-    public int getIdOrdine() {
+    public /*@ spec_pure @*/ int getIdOrdine() {
         return idOrdine;
     }
 

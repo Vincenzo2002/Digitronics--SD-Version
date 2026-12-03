@@ -61,6 +61,11 @@ public class GestioneProdottoServiceImpl implements GestioneProdottoService {
      * @throws MyServletException se si verifica un errore durante la modifica,
      *         ad esempio se il prodotto o la categoria non esistono
      */
+    /*@ also public behavior
+      @   requires prodottoModificato != null;
+      @   ensures \old(prodottoModificato.getImmagine() != null && !prodottoModificato.getImmagine().isEmpty())
+      @        ==> prodottoModificato.getImmagine() == \old(prodottoModificato.getImmagine());
+      @*/
     @Override
     public void modificaProdotto(Prodotto prodottoModificato) throws MyServletException {
         // Verifica che il prodotto esista
@@ -90,9 +95,12 @@ public class GestioneProdottoServiceImpl implements GestioneProdottoService {
      * è valida, aggiunge il nuovo prodotto al database.</p>
      *
      * @param prodotto il prodotto da aggiungere
-     * @throws MyServletException se si verifica un errore durante l'aggiunta,
-     *         ad esempio se la categoria non esiste
+     * @throws MyServletException se la categoria non esiste, prima di tentare il salvataggio
      */
+    /*@ also public behavior
+      @   requires prodotto != null;
+      @   signals (MyServletException e) "Categoria non esistente".equals(e.getMessage());
+      @*/
     public void aggiungiProdotto(Prodotto prodotto) throws MyServletException {
         // Verifica che la categoria esista
         if (categoriaDAO.doRetrieveByNomeCategoria(prodotto.getNomeCategoria()) == null) {
