@@ -37,4 +37,4 @@ L'immagine Docker si pubblica solo se passano anche questi job. Il ruleset di `m
 | Alert di secret scanning | 0 |
 | Alert Dependabot | 0 |
 
-I 6 alert medium riguardavano le regex di nome, cognome, città e intestatario della carta, che accettavano anche i simboli `×` e `÷`. Le regex sono state corrette e coperte da 5 nuovi test. L'alert high era nel Javadoc generato in `docs/`, che è stato escluso dall'analisi.
+Il primo scan è stato eseguito con la default setup di GitHub, poi sostituita dal workflow `codeql-analysis.yml`. I 6 alert medium riguardavano le regex di nome, cognome, città e intestatario della carta, che accettavano anche i simboli `×` e `÷`. Le regex sono state corrette e coperte da 5 nuovi test. L'alert high era nel Javadoc generato in `docs/`, che è stato escluso dall'analisi.
