@@ -1,0 +1,8 @@
+# Revisori richiesti automaticamente quando una PR modifica questi file,
+# comprese le PR di Dependabot su dipendenze, workflow e immagini Docker.
+# L'ultima regola che corrisponde al file ha la precedenza.
+
+/pom.xml              @Vincenzo2002 @Giop378 @domenicofortunato2401
+/.github/             @Vincenzo2002 @Giop378 @domenicofortunato2401
+/Dockerfile           @Vincenzo2002 @Giop378 @domenicofortunato2401
+/docker-compose.yml   @Vincenzo2002 @Giop378 @domenicofortunato2401

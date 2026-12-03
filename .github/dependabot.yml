@@ -1,0 +1,76 @@
+version: 2
+
+# Dependabot version updates: PR settimanali per tenere aggiornate le dipendenze.
+# Gli alert e le security updates sono attivi dalle impostazioni del repository
+# e non dipendono da questo file. Le revisioni sono richieste tramite CODEOWNERS.
+updates:
+  # Dipendenze Java dichiarate nel pom.xml (librerie e plugin Maven).
+  # Le versioni minor e patch arrivano in un'unica PR; le major restano separate
+  # perché possono rompere la compatibilità e vanno valutate una alla volta.
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Rome"
+    open-pull-requests-limit: 5
+    assignees:
+      - "Vincenzo2002"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      maven-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # Action usate dai workflow in .github/workflows (checkout, setup-java, CodeQL...).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Rome"
+    open-pull-requests-limit: 5
+    assignees:
+      - "Vincenzo2002"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Immagini base del Dockerfile (build con Maven e runtime con Tomcat).
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Rome"
+    open-pull-requests-limit: 3
+    assignees:
+      - "Vincenzo2002"
+    commit-message:
+      prefix: "docker"
+      include: "scope"
+
+  # Immagine di MySQL in docker-compose.yml. "digitronics" è l'immagine costruita
+  # in locale dal Dockerfile, non un'immagine pubblicata da aggiornare.
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Rome"
+    open-pull-requests-limit: 3
+    assignees:
+      - "Vincenzo2002"
+    commit-message:
+      prefix: "docker"
+      include: "scope"
+    ignore:
+      - dependency-name: "digitronics"
