@@ -1,5 +1,5 @@
 # Revisori richiesti automaticamente quando una PR modifica questi file,
-# comprese le PR di Dependabot su dipendenze, workflow e immagini Docker.
+# comprese le PR di Dependabot su pom.xml e workflow.
 # L'ultima regola che corrisponde al file ha la precedenza.
 
 /pom.xml              @Vincenzo2002 @Giop378 @domenicofortunato2401
