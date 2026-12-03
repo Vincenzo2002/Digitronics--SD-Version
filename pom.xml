@@ -204,6 +204,11 @@
                     <targetTests>
                         <param>it.unisa.nc26.digitronics.*</param>
                     </targetTests>
+                    <!-- Questi test richiedono le classi strumentate dal profilo openjml-rac. -->
+                    <excludedTestClasses>
+                        <param>it.unisa.nc26.digitronics.model.bean.ModelRacChecks</param>
+                        <param>it.unisa.nc26.digitronics.registrazione.service.RegistrazioneRacChecks</param>
+                    </excludedTestClasses>
                     <mutationThreshold>80</mutationThreshold>
                     <coverageThreshold>80</coverageThreshold>
                     <timeoutConstant>5000</timeoutConstant>
@@ -223,4 +228,214 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>openjml</id>
+            <properties>
+                <openjml.executable>openjml</openjml.executable>
+                <openjml.sources>${project.build.sourceDirectory}/it/unisa/nc26/digitronics</openjml.sources>
+                <!-- Salta i test JUnit durante la verifica statica. -->
+                <maven.test.skip>true</maven.test.skip>
+            </properties>
+            <build>
+                <plugins>
+                    <!-- Disattiva JaCoCo per il profilo OpenJML. -->
+                    <plugin>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>jacoco-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>prepare-agent</id>
+                                <phase>none</phase>
+                            </execution>
+                            <execution>
+                                <id>report</id>
+                                <phase>none</phase>
+                            </execution>
+                            <execution>
+                                <id>check</id>
+                                <phase>none</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <executions>
+                            <execution>
+                                <id>openjml-esc</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>${openjml.executable}</executable>
+                                    <!-- Include le dipendenze fornite da Tomcat, come l'API Servlet. -->
+                                    <classpathScope>compile</classpathScope>
+                                    <arguments>
+                                        <argument>-esc</argument>
+                                        <argument>--progress</argument>
+                                        <argument>--esc-max-warnings</argument>
+                                        <argument>3</argument>
+                                        <!-- Legge le annotazioni JML direttamente dai sorgenti. -->
+                                        <argument>-Xprefer:source</argument>
+                                        <argument>-encoding</argument>
+                                        <argument>${project.build.sourceEncoding}</argument>
+                                        <argument>-sourcepath</argument>
+                                        <argument>${project.build.sourceDirectory}</argument>
+                                        <argument>-classpath</argument>
+                                        <classpath/>
+                                        <!-- Verifica i metodi del Model e quelli selezionati nei Services del Lab 5. -->
+                                        <argument>--method=(?x)it\.unisa\.nc26\.digitronics\.(
+                                            model\.bean\.(ItemCarrello|ItemOrdine|MetodoSpedizione|Ordine|Prodotto|Recensione|Utente)\..*
+                                            |autenticazione\.service\.AutenticazioneServiceImpl\.retrieveUtenteEmailPassword
+                                            |gestioneOrdine\.service\.GestioneOrdineServiceImpl\.(fetchItemOrder|fetchMetodoSpedizioneByNome|saveItemOrdine|saveOrdine)
+                                            |gestioneProdotto\.service\.GestioneProdottoServiceImpl\.(aggiungiProdotto|modificaProdotto)
+                                            |gestioneRecensione\.service\.RecensioneServiceImpl\.saveRecensione
+                                            |infoProdotto\.service\.InfoProdottoServiceImpl\.(fetchByIdProdotto|getCategoriaPerNome)
+                                            |registrazione\.service\.RegistrazioneServiceImpl\.registraUtente
+                                            )
+                                        </argument>
+                                        <argument>--exclude=it.unisa.nc26.digitronics.model.bean.Ordine.equals,it.unisa.nc26.digitronics.model.bean.Ordine.hashCode</argument>
+                                        <argument>${openjml.sources}/model/bean/ItemCarrello.java</argument>
+                                        <argument>${openjml.sources}/model/bean/ItemOrdine.java</argument>
+                                        <argument>${openjml.sources}/model/bean/MetodoSpedizione.java</argument>
+                                        <argument>${openjml.sources}/model/bean/Ordine.java</argument>
+                                        <argument>${openjml.sources}/model/bean/Prodotto.java</argument>
+                                        <argument>${openjml.sources}/model/bean/Recensione.java</argument>
+                                        <argument>${openjml.sources}/model/bean/Utente.java</argument>
+                                        <argument>${openjml.sources}/autenticazione/service/AutenticazioneServiceImpl.java</argument>
+                                        <argument>${openjml.sources}/gestioneOrdine/service/GestioneOrdineServiceImpl.java</argument>
+                                        <argument>${openjml.sources}/gestioneProdotto/service/GestioneProdottoServiceImpl.java</argument>
+                                        <argument>${openjml.sources}/gestioneRecensione/service/RecensioneServiceImpl.java</argument>
+                                        <argument>${openjml.sources}/infoProdotto/service/InfoProdottoServiceImpl.java</argument>
+                                        <argument>${openjml.sources}/registrazione/service/RegistrazioneServiceImpl.java</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>openjml-rac</id>
+            <properties>
+                <openjml.home>${env.OPENJML_HOME}</openjml.home>
+                <openjml.sources>${project.build.sourceDirectory}/it/unisa/nc26/digitronics</openjml.sources>
+                <openjml.rac.classes>${project.build.directory}/openjml-rac</openjml.rac.classes>
+            </properties>
+            <build>
+                <plugins>
+                    <!-- I casi RAC sono una selezione della suite e non producono il report di copertura. -->
+                    <plugin>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>jacoco-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>prepare-agent</id>
+                                <phase>none</phase>
+                            </execution>
+                            <execution>
+                                <id>report</id>
+                                <phase>none</phase>
+                            </execution>
+                            <execution>
+                                <id>check</id>
+                                <phase>none</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <configuration>
+                            <executable>${openjml.home}/openjml</executable>
+                            <classpathScope>compile</classpathScope>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>openjml-rac-model</id>
+                                <phase>process-classes</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <arguments>
+                                        <argument>-rac</argument>
+                                        <argument>-encoding</argument>
+                                        <argument>${project.build.sourceEncoding}</argument>
+                                        <!-- I sorgenti passati a OpenJML sono quelli elencati qui. -->
+                                        <argument>-sourcepath</argument>
+                                        <argument>${project.build.outputDirectory}</argument>
+                                        <argument>-classpath</argument>
+                                        <classpath/>
+                                        <argument>-d</argument>
+                                        <argument>${openjml.rac.classes}</argument>
+                                        <argument>${openjml.sources}/model/bean/ItemCarrello.java</argument>
+                                        <argument>${openjml.sources}/model/bean/Recensione.java</argument>
+                                        <argument>${openjml.sources}/model/bean/Utente.java</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>openjml-rac-services</id>
+                                <phase>process-classes</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <arguments>
+                                        <argument>-rac</argument>
+                                        <!-- Le ricerche dei DAO possono restituire null. -->
+                                        <argument>--nullable-by-default</argument>
+                                        <argument>-encoding</argument>
+                                        <argument>${project.build.sourceEncoding}</argument>
+                                        <argument>-sourcepath</argument>
+                                        <argument>${project.build.outputDirectory}</argument>
+                                        <argument>-classpath</argument>
+                                        <classpath/>
+                                        <argument>-d</argument>
+                                        <argument>${openjml.rac.classes}</argument>
+                                        <argument>${openjml.sources}/model/bean/Prodotto.java</argument>
+                                        <argument>${openjml.sources}/gestioneProdotto/service/GestioneProdottoService.java</argument>
+                                        <argument>${openjml.sources}/gestioneProdotto/service/GestioneProdottoServiceImpl.java</argument>
+                                        <argument>${openjml.sources}/infoProdotto/service/InfoProdottoService.java</argument>
+                                        <argument>${openjml.sources}/infoProdotto/service/InfoProdottoServiceImpl.java</argument>
+                                        <argument>${openjml.sources}/registrazione/service/RegistrazioneService.java</argument>
+                                        <argument>${openjml.sources}/registrazione/service/RegistrazioneServiceImpl.java</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <!-- Carica le classi RAC prima delle classi Java ordinarie. -->
+                            <classesDirectory>${openjml.rac.classes}</classesDirectory>
+                            <additionalClasspathElements>
+                                <additionalClasspathElement>${project.build.outputDirectory}</additionalClasspathElement>
+                                <additionalClasspathElement>${openjml.home}/jmlruntime.jar</additionalClasspathElement>
+                            </additionalClasspathElements>
+                            <argLine>-ea -Dorg.jmlspecs.openjml.rac=exception -javaagent:${org.mockito:mockito-core:jar} -Xshare:off</argLine>
+                            <test>
+                                ModelRacChecks,
+                                UtenteTest#setPasswordHash_passwordNota_produceSha1Atteso+setPasswordHash_risultatoSempreDi40CaratteriEsadecimali+setPasswordHash_stessaPassword_stessoHash,
+                                RegistrazioneRacChecks,
+                                GestioneProdottoServiceIntegrationTest#testModificaProdotto_Successo,
+                                GestioneProdottoServiceImplTest#testModificaProdotto_Successo+testModificaProdotto_ProdottoNonEsistente+testAggiungiProdotto_Successo+testAggiungiProdotto_CategoriaNonEsistente,
+                                InfoProdottoServiceImplTest#fetchByIdProdotto_inesistente_restituisceNullSenzaEccezione+getCategoriaPerNome_inesistente_restituisceNull
+                            </test>
+                            <reportsDirectory>${project.build.directory}/surefire-reports-rac</reportsDirectory>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

@@ -19,9 +19,9 @@ public interface InfoProdottoService {
      * Recupera un prodotto in base al suo ID.
      *
      * @param idProdotto l'identificativo del prodotto da recuperare
-     * @return il prodotto corrispondente all'ID specificato
+     * @return il prodotto corrispondente all'ID specificato, oppure {@code null} se assente
      */
-    Prodotto fetchByIdProdotto(int idProdotto);
+    /*@ nullable @*/ Prodotto fetchByIdProdotto(int idProdotto);
 
     /**
      * Cerca prodotti il cui nome corrisponde alla query fornita.
@@ -43,9 +43,9 @@ public interface InfoProdottoService {
      * Recupera una categoria in base al nome.
      *
      * @param nomeCategoria il nome della categoria da recuperare
-     * @return la categoria corrispondente al nome specificato
+     * @return la categoria corrispondente al nome specificato, oppure {@code null} se assente
      */
-    Categoria getCategoriaPerNome(String nomeCategoria);
+    /*@ nullable @*/ Categoria getCategoriaPerNome(String nomeCategoria);
 
     /**
      * Recupera tutte le categorie presenti nel sistema.

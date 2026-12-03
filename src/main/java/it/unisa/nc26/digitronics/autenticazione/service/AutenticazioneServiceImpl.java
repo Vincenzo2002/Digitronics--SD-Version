@@ -50,7 +50,7 @@ public class AutenticazioneServiceImpl implements AutenticazioneService {
      * @return l'oggetto {@link Utente} corrispondente, oppure null se non trovato
      */
     @Override
-    public Utente retrieveUtenteEmailPassword(String email, String password) {
+    public /*@ nullable @*/ Utente retrieveUtenteEmailPassword(String email, String password) {
         return utenteDAO.doRetrieveByEmailPassword(email, password);
     }
 

@@ -40,8 +40,7 @@ public interface GestioneProdottoService {
      * le informazioni necessarie, come nome, descrizione, prezzo, categoria, ecc.</p>
      *
      * @param prodotto il prodotto da aggiungere al sistema
-     * @throws MyServletException se si verifica un errore durante l'aggiunta
-     *         (ad esempio, se la categoria del prodotto non esiste o i dati sono errati)
+     * @throws MyServletException se la categoria del prodotto non esiste, prima di tentare il salvataggio
      */
     public void aggiungiProdotto(Prodotto prodotto) throws MyServletException;
 

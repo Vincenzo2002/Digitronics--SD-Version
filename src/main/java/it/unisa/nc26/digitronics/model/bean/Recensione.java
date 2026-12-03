@@ -3,6 +3,7 @@ package it.unisa.nc26.digitronics.model.bean;
 /**
  * Rappresenta una recensione effettuata su un prodotto.
  */
+/*@ nullable_by_default @*/
 public class Recensione {
 
     /** ID univoco della recensione. */
@@ -15,7 +16,7 @@ public class Recensione {
     private String descrizione;
 
     /** Punteggio assegnato al prodotto (ad esempio, da 1 a 5). */
-    private int punteggio;
+    private /*@ spec_public @*/ int punteggio;
 
     /** ID del prodotto a cui è associata la recensione. */
     private int idProdotto;
@@ -26,12 +27,15 @@ public class Recensione {
     /** Oggetto {@link Utente} che rappresenta l'utente che ha scritto la recensione. */
     private Utente utente;
 
+    // Il valore iniziale 0 indica un voto ancora da assegnare.
+    //@ public invariant 0 <= punteggio && punteggio <= 5;
+
     /**
      * Restituisce l'ID della recensione.
      *
      * @return ID della recensione.
      */
-    public int getIdRecensione() {
+    public /*@ spec_pure @*/ int getIdRecensione() {
         return idRecensione;
     }
 
@@ -49,7 +53,7 @@ public class Recensione {
      *
      * @return Titolo della recensione.
      */
-    public String getTitolo() {
+    public /*@ spec_pure @*/ String getTitolo() {
         return titolo;
     }
 
@@ -67,7 +71,7 @@ public class Recensione {
      *
      * @return Descrizione della recensione.
      */
-    public String getDescrizione() {
+    public /*@ spec_pure @*/ String getDescrizione() {
         return descrizione;
     }
 
@@ -85,7 +89,8 @@ public class Recensione {
      *
      * @return Punteggio della recensione.
      */
-    public int getPunteggio() {
+    //@ ensures \result == punteggio;
+    public /*@ spec_pure @*/ int getPunteggio() {
         return punteggio;
     }
 
@@ -94,6 +99,11 @@ public class Recensione {
      *
      * @param punteggio Nuovo punteggio della recensione.
      */
+    /*@ public normal_behavior
+      @   requires 1 <= punteggio && punteggio <= 5;
+      @   assignable this.punteggio;
+      @   ensures this.punteggio == punteggio;
+      @*/
     public void setPunteggio(int punteggio) {
         this.punteggio = punteggio;
     }
@@ -103,7 +113,7 @@ public class Recensione {
      *
      * @return ID del prodotto.
      */
-    public int getIdProdotto() {
+    public /*@ pure @*/ int getIdProdotto() {
         return idProdotto;
     }
 
@@ -121,7 +131,7 @@ public class Recensione {
      *
      * @return ID dell'utente.
      */
-    public int getIdUtente() {
+    public /*@ pure @*/ int getIdUtente() {
         return idUtente;
     }
 
@@ -139,7 +149,7 @@ public class Recensione {
      *
      * @return Oggetto {@link Utente}.
      */
-    public Utente getUtente() {
+    public /*@ pure @*/ Utente getUtente() {
         return utente;
     }
 

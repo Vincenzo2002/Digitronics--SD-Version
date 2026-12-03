@@ -63,10 +63,10 @@ public class InfoProdottoServiceImpl implements InfoProdottoService {
      * Recupera un prodotto in base al suo ID.
      *
      * @param idProdotto l'identificativo del prodotto da recuperare
-     * @return il prodotto corrispondente all'ID specificato
+     * @return il prodotto corrispondente all'ID specificato, oppure {@code null} se assente
      */
     @Override
-    public Prodotto fetchByIdProdotto(int idProdotto) {
+    public /*@ nullable @*/ Prodotto fetchByIdProdotto(int idProdotto) {
         return prodottoDAO.doRetrieveById(idProdotto);
     }
 
@@ -96,10 +96,10 @@ public class InfoProdottoServiceImpl implements InfoProdottoService {
      * Recupera una categoria in base al nome.
      *
      * @param nomeCategoria il nome della categoria da recuperare
-     * @return la categoria corrispondente al nome specificato
+     * @return la categoria corrispondente al nome specificato, oppure {@code null} se assente
      */
     @Override
-    public Categoria getCategoriaPerNome(String nomeCategoria) {
+    public /*@ nullable @*/ Categoria getCategoriaPerNome(String nomeCategoria) {
         return categoriaDAO.doRetrieveByNomeCategoria(nomeCategoria);
     }
 

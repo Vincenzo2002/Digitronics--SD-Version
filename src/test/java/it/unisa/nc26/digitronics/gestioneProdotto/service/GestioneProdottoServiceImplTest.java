@@ -181,6 +181,7 @@ public class GestioneProdottoServiceImplTest {
         } catch (MyServletException e) {
             assertEquals("Categoria non esistente", e.getMessage());
         }
+        verifyNoInteractions(prodottoDAOMock);
     }
 
     /**
