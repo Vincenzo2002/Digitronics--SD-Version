@@ -50,6 +50,7 @@ public class AutenticazioneServlet extends HttpServlet {
      * @throws ServletException in caso di errori nella gestione della richiesta
      * @throws IOException      in caso di errori di input/output
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         Utente utenteSession = (Utente) request.getSession().getAttribute("utente");
         HttpSession session = request.getSession();
@@ -117,6 +118,7 @@ public class AutenticazioneServlet extends HttpServlet {
      * @throws ServletException in caso di errori nella gestione della richiesta
      * @throws IOException      in caso di errori di input/output
      */
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }

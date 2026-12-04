@@ -94,6 +94,7 @@ public class AggiungiProdottoServlet extends HttpServlet {
      * @throws ServletException se si verifica un errore durante l'esecuzione della servlet
      * @throws IOException se si verifica un errore nell'elaborazione dei dati della richiesta
      */
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         // Recupera la sessione utente e verifica il ruolo
         HttpSession session = request.getSession();

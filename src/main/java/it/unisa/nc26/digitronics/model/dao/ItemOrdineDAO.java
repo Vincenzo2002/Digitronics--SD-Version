@@ -21,10 +21,10 @@ public class ItemOrdineDAO {
      * @param itemOrdine l'oggetto {@link ItemOrdine} da salvare
      */
     public synchronized void doSave(ItemOrdine itemOrdine) {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement(
-                    "INSERT INTO itemordine (nome, immagine, prezzo, quantità, IdProdotto, IdOrdine) " +
-                            "VALUES (?, ?, ?, ?, ?, ?)");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "INSERT INTO itemordine (nome, immagine, prezzo, quantità, IdProdotto, IdOrdine) " +
+                             "VALUES (?, ?, ?, ?, ?, ?)")) {
 
             ps.setString(1, itemOrdine.getNome());
             ps.setString(2, itemOrdine.getImmagine());
@@ -49,28 +49,28 @@ public class ItemOrdineDAO {
      * @return una lista di {@link ItemOrdine} associati all'ID ordine specificato
      */
     public List<ItemOrdine> doRetrieveByOrdine(int idOrdine) {
-        try (Connection con = ConPool.getConnection()) {
-
-            PreparedStatement ps = con.prepareStatement(
-                    "SELECT IdItemOrdine, nome, immagine, prezzo, quantità, IdProdotto, IdOrdine " +
-                            "FROM itemordine " +
-                            "WHERE IdOrdine = ?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "SELECT IdItemOrdine, nome, immagine, prezzo, quantità, IdProdotto, IdOrdine " +
+                             "FROM itemordine " +
+                             "WHERE IdOrdine = ?")) {
 
             ps.setInt(1, idOrdine);
-            ResultSet rs = ps.executeQuery();
             List<ItemOrdine> itemOrdini = new ArrayList<>();
 
-            while (rs.next()) {
-                ItemOrdine itemOrdine = new ItemOrdine();
-                itemOrdine.setIdItemOrdine(rs.getInt(1));
-                itemOrdine.setNome(rs.getString(2));
-                itemOrdine.setImmagine(rs.getString(3));
-                itemOrdine.setPrezzo(rs.getDouble(4));
-                itemOrdine.setQuantità(rs.getInt(5));
-                itemOrdine.setIdProdotto(rs.getInt(6));
-                itemOrdine.setIdOrdine(rs.getInt(7));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ItemOrdine itemOrdine = new ItemOrdine();
+                    itemOrdine.setIdItemOrdine(rs.getInt(1));
+                    itemOrdine.setNome(rs.getString(2));
+                    itemOrdine.setImmagine(rs.getString(3));
+                    itemOrdine.setPrezzo(rs.getDouble(4));
+                    itemOrdine.setQuantità(rs.getInt(5));
+                    itemOrdine.setIdProdotto(rs.getInt(6));
+                    itemOrdine.setIdOrdine(rs.getInt(7));
 
-                itemOrdini.add(itemOrdine);
+                    itemOrdini.add(itemOrdine);
+                }
             }
 
             return itemOrdini;

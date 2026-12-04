@@ -30,7 +30,7 @@
       <div class="product-image">
         <img src="<%= prodottoCarrello.getProdotto().getImmagine() %>" alt="<%= prodottoCarrello.getProdotto().getNome() %>" class="product-img">
       </div>
-      <div class="product-details" id="">
+      <div class="product-details">
         <div id="product-name"><%= prodottoCarrello.getProdotto().getNome() %></div>
       </div>
       <div class="product-action">

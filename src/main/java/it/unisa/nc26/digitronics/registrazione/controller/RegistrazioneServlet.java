@@ -80,7 +80,7 @@ public class RegistrazioneServlet extends HttpServlet {
         } catch (Exception ex) {
             throw new MyServletException("Data di nascita non valida");
         }
-        Boolean admin = false;
+        boolean admin = false;
 
         // Validazione dei dati di input
         if (!datiRegistrazioneValidi(nome, cognome, email, password)) {
@@ -124,6 +124,7 @@ public class RegistrazioneServlet extends HttpServlet {
      * @throws ServletException Se si verifica un errore nella gestione della servlet
      * @throws IOException      Se si verifica un errore di I/O
      */
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }

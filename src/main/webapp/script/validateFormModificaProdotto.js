@@ -4,14 +4,12 @@ function validateFormModificaProdotto(event) {
     const descrizione = document.getElementById("descrizione");
     const prezzoInput = document.getElementById("prezzo");
     const quantita = document.getElementById("quantita");
-    const categoria = document.getElementById("categoria");
 
     // Riferimenti agli elementi di avviso
     const nomeWarning = document.getElementById("nome-warning");
     const descrizioneWarning = document.getElementById("descrizione-warning");
     const prezzoWarning = document.getElementById("prezzo-warning");
     const quantitaWarning = document.getElementById("quantita-warning");
-    const categoriaWarning = document.getElementById("categoria-warning");
 
     // Limiti
     const maxNomeLength = 255;

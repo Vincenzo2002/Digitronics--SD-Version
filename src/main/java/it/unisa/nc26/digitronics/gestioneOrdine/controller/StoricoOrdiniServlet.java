@@ -53,6 +53,7 @@ public class StoricoOrdiniServlet extends HttpServlet {
      * @throws ServletException in caso di errore durante la gestione della richiesta
      * @throws IOException      in caso di errore di input/output
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
         Utente utente = (Utente) session.getAttribute("utente");

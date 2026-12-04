@@ -52,6 +52,7 @@ public class ShowItemOrderServlet extends HttpServlet {
      * @throws ServletException in caso di errore durante la gestione della richiesta
      * @throws IOException      in caso di errore di input/output
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         int idOrdine;
         try {
