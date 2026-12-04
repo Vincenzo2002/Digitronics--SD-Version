@@ -92,10 +92,13 @@ jobs:
     uses: ./.github/workflows/codeql-analysis.yml
 
   # Quality gate sulle dipendenze: fallisce se ci sono alert Dependabot aperti
-  # di gravità high o critical.
+  # di gravità high o critical. Gli alert riguardano master, quindi il gate gira
+  # solo lì (push e avvio manuale): sulle PR fallirebbe anche quando la PR
+  # corregge una dipendenza e restano aperti alert di altre librerie.
   dependabot-alerts:
     name: Dependabot alerts gate
     needs: build-and-test
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # Unico permesso necessario: lettura degli alert Dependabot.
