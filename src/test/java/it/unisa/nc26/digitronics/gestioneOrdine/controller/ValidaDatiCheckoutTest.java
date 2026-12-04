@@ -49,4 +49,48 @@ public class ValidaDatiCheckoutTest {
                 () -> valida("84084", "4111111111111111", "01/20"));
         assertEquals("La carta di credito è scaduta.", ex.getMessage());
     }
+
+    // --- Formato dei nomi (alert CodeQL "Overly permissive regular expression range") ---
+
+    private static void validaNomi(String nome, String cognome, String città, String intestatario)
+            throws MyServletException {
+        GestioneOrdineServlet.validaDatiCheckout(nome, cognome, "Via Giovanni Paolo II", "132", "84084",
+                città, "+393331234567", intestatario, "123", "4111111111111111", SCADENZA_VALIDA);
+    }
+
+    /** Lettere accentate e apostrofi restano accettati in tutti i campi di tipo nome. */
+    @Test
+    public void nomiAccentati_accettati() {
+        assertDoesNotThrow(() -> validaNomi("Niccolò", "D'Amico", "Forlì", "Zoë Müller"));
+    }
+
+    /** Il simbolo × sta tra le maiuscole accentate in Unicode, ma non è una lettera: rifiutato. */
+    @Test
+    public void nomeConSimboloPer_rifiutato() {
+        MyServletException ex = assertThrows(MyServletException.class,
+                () -> validaNomi("Mario×", "Rossi", "Fisciano", "Mario Rossi"));
+        assertTrue(ex.getMessage().startsWith("Nome non valido"));
+    }
+
+    /** Il simbolo ÷ sta tra le minuscole accentate in Unicode, ma non è una lettera: rifiutato. */
+    @Test
+    public void cognomeConSimboloDiviso_rifiutato() {
+        MyServletException ex = assertThrows(MyServletException.class,
+                () -> validaNomi("Mario", "Ros÷si", "Fisciano", "Mario Rossi"));
+        assertTrue(ex.getMessage().startsWith("Cognome non valido"));
+    }
+
+    @Test
+    public void cittàConSimbolo_rifiutata() {
+        MyServletException ex = assertThrows(MyServletException.class,
+                () -> validaNomi("Mario", "Rossi", "Fisci×ano", "Mario Rossi"));
+        assertTrue(ex.getMessage().startsWith("Il nome della città non è valido"));
+    }
+
+    @Test
+    public void intestatarioConSimbolo_rifiutato() {
+        MyServletException ex = assertThrows(MyServletException.class,
+                () -> validaNomi("Mario", "Rossi", "Fisciano", "Mario ÷ Rossi"));
+        assertTrue(ex.getMessage().startsWith("Nome dell'intestatario della carta non valido"));
+    }
 }

@@ -1,0 +1,29 @@
+version: 2
+
+# Dependabot version updates: PR settimanali per tenere aggiornate le dipendenze.
+# Alert e security updates sono attivi dalle impostazioni del repository.
+# I revisori delle PR sono richiesti tramite .github/CODEOWNERS.
+updates:
+  # Dipendenze Java dichiarate nel pom.xml.
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    assignees:
+      - "Vincenzo2002"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
+  # Action usate dai workflow in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    assignees:
+      - "Vincenzo2002"
+    commit-message:
+      prefix: "deps"
+      include: "scope"

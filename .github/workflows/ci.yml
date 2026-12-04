@@ -76,6 +76,45 @@ jobs:
           path: target/digitronics.war
           retention-days: 30
 
+  # Analisi statica con CodeQL (Java e JavaScript), definita in codeql-analysis.yml.
+  # Parte solo dopo build e test, su pull request, push su master e avvio manuale:
+  # sui push degli altri branch l'analisi arriva con la pull request.
+  # I risultati vanno nella tab Security; il blocco del merge per nuovi alert
+  # gravi è affidato alla regola di code scanning del ruleset di master.
+  security:
+    name: Security checks
+    needs: build-and-test
+    if: github.event_name != 'push' || github.ref == 'refs/heads/master'
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/codeql-analysis.yml
+
+  # Quality gate sulle dipendenze: fallisce se ci sono alert Dependabot aperti
+  # di gravità high o critical.
+  dependabot-alerts:
+    name: Dependabot alerts gate
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Unico permesso necessario: lettura degli alert Dependabot.
+    permissions:
+      vulnerability-alerts: read
+
+    steps:
+      - name: Check open Dependabot alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ALERTS=$(gh api "repos/$REPO/dependabot/alerts?state=open&severity=high,critical" --jq 'length')
+          if [ "$ALERTS" -gt 0 ]; then
+            echo "::error::$ALERTS alert Dependabot high o critical aperti (vedi la tab Security)."
+            exit 1
+          fi
+          echo "Nessun alert Dependabot high o critical aperto."
+
   publish-coverage:
     name: Publish JaCoCo coverage to Codecov
     needs: build-and-test
@@ -116,7 +155,8 @@ jobs:
 
   publish-docker:
     name: Publish Docker image
-    needs: build-and-test
+    # Anche i controlli di sicurezza devono passare prima della pubblicazione.
+    needs: [ build-and-test, security, dependabot-alerts ]
     # Pubblica soltanto da master, dopo tutti i controlli, su push (merge compreso)
     # o avvio manuale della CI. Il controllo sul repository esclude le copie fork.
     if: >-

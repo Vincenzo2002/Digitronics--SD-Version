@@ -1,0 +1,41 @@
+# Sicurezza del codice con GitHub
+
+## 1. Code scanning (CodeQL)
+
+Il workflow [`codeql-analysis.yml`](../.github/workflows/codeql-analysis.yml) analizza il codice **Java** e **JavaScript** con la suite `security-and-quality`. Per Java compila il progetto con `./mvnw clean compile` su JDK 21. Il file [`codeql-config.yml`](../.github/codeql/codeql-config.yml) esclude la cartella `docs/`, che contiene il Javadoc generato. L'analisi parte dalla CI, ogni lunedì e su avvio manuale.
+
+## 2. Secret scanning
+
+Sono attivi il secret scanning e la **push protection**, che blocca i push contenenti segreti. Non sono stati definiti custom pattern perché Digitronics non usa segreti con un formato proprio da riconoscere: la password del database non è nel codice, ma arriva dai Docker secrets e il file `secrets/db_password.txt` è escluso da Git; i token DockerHub e Codecov sono GitHub secrets.
+
+## 3. Dependabot
+
+Dalle impostazioni sono attivi gli alert e le security updates. Il file [`dependabot.yml`](../.github/dependabot.yml) aggiunge aggiornamenti **settimanali** per `maven` e `github-actions`, con al massimo 5 PR aperte e prefisso `deps` nei commit. Le revisioni delle PR sono richieste tramite [`CODEOWNERS`](../.github/CODEOWNERS), che sostituisce l'opzione `reviewers`.
+
+## 4. Integrazione nella CI
+
+In [`ci.yml`](../.github/workflows/ci.yml), dopo build e test, partono due job:
+
+- **Security checks**: esegue CodeQL;
+- **Dependabot alerts gate**: fallisce se ci sono alert Dependabot aperti di gravità high o critical.
+
+L'immagine Docker si pubblica solo se passano anche questi job. Il ruleset di `master` richiede i risultati di CodeQL e blocca le PR che introducono alert di sicurezza high o critical.
+
+## 5. Security policy
+
+- Le vulnerabilità **high e critical** si correggono prima del merge; le **medium** appena possibile; le **low** si valutano. Un alert si chiude senza correzione solo con una motivazione.
+- Una PR di Dependabot si unisce dopo la revisione di un membro del gruppo e con la CI verde.
+- Le credenziali non si scrivono nel codice: in CI sono GitHub secrets, in locale un file escluso da Git. Un segreto esposto va sostituito subito, perché resta nella cronologia.
+- Ogni job della CI ha solo i permessi necessari.
+
+## 6. Metriche
+
+| Metrica | Valore |
+|---|---|
+| Alert CodeQL al primo scan | 7 (1 high, 6 medium) |
+| Alert CodeQL dopo le correzioni | 0 |
+| Alert di secret scanning | 0 |
+| Alert Dependabot | 0 |
+| Tempo di correzione degli alert CodeQL | in giornata (3/12/2026) |
+
+Il primo scan è stato eseguito con la default setup di GitHub, poi sostituita dal workflow `codeql-analysis.yml`. I 6 alert medium riguardavano le regex di nome, cognome, città e intestatario della carta, che accettavano anche i simboli `×` e `÷`. Le regex sono state corrette e coperte da 5 nuovi test. L'alert high era nel Javadoc generato in `docs/`, che è stato escluso dall'analisi.

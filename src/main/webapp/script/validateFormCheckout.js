@@ -9,12 +9,13 @@ function validateCheckoutForm(event) {
         el.style.display = 'none';
     });
 
-    // REGEX e limiti per la validazione
-    const nameRegex = /^[a-zA-Zà-ÿÀ-Ÿ\s']{1,255}$/;
+    // REGEX e limiti per la validazione.
+    // Nomi e città: lettere anche accentate, senza i simboli × e ÷ (stesso formato del server)
+    const nameRegex = /^[a-zA-ZÀ-ÖØ-öø-Ÿ\s']{1,255}$/;
     const viaRegex = /^.{1,255}$/;
     const numerocivicoRegex = /^\d{1,5}(\s?(bis|tris|[a-zA-Z]))?$/;
     const capRegex = /^\d{5}$/;
-    const cittàRegex = /^[a-zA-Zà-ÿÀ-Ÿ\s']{1,255}$/;
+    const cittàRegex = /^[a-zA-ZÀ-ÖØ-öø-Ÿ\s']{1,255}$/;
     const telefonoRegex = /^\+?[1-9]\d{1,14}$/;
     const cardNumberRegex = /^(?:\d{4} ){3}\d{4}$/;
     const expirationRegex = /^(0[1-9]|1[0-2])\/[0-9]{2}$/;

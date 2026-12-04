@@ -25,6 +25,14 @@ import java.util.List;
  */
 @WebServlet(urlPatterns = {"/inizio-checkout", "/procedi-al-pagamento"})
 public class GestioneOrdineServlet extends HttpServlet {
+
+    /**
+     * Formato di nome, cognome, città e intestatario della carta: lettere (anche accentate),
+     * spazi e apostrofi, fino a 255 caratteri. Gli intervalli escludono i simboli × e ÷,
+     * che stanno tra le lettere accentate nella tabella Unicode. È lo stesso formato
+     * usato nella registrazione.
+     */
+    private static final String FORMATO_NOME = "^(?!\\s*$)[a-zA-ZÀ-ÖØ-öø-Ÿ\\s']{1,255}$";
     private GestioneOrdineService gestioneOrdineService;
 
     /**
@@ -284,11 +292,11 @@ public class GestioneOrdineServlet extends HttpServlet {
                                    String città, String telefono, String nomeIntestatario, String cvv,
                                    String numeroCarta, String scadenzaCarta) throws MyServletException {
         // Controllo dei formati per i campi della spedizione
-        if (!nome.matches("^(?!\\s*$)[a-zA-Zà-ÿÀ-Ÿ\\s']{1,255}$")) {
+        if (!nome.matches(FORMATO_NOME)) {
             throw new MyServletException("Nome non valido. Deve contenere solo lettere, spazi e apostrofi, con una lunghezza massima di 255 caratteri.");
         }
 
-        if (!cognome.matches("^(?!\\s*$)[a-zA-Zà-ÿÀ-Ÿ\\s']{1,255}$")) {
+        if (!cognome.matches(FORMATO_NOME)) {
             throw new MyServletException("Cognome non valido. Deve contenere solo lettere, spazi e apostrofi, con una lunghezza massima di 255 caratteri.");
         }
 
@@ -300,7 +308,7 @@ public class GestioneOrdineServlet extends HttpServlet {
             throw new MyServletException("CAP non valido. Deve contenere esattamente 5 caratteri numerici");
         }
 
-        if (!città.matches("^(?!\\s*$)[a-zA-Zà-ÿÀ-Ÿ\\s']{1,255}$")) {
+        if (!città.matches(FORMATO_NOME)) {
             throw new MyServletException("Il nome della città non è valido. Deve contenere solo lettere, spazi e apostrofi, con una lunghezza massima di 255 caratteri.");
         }
 
@@ -313,7 +321,7 @@ public class GestioneOrdineServlet extends HttpServlet {
         }
 
         // Controllo dei formati per i campi della carta di credito
-        if (!nomeIntestatario.matches("^(?!\\s*$)[a-zA-Zà-ÿÀ-Ÿ\\s']{1,255}$")) {
+        if (!nomeIntestatario.matches(FORMATO_NOME)) {
             throw new MyServletException("Nome dell'intestatario della carta non valido.Deve contenere solo lettere, spazi e apostrofi, con una lunghezza massima di 255 caratteri.");
         }
         if (!cvv.matches("^[0-9]{3}$")) {
