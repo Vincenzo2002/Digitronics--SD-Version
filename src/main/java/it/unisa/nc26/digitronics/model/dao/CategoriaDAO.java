@@ -27,10 +27,9 @@ public class CategoriaDAO {
      * @throws RuntimeException se si verifica un errore durante l'accesso al database
      */
     public List<Categoria> doRetrieveAll() {
-        try (Connection con = ConPool.getConnection()) {
-
-            PreparedStatement ps = con.prepareStatement("select nome, descrizione, immagine from categoria");
-            ResultSet rs = ps.executeQuery();
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("select nome, descrizione, immagine from categoria");
+             ResultSet rs = ps.executeQuery()) {
 
             List<Categoria> categorie = new ArrayList<>();
 
@@ -61,19 +60,20 @@ public class CategoriaDAO {
      * @throws RuntimeException se si verifica un errore durante l'accesso al database
      */
     public Categoria doRetrieveByNomeCategoria(String nomeCategoria) {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM categoria WHERE nome = ?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT * FROM categoria WHERE nome = ?")) {
             ps.setString(1, nomeCategoria);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                Categoria c = new Categoria();
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Categoria c = new Categoria();
 
-                c.setNome(rs.getString(1));
-                c.setDescrizione(rs.getString(2));
-                c.setImmagine(rs.getString(3));
-                return c;
+                    c.setNome(rs.getString(1));
+                    c.setDescrizione(rs.getString(2));
+                    c.setImmagine(rs.getString(3));
+                    return c;
+                }
+                return null;
             }
-            return null;
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'accesso alle categorie, riprova più tardi");
         }
@@ -86,8 +86,8 @@ public class CategoriaDAO {
      * @throws RuntimeException se si verifica un errore durante l'accesso al database
      */
     public void doSave(Categoria categoria) {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("INSERT INTO categoria (nome, descrizione, immagine) VALUES(?,?,?)");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("INSERT INTO categoria (nome, descrizione, immagine) VALUES(?,?,?)")) {
             ps.setString(1, categoria.getNome());
             ps.setString(2, categoria.getDescrizione());
             ps.setString(3, categoria.getImmagine());

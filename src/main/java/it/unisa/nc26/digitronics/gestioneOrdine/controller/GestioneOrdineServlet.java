@@ -60,6 +60,7 @@ public class GestioneOrdineServlet extends HttpServlet {
      * @throws ServletException in caso di errore durante la gestione della richiesta
      * @throws IOException      in caso di errore di input/output
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws
             ServletException, IOException {
         HttpSession session = request.getSession();
@@ -72,7 +73,7 @@ public class GestioneOrdineServlet extends HttpServlet {
             requestDispatcher.forward(request, response);
         } else if (utenteSession.isRuolo()) {
             throw new MyServletException("Non puoi accedere a questa funzionalità");
-        } else if (carrelloSession.isEmpty() || carrelloSession == null) {
+        } else if (carrelloSession == null || carrelloSession.isEmpty()) {
             RequestDispatcher requestDispatcher = request.getRequestDispatcher("/WEB-INF/results/cart.jsp");
             requestDispatcher.forward(request, response);
         } else {
@@ -265,6 +266,7 @@ public class GestioneOrdineServlet extends HttpServlet {
      * @throws ServletException in caso di errore durante la gestione della richiesta
      * @throws IOException      in caso di errore di input/output
      */
+    @Override
     protected void doPost (HttpServletRequest request, HttpServletResponse response) throws
             ServletException, IOException {
         doGet(request, response);
@@ -338,8 +340,14 @@ public class GestioneOrdineServlet extends HttpServlet {
 
         // Parsing della data di scadenza
         String[] scadenzaParts = scadenzaCarta.split("/");
-        int meseScadenza = Integer.parseInt(scadenzaParts[0]);
-        int annoScadenza = Integer.parseInt(scadenzaParts[1]) + 2000; // Aggiungo 2000 per ottenere l'anno completo
+        int meseScadenza;
+        int annoScadenza;
+        try {
+            meseScadenza = Integer.parseInt(scadenzaParts[0]);
+            annoScadenza = Integer.parseInt(scadenzaParts[1]) + 2000; // Aggiungo 2000 per ottenere l'anno completo
+        } catch (NumberFormatException e) {
+            throw new MyServletException("Data di scadenza della carta non valida. Deve essere nel formato MM/YY.");
+        }
 
         LocalDate oggi = LocalDate.now();
         LocalDate dataScadenza = LocalDate.of(annoScadenza, meseScadenza, 1).plusMonths(1).minusDays(1);

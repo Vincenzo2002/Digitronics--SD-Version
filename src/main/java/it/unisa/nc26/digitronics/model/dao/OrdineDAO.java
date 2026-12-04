@@ -18,11 +18,11 @@ public class OrdineDAO {
      * @return una lista di oggetti {@link Ordine} contenenti tutti gli ordini
      */
     public List<Ordine> doRetrieveAll() {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement(
-                    "SELECT IdOrdine, totale, IdUtente, cap, numerocivico, nome, cognome, via, telefono, nomemetodospedizione, dataordine, città " +
-                            "FROM ordine");
-            ResultSet rs = ps.executeQuery();
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "SELECT IdOrdine, totale, IdUtente, cap, numerocivico, nome, cognome, via, telefono, nomemetodospedizione, dataordine, città " +
+                             "FROM ordine");
+             ResultSet rs = ps.executeQuery()) {
 
             List<Ordine> ordini = new ArrayList<>();
 
@@ -59,35 +59,35 @@ public class OrdineDAO {
      * @return un oggetto {@link Ordine} se trovato, altrimenti null
      */
     public Ordine doRetrieveByIdOrder(int id) {
-        try (Connection con = ConPool.getConnection()) {
-
-            PreparedStatement ps = con.prepareStatement(
-                    "SELECT IdOrdine, totale, IdUtente, cap, numerocivico, nome, cognome, via, telefono, nomemetodospedizione, dataordine, città " +
-                            "FROM ordine " +
-                            "WHERE IdOrdine = ?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "SELECT IdOrdine, totale, IdUtente, cap, numerocivico, nome, cognome, via, telefono, nomemetodospedizione, dataordine, città " +
+                             "FROM ordine " +
+                             "WHERE IdOrdine = ?")) {
 
             ps.setInt(1, id);
-            ResultSet rs = ps.executeQuery();
 
-            if (rs.next()) {
-                Ordine o = new Ordine();
-                o.setIdOrdine(rs.getInt(1));
-                o.setTotale(rs.getDouble(2));
-                o.setIdUtente(rs.getInt(3));
-                o.setCap(rs.getString(4));
-                o.setNumeroCivico(rs.getString(5));
-                o.setNome(rs.getString(6));
-                o.setCognome(rs.getString(7));
-                o.setVia(rs.getString(8));
-                o.setTelefono(rs.getString(9));
-                o.setNomeMetodoSpedizione(rs.getString(10));
-                o.setDataOrdine(rs.getDate(11));
-                o.setCittà(rs.getString(12));
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Ordine o = new Ordine();
+                    o.setIdOrdine(rs.getInt(1));
+                    o.setTotale(rs.getDouble(2));
+                    o.setIdUtente(rs.getInt(3));
+                    o.setCap(rs.getString(4));
+                    o.setNumeroCivico(rs.getString(5));
+                    o.setNome(rs.getString(6));
+                    o.setCognome(rs.getString(7));
+                    o.setVia(rs.getString(8));
+                    o.setTelefono(rs.getString(9));
+                    o.setNomeMetodoSpedizione(rs.getString(10));
+                    o.setDataOrdine(rs.getDate(11));
+                    o.setCittà(rs.getString(12));
 
-                return o;
+                    return o;
+                }
+
+                return null;
             }
-
-            return null;
 
         } catch (SQLException s) {
             throw new RuntimeException("Errore durante l'accesso ad un ordine con ID specifico, riprova più tardi");
@@ -101,33 +101,33 @@ public class OrdineDAO {
      * @return una lista di oggetti {@link Ordine} associati all'utente specificato
      */
     public List<Ordine> doRetrieveByCustomer(int idUtente) {
-        try (Connection con = ConPool.getConnection()) {
-
-            PreparedStatement ps = con.prepareStatement(
-                    "SELECT IdOrdine, totale, IdUtente, cap, numerocivico, nome, cognome, via, telefono, nomemetodospedizione, dataordine, città " +
-                            "FROM ordine " +
-                            "WHERE IdUtente = ?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "SELECT IdOrdine, totale, IdUtente, cap, numerocivico, nome, cognome, via, telefono, nomemetodospedizione, dataordine, città " +
+                             "FROM ordine " +
+                             "WHERE IdUtente = ?")) {
 
             ps.setInt(1, idUtente);
-            ResultSet rs = ps.executeQuery();
             List<Ordine> ordini = new ArrayList<>();
 
-            while (rs.next()) {
-                Ordine o = new Ordine();
-                o.setIdOrdine(rs.getInt(1));
-                o.setTotale(rs.getDouble(2));
-                o.setIdUtente(rs.getInt(3));
-                o.setCap(rs.getString(4));
-                o.setNumeroCivico(rs.getString(5));
-                o.setNome(rs.getString(6));
-                o.setCognome(rs.getString(7));
-                o.setVia(rs.getString(8));
-                o.setTelefono(rs.getString(9));
-                o.setNomeMetodoSpedizione(rs.getString(10));
-                o.setDataOrdine(rs.getDate(11));
-                o.setCittà(rs.getString(12));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Ordine o = new Ordine();
+                    o.setIdOrdine(rs.getInt(1));
+                    o.setTotale(rs.getDouble(2));
+                    o.setIdUtente(rs.getInt(3));
+                    o.setCap(rs.getString(4));
+                    o.setNumeroCivico(rs.getString(5));
+                    o.setNome(rs.getString(6));
+                    o.setCognome(rs.getString(7));
+                    o.setVia(rs.getString(8));
+                    o.setTelefono(rs.getString(9));
+                    o.setNomeMetodoSpedizione(rs.getString(10));
+                    o.setDataOrdine(rs.getDate(11));
+                    o.setCittà(rs.getString(12));
 
-                ordini.add(o);
+                    ordini.add(o);
+                }
             }
 
             return ordini;
@@ -147,30 +147,30 @@ public class OrdineDAO {
         try (Connection con = ConPool.getConnection()) {
             String sql = "INSERT INTO ordine (totale, IdUtente, cap, numerocivico, nome, cognome, via, telefono, nomemetodospedizione, dataordine, città ) " +
                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-            PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setDouble(1, ordine.getTotale());
+                ps.setInt(2, ordine.getIdUtente());
+                ps.setString(3, ordine.getCap());
+                ps.setString(4, ordine.getNumeroCivico());
+                ps.setString(5, ordine.getNome());
+                ps.setString(6, ordine.getCognome());
+                ps.setString(7, ordine.getVia());
+                ps.setString(8, ordine.getTelefono());
+                ps.setString(9, ordine.getNomeMetodoSpedizione());
+                ps.setDate(10, ordine.getDataOrdine());
+                ps.setString(11, ordine.getCittà());
 
-            ps.setDouble(1, ordine.getTotale());
-            ps.setInt(2, ordine.getIdUtente());
-            ps.setString(3, ordine.getCap());
-            ps.setString(4, ordine.getNumeroCivico());
-            ps.setString(5, ordine.getNome());
-            ps.setString(6, ordine.getCognome());
-            ps.setString(7, ordine.getVia());
-            ps.setString(8, ordine.getTelefono());
-            ps.setString(9, ordine.getNomeMetodoSpedizione());
-            ps.setDate(10, ordine.getDataOrdine());
-            ps.setString(11, ordine.getCittà());
+                if (ps.executeUpdate() != 1) {
+                    throw new RuntimeException("INSERT error.");
+                }
 
-            if (ps.executeUpdate() != 1) {
-                throw new RuntimeException("INSERT error.");
-            }
-
-            // Recupera l'ID generato
-            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    return generatedKeys.getInt(1);
-                } else {
-                    throw new RuntimeException("Non è stato possibile recuperare dal database l'ID generato");
+                // Recupera l'ID generato
+                try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        return generatedKeys.getInt(1);
+                    } else {
+                        throw new RuntimeException("Non è stato possibile recuperare dal database l'ID generato");
+                    }
                 }
             }
 

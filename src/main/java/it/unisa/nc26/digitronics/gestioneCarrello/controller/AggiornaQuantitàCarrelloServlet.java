@@ -11,7 +11,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -70,7 +69,6 @@ public class AggiornaQuantitàCarrelloServlet extends HttpServlet {
         synchronized (session) {
             List<ItemCarrello> carrelloSession = (List<ItemCarrello>) session.getAttribute("carrello");
 
-            JSONParser parser = new JSONParser();
             try(PrintWriter out = response.getWriter();) {
                 int idProdotto= Integer.parseInt(request.getParameter("idProdotto"));
                 Prodotto prodotto = gestioneCarrelloService.fetchByIdProdotto(idProdotto);

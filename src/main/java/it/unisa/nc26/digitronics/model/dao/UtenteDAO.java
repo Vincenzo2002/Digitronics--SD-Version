@@ -68,11 +68,10 @@ public class UtenteDAO {
      * @throws RuntimeException Se si verifica un errore durante il salvataggio o nel recupero dell'ID generato.
      */
     public synchronized int doSave(Utente utente) {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement(
-                    "INSERT INTO utente (nome, cognome, email, passwordhash, datadinascita, ruolo) VALUES(?,?,?,?,?,?)",
-                    Statement.RETURN_GENERATED_KEYS
-            );
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "INSERT INTO utente (nome, cognome, email, passwordhash, datadinascita, ruolo) VALUES(?,?,?,?,?,?)",
+                     Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, utente.getNome());
             ps.setString(2, utente.getCognome());
             ps.setString(3, utente.getEmail());

@@ -23,23 +23,24 @@ public class ItemCarrelloDAO {
      */
     public List<ItemCarrello> doRetrieveByIdUtente(int idUtente) {
         List<ItemCarrello> carrelli = new ArrayList<>();
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement(
-                    "SELECT * FROM itemcarrello WHERE IdUtente = ?"
-            );
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "SELECT * FROM itemcarrello WHERE IdUtente = ?"
+             )) {
             ps.setInt(1, idUtente);
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                ItemCarrello carrello = new ItemCarrello();
-                carrello.setIdUtente(rs.getInt("IdUtente"));
-                carrello.setIdProdotto(rs.getInt("IdProdotto"));
-                carrello.setQuantità(rs.getInt("quantità"));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ItemCarrello carrello = new ItemCarrello();
+                    carrello.setIdUtente(rs.getInt("IdUtente"));
+                    carrello.setIdProdotto(rs.getInt("IdProdotto"));
+                    carrello.setQuantità(rs.getInt("quantità"));
 
-                // Recupera il prodotto dal database e lo imposta come attributo
-                ProdottoDAO prodottoDAO = new ProdottoDAO();
-                carrello.setProdotto(prodottoDAO.doRetrieveById(carrello.getIdProdotto()));
+                    // Recupera il prodotto dal database e lo imposta come attributo
+                    ProdottoDAO prodottoDAO = new ProdottoDAO();
+                    carrello.setProdotto(prodottoDAO.doRetrieveById(carrello.getIdProdotto()));
 
-                carrelli.add(carrello);
+                    carrelli.add(carrello);
+                }
             }
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'accesso al carrello, riprova più tardi");
@@ -56,11 +57,11 @@ public class ItemCarrelloDAO {
         if (carrelli == null || carrelli.isEmpty()) {
             return;
         }
-        try (Connection con = ConPool.getConnection()) {
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "INSERT INTO itemcarrello (IdUtente, IdProdotto, quantità) VALUES(?,?,?)"
+             )) {
             for (ItemCarrello carrello : carrelli) {
-                PreparedStatement ps = con.prepareStatement(
-                        "INSERT INTO itemcarrello (IdUtente, IdProdotto, quantità) VALUES(?,?,?)"
-                );
                 ps.setInt(1, carrello.getIdUtente());
                 ps.setInt(2, carrello.getIdProdotto());
                 ps.setInt(3, carrello.getQuantità());
@@ -79,10 +80,10 @@ public class ItemCarrelloDAO {
      * @param idUtente l'ID dell'utente
      */
     public synchronized void doDelete(int idUtente) {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement(
-                    "DELETE FROM itemcarrello WHERE IdUtente = ?"
-            );
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                     "DELETE FROM itemcarrello WHERE IdUtente = ?"
+             )) {
             ps.setInt(1, idUtente);
             int rowsDeleted = ps.executeUpdate();
             System.out.println("Deleted " + rowsDeleted + " rows."); // Opzionale: log per controllo

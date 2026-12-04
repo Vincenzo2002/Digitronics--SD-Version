@@ -28,10 +28,9 @@ public class MetodoSpedizioneDAO {
      */
     public List<MetodoSpedizione> doRetrieveAll() {
 
-        try (Connection con = ConPool.getConnection()) {
-
-            PreparedStatement ps = con.prepareStatement("select nome,descrizione,costo from metodospedizione");
-            ResultSet rs = ps.executeQuery();
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("select nome,descrizione,costo from metodospedizione");
+             ResultSet rs = ps.executeQuery()) {
 
             List<MetodoSpedizione> metodiSpedizioni = new ArrayList<>();
 
@@ -64,16 +63,17 @@ public class MetodoSpedizioneDAO {
     public MetodoSpedizione doRetrieveByName(String nomeMetodo) {
         MetodoSpedizione metodoSpedizione = null;
 
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT nome, descrizione, costo FROM metodospedizione WHERE nome = ?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT nome, descrizione, costo FROM metodospedizione WHERE nome = ?")) {
             ps.setString(1, nomeMetodo);
-            ResultSet rs = ps.executeQuery();
 
-            if (rs.next()) {
-                metodoSpedizione = new MetodoSpedizione();
-                metodoSpedizione.setNome(rs.getString("nome"));
-                metodoSpedizione.setDescrizione(rs.getString("descrizione"));
-                metodoSpedizione.setCosto(rs.getDouble("costo"));
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    metodoSpedizione = new MetodoSpedizione();
+                    metodoSpedizione.setNome(rs.getString("nome"));
+                    metodoSpedizione.setDescrizione(rs.getString("descrizione"));
+                    metodoSpedizione.setCosto(rs.getDouble("costo"));
+                }
             }
 
         } catch (SQLException e) {

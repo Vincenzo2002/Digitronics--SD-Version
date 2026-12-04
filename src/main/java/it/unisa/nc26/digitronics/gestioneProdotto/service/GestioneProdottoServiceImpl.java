@@ -101,6 +101,7 @@ public class GestioneProdottoServiceImpl implements GestioneProdottoService {
       @   requires prodotto != null;
       @   signals (MyServletException e) "Categoria non esistente".equals(e.getMessage());
       @*/
+    @Override
     public void aggiungiProdotto(Prodotto prodotto) throws MyServletException {
         // Verifica che la categoria esista
         if (categoriaDAO.doRetrieveByNomeCategoria(prodotto.getNomeCategoria()) == null) {

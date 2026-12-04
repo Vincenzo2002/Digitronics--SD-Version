@@ -106,7 +106,7 @@ public class ModificaProdottoServlet extends HttpServlet {
             }
 
             // Validazione del formato del prezzo (almeno due decimali)
-            if (prezzoStr != null && !prezzoStr.matches("^(?!0\\.00$)\\d+(\\.\\d{2,})$")) {
+            if (!prezzoStr.matches("^(?!0\\.00$)\\d+(\\.\\d{2,})$")) {
                 throw new MyServletException("Il prezzo deve essere un valore numerico valido con almeno due cifre decimali (es. 10.00)");
             }
 

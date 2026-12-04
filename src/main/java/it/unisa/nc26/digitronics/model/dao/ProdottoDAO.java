@@ -24,24 +24,24 @@ public class ProdottoDAO {
      */
     public List<Prodotto> doRetrieveAll() {
 
-        try (Connection con = ConPool.getConnection()) {
-
-            PreparedStatement ps = con.prepareStatement("select IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria from prodotto");
-            ResultSet rs = ps.executeQuery();
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("select IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria from prodotto")) {
             List<Prodotto> prodotti = new ArrayList<>();
 
-            while (rs.next()) {
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
 
-                Prodotto p = new Prodotto();
-                p.setIdProdotto(rs.getInt(1));
-                p.setNome(rs.getString(2));
-                p.setPrezzo(rs.getDouble(3));
-                p.setDescrizione(rs.getString(4));
-                p.setImmagine(rs.getString(5));
-                p.setVetrina(rs.getBoolean(6));
-                p.setQuantità(rs.getInt(7));
-                p.setNomeCategoria(rs.getString(8));
-                prodotti.add(p);
+                    Prodotto p = new Prodotto();
+                    p.setIdProdotto(rs.getInt(1));
+                    p.setNome(rs.getString(2));
+                    p.setPrezzo(rs.getDouble(3));
+                    p.setDescrizione(rs.getString(4));
+                    p.setImmagine(rs.getString(5));
+                    p.setVetrina(rs.getBoolean(6));
+                    p.setQuantità(rs.getInt(7));
+                    p.setNomeCategoria(rs.getString(8));
+                    prodotti.add(p);
+                }
             }
 
             return prodotti;
@@ -61,23 +61,25 @@ public class ProdottoDAO {
      * @throws RuntimeException In caso di errore durante l'accesso al database.
      */
     public List<Prodotto> doRetrieveByCategory(String nomeCategoria){
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("select IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria from prodotto where nomecategoria=?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("select IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria from prodotto where nomecategoria=?")) {
             ps.setString(1, nomeCategoria);
-            ResultSet rs = ps.executeQuery();
             List<Prodotto> prodotti = new ArrayList<>();
-            while (rs.next()) {
 
-                Prodotto p = new Prodotto();
-                p.setIdProdotto(rs.getInt(1));
-                p.setNome(rs.getString(2));
-                p.setPrezzo(rs.getDouble(3));
-                p.setDescrizione(rs.getString(4));
-                p.setImmagine(rs.getString(5));
-                p.setVetrina(rs.getBoolean(6));
-                p.setQuantità(rs.getInt(7));
-                p.setNomeCategoria(rs.getString(8));
-                prodotti.add(p);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+
+                    Prodotto p = new Prodotto();
+                    p.setIdProdotto(rs.getInt(1));
+                    p.setNome(rs.getString(2));
+                    p.setPrezzo(rs.getDouble(3));
+                    p.setDescrizione(rs.getString(4));
+                    p.setImmagine(rs.getString(5));
+                    p.setVetrina(rs.getBoolean(6));
+                    p.setQuantità(rs.getInt(7));
+                    p.setNomeCategoria(rs.getString(8));
+                    prodotti.add(p);
+                }
             }
 
             return prodotti;
@@ -95,23 +97,24 @@ public class ProdottoDAO {
      * @throws RuntimeException In caso di errore durante l'accesso al database.
      */
     public List<Prodotto> doRetrieveVetrina(){
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria FROM prodotto WHERE vetrina = true ORDER BY RAND() LIMIT 8");
-            ResultSet rs = ps.executeQuery();
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria FROM prodotto WHERE vetrina = true ORDER BY RAND() LIMIT 8")) {
             List<Prodotto> prodotti = new ArrayList<>();
 
-            while (rs.next()) {
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
 
-                Prodotto p = new Prodotto();
-                p.setIdProdotto(rs.getInt(1));
-                p.setNome(rs.getString(2));
-                p.setPrezzo(rs.getDouble(3));
-                p.setDescrizione(rs.getString(4));
-                p.setImmagine(rs.getString(5));
-                p.setVetrina(rs.getBoolean(6));
-                p.setQuantità(rs.getInt(7));
-                p.setNomeCategoria(rs.getString(8));
-                prodotti.add(p);
+                    Prodotto p = new Prodotto();
+                    p.setIdProdotto(rs.getInt(1));
+                    p.setNome(rs.getString(2));
+                    p.setPrezzo(rs.getDouble(3));
+                    p.setDescrizione(rs.getString(4));
+                    p.setImmagine(rs.getString(5));
+                    p.setVetrina(rs.getBoolean(6));
+                    p.setQuantità(rs.getInt(7));
+                    p.setNomeCategoria(rs.getString(8));
+                    prodotti.add(p);
+                }
             }
 
             return prodotti;
@@ -130,23 +133,24 @@ public class ProdottoDAO {
      * @throws RuntimeException In caso di errore durante l'accesso al database.
      */
     public Prodotto doRetrieveById(int idProdotto){
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("select IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria from prodotto where IdProdotto=?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("select IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria from prodotto where IdProdotto=?")) {
             ps.setInt(1, idProdotto);
-            ResultSet rs = ps.executeQuery();
-            if(rs.next()) {
-                Prodotto p = new Prodotto();
-                p.setIdProdotto(rs.getInt(1));
-                p.setNome(rs.getString(2));
-                p.setPrezzo(rs.getDouble(3));
-                p.setDescrizione(rs.getString(4));
-                p.setImmagine(rs.getString(5));
-                p.setVetrina(rs.getBoolean(6));
-                p.setQuantità(rs.getInt(7));
-                p.setNomeCategoria(rs.getString(8));
-                return p;
+            try (ResultSet rs = ps.executeQuery()) {
+                if(rs.next()) {
+                    Prodotto p = new Prodotto();
+                    p.setIdProdotto(rs.getInt(1));
+                    p.setNome(rs.getString(2));
+                    p.setPrezzo(rs.getDouble(3));
+                    p.setDescrizione(rs.getString(4));
+                    p.setImmagine(rs.getString(5));
+                    p.setVetrina(rs.getBoolean(6));
+                    p.setQuantità(rs.getInt(7));
+                    p.setNomeCategoria(rs.getString(8));
+                    return p;
+                }
+                return null;
             }
-            return null;
 
         } catch (SQLException s) {
 
@@ -161,8 +165,8 @@ public class ProdottoDAO {
      * @throws RuntimeException Se il salvataggio fallisce.
      */
     public synchronized void doSave(Prodotto prodotto){
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("INSERT INTO prodotto (nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria) VALUES(?,?,?,?,?,?,?)");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("INSERT INTO prodotto (nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria) VALUES(?,?,?,?,?,?,?)")) {
             ps.setString(1, prodotto.getNome());
             ps.setDouble(2, prodotto.getPrezzo());
             ps.setString(3, prodotto.getDescrizione());
@@ -187,8 +191,8 @@ public class ProdottoDAO {
      * @throws RuntimeException In caso di errore durante l'aggiornamento.
      */
     public synchronized void doUpdate(Prodotto prodotto){
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("UPDATE prodotto SET nome=?, prezzo=?, descrizione=?, immagine=?, vetrina=?, quantità=?, nomecategoria=? WHERE IdProdotto=?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("UPDATE prodotto SET nome=?, prezzo=?, descrizione=?, immagine=?, vetrina=?, quantità=?, nomecategoria=? WHERE IdProdotto=?")) {
             ps.setString(1, prodotto.getNome());
             ps.setDouble(2, prodotto.getPrezzo());
             ps.setString(3, prodotto.getDescrizione());
@@ -211,24 +215,25 @@ public class ProdottoDAO {
      * @throws RuntimeException In caso di errore durante il recupero dei dati.
      */
     public List<Prodotto> doRetrieveByName(String nomeProdotto) {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("select IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria from prodotto where nome LIKE ?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("select IdProdotto, nome, prezzo, descrizione, immagine, vetrina, quantità, nomecategoria from prodotto where nome LIKE ?")) {
             ps.setString(1, "%" + nomeProdotto + "%");
-            ResultSet rs = ps.executeQuery();
             List<Prodotto> prodotti = new ArrayList<>();
 
-            while (rs.next()) {
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
 
-                Prodotto p = new Prodotto();
-                p.setIdProdotto(rs.getInt(1));
-                p.setNome(rs.getString(2));
-                p.setPrezzo(rs.getDouble(3));
-                p.setDescrizione(rs.getString(4));
-                p.setImmagine(rs.getString(5));
-                p.setVetrina(rs.getBoolean(6));
-                p.setQuantità(rs.getInt(7));
-                p.setNomeCategoria(rs.getString(8));
-                prodotti.add(p);
+                    Prodotto p = new Prodotto();
+                    p.setIdProdotto(rs.getInt(1));
+                    p.setNome(rs.getString(2));
+                    p.setPrezzo(rs.getDouble(3));
+                    p.setDescrizione(rs.getString(4));
+                    p.setImmagine(rs.getString(5));
+                    p.setVetrina(rs.getBoolean(6));
+                    p.setQuantità(rs.getInt(7));
+                    p.setNomeCategoria(rs.getString(8));
+                    prodotti.add(p);
+                }
             }
 
             return prodotti;
@@ -246,8 +251,8 @@ public class ProdottoDAO {
      * @throws RuntimeException In caso di errore durante la cancellazione.
      */
     public synchronized void doDelete(int idProdotto) {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("DELETE FROM prodotto WHERE IdProdotto = ?");
+        try (Connection con = ConPool.getConnection();
+             PreparedStatement ps = con.prepareStatement("DELETE FROM prodotto WHERE IdProdotto = ?")) {
             ps.setInt(1, idProdotto);
 
             if (ps.executeUpdate() != 1) {
