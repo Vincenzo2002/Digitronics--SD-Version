@@ -1,6 +1,7 @@
 package it.unisa.nc26.digitronics.model.dao;
 
 import it.unisa.nc26.digitronics.model.bean.Utente;
+import it.unisa.nc26.digitronics.utils.PasswordHasher;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -53,7 +54,7 @@ class UtenteDAOTest {
         assertEquals("Mario", u.getNome());
         assertEquals("Rossi", u.getCognome());
         assertEquals("mario@test.it", u.getEmail());
-        assertEquals(DatabaseDiTest.hash(DatabaseDiTest.PASSWORD), u.getPasswordHash());
+        assertEquals(DatabaseDiTest.HASH_PASSWORD, u.getPasswordHash());
         assertEquals(LocalDate.of(1990, 1, 15), u.getDataDiNascita());
         assertFalse(u.isRuolo());
     }
@@ -61,6 +62,11 @@ class UtenteDAOTest {
     @Test
     void doRetrieveByEmailPassword_passwordErrata_null() {
         assertNull(dao.doRetrieveByEmailPassword("mario@test.it", "sbagliata"));
+    }
+
+    @Test
+    void doRetrieveByEmailPassword_emailInesistente_null() {
+        assertNull(dao.doRetrieveByEmailPassword("nessuno@test.it", DatabaseDiTest.PASSWORD));
     }
 
     @Test
@@ -79,6 +85,8 @@ class UtenteDAOTest {
         assertEquals(3, id);
         assertEquals("luca@test.it", salvato.getEmail());
         assertEquals(LocalDate.of(2000, 3, 1), salvato.getDataDiNascita());
+        // Nel database finisce l'hash PBKDF2, con cui la password originale si verifica
+        assertTrue(PasswordHasher.verifica("segreta123", salvato.getPasswordHash()));
     }
 
     /** L'email è unica: una seconda registrazione con la stessa email è rifiutata. */
@@ -95,6 +103,7 @@ class UtenteDAOTest {
 
         assertEquals("Anna", u.getNome());
         assertTrue(u.isRuolo());
+        assertEquals(DatabaseDiTest.HASH_PASSWORD, u.getPasswordHash());
     }
 
     @Test

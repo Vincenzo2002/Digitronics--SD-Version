@@ -1,9 +1,7 @@
 package it.unisa.nc26.digitronics.model.bean;
 
-import java.math.BigInteger;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import it.unisa.nc26.digitronics.utils.PasswordHasher;
+
 import java.time.LocalDate;
 
 /**
@@ -24,7 +22,7 @@ public class Utente {
     /** Email dell'utente. */
     private String email;
 
-    /** Hash della password dell'utente (SHA-1). */
+    /** Hash della password dell'utente (PBKDF2, vedi {@link PasswordHasher}). */
     private /*@ spec_public @*/ String passwordHash;
 
     /** Data di nascita dell'utente. */
@@ -33,7 +31,7 @@ public class Utente {
     /** Ruolo dell'utente: true se amministratore, false se utente normale. */
     private boolean ruolo;
 
-    //@ public invariant passwordHash == null || passwordHash.length() == 40;
+    //@ public invariant passwordHash == null || passwordHash.length() == 90;
 
     /**
      * Restituisce l'ID dell'utente.
@@ -120,8 +118,7 @@ public class Utente {
     /**
      * Imposta e calcola l'hash della password dell'utente.
      *
-     * <p>La password viene hashata utilizzando l'algoritmo SHA-1.
-     * In caso di errore con l'algoritmo, viene lanciata un'eccezione di runtime.</p>
+     * <p>La password viene hashata con PBKDF2 e un salt casuale tramite {@link PasswordHasher}.</p>
      *
      * @param passwordHash Password in chiaro da hashare.
      */
@@ -131,18 +128,19 @@ public class Utente {
       @   ensures this.passwordHash != null;
       @*/
     public void setPasswordHash(String passwordHash) {
-        try {
-            // Crea un'istanza di MessageDigest per SHA-1
-            MessageDigest digest = MessageDigest.getInstance("SHA-1");
-            digest.reset();
-            digest.update(passwordHash.getBytes(StandardCharsets.UTF_8));
+        this.passwordHash = PasswordHasher.hash(passwordHash);
+    }
 
-            // Converte l'hash in formato esadecimale e lo assegna
-            this.passwordHash = String.format("%040x", new BigInteger(1, digest.digest()));
-        } catch (NoSuchAlgorithmException e) {
-            // Gestione dell'eccezione in caso l'algoritmo non sia supportato
-            throw new RuntimeException(e);
-        }
+    /**
+     * Imposta un hash già calcolato, per esempio letto dal database, senza ricalcolarlo.
+     *
+     * @param hashSalvato hash della password nel formato di {@link PasswordHasher}
+     */
+    //@ requires hashSalvato == null || hashSalvato.length() == 90;
+    //@ assignable this.passwordHash;
+    //@ ensures this.passwordHash == hashSalvato;
+    public void caricaPasswordHash(String hashSalvato) {
+        this.passwordHash = hashSalvato;
     }
 
     /**
