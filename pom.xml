@@ -548,7 +548,7 @@
                             <argLine>-ea -Dorg.jmlspecs.openjml.rac=exception -javaagent:${org.mockito:mockito-core:jar} -Xshare:off</argLine>
                             <test>
                                 ModelRacChecks,
-                                UtenteTest#setPasswordHash_passwordNota_produceSha1Atteso+setPasswordHash_risultatoSempreDi40CaratteriEsadecimali+setPasswordHash_stessaPassword_stessoHash,
+                                UtenteTest#setPasswordHash_hashVerificabileConLaPasswordOriginale+setPasswordHash_risultatoSempreDi90CaratteriNelFormatoPbkdf2+setPasswordHash_stessaPassword_hashDiversiPerIlSalt+caricaPasswordHash_nonRicalcolaLHash,
                                 RegistrazioneRacChecks,
                                 GestioneProdottoServiceIntegrationTest#testModificaProdotto_Successo,
                                 GestioneProdottoServiceImplTest#testModificaProdotto_Successo+testModificaProdotto_ProdottoNonEsistente+testAggiungiProdotto_Successo+testAggiungiProdotto_CategoriaNonEsistente,

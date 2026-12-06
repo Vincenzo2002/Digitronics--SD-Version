@@ -1,7 +1,7 @@
 package it.unisa.nc26.digitronics.model.dao;
 
-import it.unisa.nc26.digitronics.model.bean.Utente;
 import it.unisa.nc26.digitronics.utils.ConPool;
+import it.unisa.nc26.digitronics.utils.PasswordHasher;
 import org.apache.tomcat.jdbc.pool.DataSource;
 import org.apache.tomcat.jdbc.pool.PoolProperties;
 
@@ -34,6 +34,9 @@ public final class DatabaseDiTest {
     /** Password in chiaro degli utenti di prova. */
     public static final String PASSWORD = "password1";
 
+    /** Hash PBKDF2 di {@link #PASSWORD}, calcolato una sola volta perché volutamente lento. */
+    public static final String HASH_PASSWORD = PasswordHasher.hash(PASSWORD);
+
     private static DataSource pool;
 
     private DatabaseDiTest() {
@@ -52,8 +55,6 @@ public final class DatabaseDiTest {
         pool = new DataSource();
         pool.setPoolProperties(p);
         ConPool.setDataSource(pool);
-        // H2 non ha la funzione SHA1 di MySQL, usata dal login: la si definisce in Java
-        esegui("CREATE ALIAS IF NOT EXISTS SHA1 FOR '" + DatabaseDiTest.class.getName() + ".sha1'");
     }
 
     /** Crea il database H2 e lo popola con categorie, prodotti, utenti e metodi di spedizione. */
@@ -71,9 +72,9 @@ public final class DatabaseDiTest {
                         + "VALUES ('Cuffie Sony', 199.90, 'Cuffie wireless', 'sony.png', TRUE, 20, 'Audio')",
                 // IdUtente 1 (cliente) e 2 (admin)
                 "INSERT INTO utente (nome, cognome, email, passwordhash, datadinascita, ruolo) "
-                        + "VALUES ('Mario', 'Rossi', 'mario@test.it', '" + hash(PASSWORD) + "', '1990-01-15', FALSE)",
+                        + "VALUES ('Mario', 'Rossi', 'mario@test.it', '" + HASH_PASSWORD + "', '1990-01-15', FALSE)",
                 "INSERT INTO utente (nome, cognome, email, passwordhash, datadinascita, ruolo) "
-                        + "VALUES ('Anna', 'Bianchi', 'admin@test.it', '" + hash(PASSWORD) + "', '1985-05-05', TRUE)",
+                        + "VALUES ('Anna', 'Bianchi', 'admin@test.it', '" + HASH_PASSWORD + "', '1985-05-05', TRUE)",
                 "INSERT INTO metodospedizione (nome, descrizione, costo) VALUES ('Standard', 'Consegna in 5 giorni', 5.00)",
                 "INSERT INTO metodospedizione (nome, descrizione, costo) VALUES ('Express', 'Consegna in 24 ore', 10.00)"
         );
@@ -95,18 +96,6 @@ public final class DatabaseDiTest {
                 st.execute(sql);
             }
         }
-    }
-
-    /** Hash SHA-1 esadecimale, come quello salvato da {@link Utente#setPasswordHash(String)}. */
-    public static String hash(String password) {
-        Utente utente = new Utente();
-        utente.setPasswordHash(password);
-        return utente.getPasswordHash();
-    }
-
-    /** Implementazione della funzione SQL SHA1 per H2 (stesso risultato di MySQL). */
-    public static String sha1(String valore) {
-        return valore == null ? null : hash(valore);
     }
 
     /** Sostituisce il database con uno che rifiuta ogni istruzione con una {@link SQLException}. */

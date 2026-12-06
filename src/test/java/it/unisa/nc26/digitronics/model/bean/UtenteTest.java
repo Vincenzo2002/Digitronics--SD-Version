@@ -1,47 +1,53 @@
 package it.unisa.nc26.digitronics.model.bean;
 
+import it.unisa.nc26.digitronics.utils.PasswordHasher;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test di unità di {@link Utente#setPasswordHash(String)}, che trasforma la password
- * in un hash SHA-1 esadecimale di 40 caratteri.
+ * in un hash PBKDF2 con salt casuale, e di {@link Utente#caricaPasswordHash(String)}.
  */
 class UtenteTest {
 
     @Test
-    void setPasswordHash_passwordNota_produceSha1Atteso() {
+    void setPasswordHash_hashVerificabileConLaPasswordOriginale() {
         Utente utente = new Utente();
         utente.setPasswordHash("password");
 
-        assertEquals("5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8", utente.getPasswordHash());
+        assertNotEquals("password", utente.getPasswordHash());
+        assertTrue(PasswordHasher.verifica("password", utente.getPasswordHash()));
+        assertFalse(PasswordHasher.verifica("Password", utente.getPasswordHash()));
     }
 
     @Test
-    void setPasswordHash_stringaVuota_produceSha1DellaStringaVuota() {
+    void setPasswordHash_stringaVuota_hashVerificabile() {
         Utente utente = new Utente();
         utente.setPasswordHash("");
 
-        assertEquals("da39a3ee5e6b4b0d3255bfef95601890afd80709", utente.getPasswordHash());
+        assertTrue(PasswordHasher.verifica("", utente.getPasswordHash()));
     }
 
     @Test
-    void setPasswordHash_risultatoSempreDi40CaratteriEsadecimali() {
+    void setPasswordHash_risultatoSempreDi90CaratteriNelFormatoPbkdf2() {
         Utente utente = new Utente();
         utente.setPasswordHash("Pàsswörd€123");
 
-        assertTrue(utente.getPasswordHash().matches("[0-9a-f]{40}"));
+        assertEquals(90, utente.getPasswordHash().length());
+        assertTrue(utente.getPasswordHash().matches("pbkdf2_sha256\\$600000\\$[A-Za-z0-9+/=]{24}\\$[A-Za-z0-9+/=]{44}"));
     }
 
     @Test
-    void setPasswordHash_stessaPassword_stessoHash() {
+    void setPasswordHash_stessaPassword_hashDiversiPerIlSalt() {
         Utente a = new Utente();
         Utente b = new Utente();
         a.setPasswordHash("segreta");
         b.setPasswordHash("segreta");
 
-        assertEquals(a.getPasswordHash(), b.getPasswordHash());
+        assertNotEquals(a.getPasswordHash(), b.getPasswordHash());
+        assertTrue(PasswordHasher.verifica("segreta", a.getPasswordHash()));
+        assertTrue(PasswordHasher.verifica("segreta", b.getPasswordHash()));
     }
 
     @Test
@@ -49,5 +55,14 @@ class UtenteTest {
         Utente utente = new Utente();
 
         assertThrows(NullPointerException.class, () -> utente.setPasswordHash(null));
+    }
+
+    @Test
+    void caricaPasswordHash_nonRicalcolaLHash() {
+        String hashSalvato = PasswordHasher.hash("segreta");
+        Utente utente = new Utente();
+        utente.caricaPasswordHash(hashSalvato);
+
+        assertEquals(hashSalvato, utente.getPasswordHash());
     }
 }

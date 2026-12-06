@@ -39,7 +39,7 @@ Dopo il merge, la prima analisi di `master` con la suite `security-and-quality` 
 - **37 risorse JDBC non chiuse** nei DAO: `PreparedStatement` e `ResultSet` ora sono gestiti con `try-with-resources`;
 - **un possibile `null`** sul carrello in `GestioneOrdineServlet`: il controllo su `null` ora precede `isEmpty()`;
 - **17 alert minori**: `@Override` mancanti, variabili inutilizzate, un controllo superfluo, un `Boolean` al posto di `boolean`, un `id` vuoto in una JSP e un parsing numerico senza gestione dell'eccezione;
-- **1 high** sull'uso di SHA-1 per l'hash delle password, in valutazione.
+- **1 high** sull'uso di SHA-1 per l'hash delle password: ora le password sono salvate con PBKDF2 (HMAC-SHA256, salt casuale, 600.000 iterazioni) e verificate in Java invece che con `SHA1()` in MySQL. Gli hash degli utenti di esempio sono stati rigenerati; gli account salvati con SHA-1 in un database esistente non possono più accedere e vanno registrati di nuovo.
 
 Le correzioni sono state verificate con i test e il mutation testing.
 
@@ -50,9 +50,9 @@ Dopo il merge Dependabot ha segnalato anche 45 alert su `tomcat-catalina`, `jack
 | Metrica | Valore |
 |---|---|
 | Alert CodeQL rilevati | 63 (2 high, 6 medium, 41 warning, 14 note) |
-| Alert CodeQL risolti | 62 |
-| Alert CodeQL aperti | 1 (SHA-1) |
+| Alert CodeQL risolti | 63 |
+| Alert CodeQL aperti | 0 |
 | Alert di secret scanning | 0 |
 | Alert Dependabot rilevati | 45 (8 critical, 19 high, 13 medium, 5 low) |
 | Alert Dependabot aperti | 0 |
-| Tempo di correzione degli alert | in giornata (3/12/2026 e 4/12/2026) |
+| Tempo di correzione degli alert | in giornata (3/12/2026 e 4/12/2026); SHA-1 il giorno successivo (5/12/2026) |

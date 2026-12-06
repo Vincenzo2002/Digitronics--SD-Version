@@ -1,9 +1,11 @@
 package it.unisa.nc26.digitronics.model.bean;
 
+import it.unisa.nc26.digitronics.utils.PasswordHasher;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 // Eseguito tramite il profilo openjml-rac.
 class ModelRacChecks {
@@ -42,7 +44,7 @@ class ModelRacChecks {
 
         utente.setPasswordHash("");
 
-        assertEquals("da39a3ee5e6b4b0d3255bfef95601890afd80709", utente.getPasswordHash());
+        assertTrue(PasswordHasher.verifica("", utente.getPasswordHash()));
     }
 
     @Test
