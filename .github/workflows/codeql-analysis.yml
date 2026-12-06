@@ -34,7 +34,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       # Il progetto compila per Java 21: senza questo step il runner userebbe un JDK diverso.
       - name: Set up JDK 21
