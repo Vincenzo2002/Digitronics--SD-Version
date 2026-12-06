@@ -132,7 +132,7 @@ jobs:
 
       # L'artifact contiene entrambi i report, con target come radice comune.
       - name: Download quality reports
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: quality-reports
           path: target
