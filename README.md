@@ -142,7 +142,7 @@ The suite includes unit tests for modules such as authentication, registration a
 
 ### Testing approach
 
-* **Unit tests** (JUnit 6.1.3, Mockito 5.24.0): services, servlets, the OpenStreetMap response parsing and password hashing in `Utente`. DAOs, the Servlet API and the OpenStreetMap address API are replaced by mocks.
+* **Unit tests** (JUnit 6.1.3, Mockito 5.24.0): services, servlets, the OpenStreetMap response parsing and password hashing with PBKDF2 in `Utente` and `PasswordHasher`. DAOs, the Servlet API and the OpenStreetMap address API are replaced by mocks.
 * **Integration tests** (JUnit 6.1.3, in-memory H2 in MySQL mode): services and controllers of the order, product and review modules using a dedicated test schema. The address API is mocked here too, so no test needs network access.
 * **System tests** (Selenium IDE): the test cases in [`projectDocs/testing/`](projectDocs/testing/).
 
@@ -184,7 +184,7 @@ export OPENJML_HOME="$HOME/Tools/openjml-21.0.29"
 ./mvnw verify -P openjml-rac
 ```
 
-This profile runs 18 RAC tests covering the Model, product Services, and user registration. It checks expected violations, including a rating of 0 and a simulated registration ID of 0. It writes the results to `target/surefire-reports-rac/`.
+This profile runs 19 RAC tests covering the Model, product Services, and user registration. It checks expected violations, including a rating of 0 and a simulated registration ID of 0. It writes the results to `target/surefire-reports-rac/`.
 
 ### Microbenchmarks
 
