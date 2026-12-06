@@ -49,7 +49,7 @@ jobs:
       # Report di coverage e di mutation testing, caricati anche se uno step fallisce.
       - name: Upload coverage and mutation reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: quality-reports
           path: |
@@ -60,7 +60,7 @@ jobs:
       # I report dei test vengono caricati anche se un test fallisce.
       - name: Upload test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: surefire-reports
           path: target/surefire-reports/
@@ -70,7 +70,7 @@ jobs:
       # con lo SHA del commit nel nome e conservato per 30 giorni.
       - name: Upload WAR
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: digitronics-${{ github.sha }}
           path: target/digitronics.war
