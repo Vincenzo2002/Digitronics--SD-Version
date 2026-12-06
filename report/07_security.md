@@ -10,7 +10,9 @@ Sono attivi il secret scanning e la **push protection**, che blocca i push conte
 
 ## 3. Dependabot
 
-Dalle impostazioni sono attivi gli alert e le security updates. Il file [`dependabot.yml`](../.github/dependabot.yml) aggiunge aggiornamenti **settimanali** per `maven` e `github-actions`, con al massimo 5 PR aperte e prefisso `deps` nei commit. Le revisioni delle PR sono richieste tramite [`CODEOWNERS`](../.github/CODEOWNERS), che sostituisce l'opzione `reviewers`.
+Dalle impostazioni sono attivi gli alert e le security updates. Il file [`dependabot.yml`](../.github/dependabot.yml) aggiunge aggiornamenti **settimanali** per `maven` e `github-actions`, con al massimo 5 PR aperte per ecosistema e prefisso `deps` nei commit. Le revisioni delle PR sono richieste tramite [`CODEOWNERS`](../.github/CODEOWNERS), che sostituisce l'opzione `reviewers`.
+
+Dopo l'attivazione dei version update Dependabot ha aperto 11 PR. Dieci sono state unite con la CI verde. La PR su JSTL 3.0.1 rompeva le JSP, perché non includeva più `jakarta.servlet.jsp.jstl-api`, e la CI non lo rilevava: è stata sostituita da una PR che aggiunge la dipendenza.
 
 ## 4. Integrazione nella CI
 
