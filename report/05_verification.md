@@ -55,6 +55,6 @@ In `aggiungiProdotto()`, `signals` specifica il messaggio «Categoria non esiste
 
 ## 5. Esito della verifica
 
-ESC ha dimostrato i vincoli del Model su quantità, importi e voti. RAC conferma i contratti nei casi eseguiti. Le prove ESC sull’hash e sui Services restano aperte. In una verifica separata, la suite Java ha superato tutti i **387 test**.
+ESC ha dimostrato i vincoli del Model su quantità, importi e voti. RAC conferma i contratti nei casi eseguiti. Le prove ESC sull’hash e sui Services restano aperte. In una verifica separata, la suite Java ha superato tutti i **388 test**.
 
 Dopo il passaggio da SHA-1 a PBKDF2 (Lab 7), ESC e RAC sono stati rieseguiti e i risultati aggiornati.

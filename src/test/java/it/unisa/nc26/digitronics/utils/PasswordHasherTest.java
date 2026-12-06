@@ -1,8 +1,13 @@
 package it.unisa.nc26.digitronics.utils;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
+
+import javax.crypto.SecretKeyFactory;
+import java.security.NoSuchAlgorithmException;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mockStatic;
 
 /**
  * Test di unità di {@link PasswordHasher}: formato dell'hash, verifica della password
@@ -64,5 +69,18 @@ class PasswordHasherTest {
         String conUnaIterazione = parti[0] + "$1$" + parti[2] + "$" + parti[3];
 
         assertFalse(PasswordHasher.verifica("password", conUnaIterazione));
+    }
+
+    /** Se il JDK non offre l'algoritmo, l'errore è segnalato con un'eccezione non controllata. */
+    @Test
+    void hash_algoritmoNonDisponibile_lanciaIllegalStateException() {
+        try (MockedStatic<SecretKeyFactory> factory = mockStatic(SecretKeyFactory.class)) {
+            factory.when(() -> SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256"))
+                    .thenThrow(new NoSuchAlgorithmException("non disponibile"));
+
+            IllegalStateException errore = assertThrows(IllegalStateException.class,
+                    () -> PasswordHasher.hash("password"));
+            assertInstanceOf(NoSuchAlgorithmException.class, errore.getCause());
+        }
     }
 }
