@@ -18,7 +18,7 @@ Le specifiche coprono i bean del Model e i Services.
 | `ItemOrdine`, `Prodotto` | Nei setter, quantità ≥ 0 e prezzo finito e ≥ 0. | I setter memorizzano quantità, prezzo o, per `Prodotto`, immagine. | Quantità ≥ 0 e prezzo finito e ≥ 0. |
 | `Ordine`, `MetodoSpedizione` | Totale e costo finiti e ≥ 0 nei rispettivi setter. | I setter memorizzano il totale o il costo ricevuto. | Totale e costo finiti e ≥ 0. |
 | `Recensione` | `setPunteggio()` accetta un voto da 1 a 5. | Il setter memorizza il voto ricevuto. | Punteggio da 0 a 5, con valore iniziale 0. |
-| `Utente` | `setPasswordHash()` richiede una password non nulla. | Al ritorno normale l’hash è non nullo. | Hash `null` oppure di 40 caratteri. |
+| `Utente` | `setPasswordHash()` richiede una password non nulla. | Al ritorno normale l’hash è non nullo. | Hash `null` oppure di 90 caratteri. |
 | **Services** | | | |
 | `fetchItemOrder()` | — | Lista delle righe non vuota al ritorno normale. | — |
 | `registraUtente()` | Utente, nome, cognome, email, hash e data di nascita non nulli. | ID positivo al ritorno normale. | — |
@@ -34,20 +34,20 @@ Il trattino indica una clausola assente. I getter con `ensures` restituiscono il
 
 | Metodi | Analizzati | Verificati | Prove aperte |
 |---|---:|---:|---:|
-| Model | 103 | 102 | 1 |
+| Model | 104 | 103 | 1 |
 | Services | 11 | 0 | 11 |
 
 Gli avvisi `NullField` riguardano la non nullità di campi come i riferimenti ai DAO e all’adapter degli indirizzi. In registrazione, il costruttore inizializza `utenteDAO` e il setter può sostituirlo. In una copia temporanea, ESC ha dimostrato `utenteDAO != null` prima di `doSave()`. L’asserzione dopo la chiamata resta aperta, come alcuni invarianti di `Prodotto` e l’ID positivo di `registraUtente()`.
 
 Contratti sui DAO potrebbero limitare le scritture con `assignable` e garantire risultati come l’ID generato al ritorno normale. Abbiamo escluso i DAO dalle specifiche JML e controllato la persistenza con i test di integrazione.
 
-Nel Model, restano da dimostrare la precondizione di `BigInteger` e la lunghezza dell’hash dopo `String.format()`.
+Nel Model resta aperto `setPasswordHash()`: `PasswordHasher.hash()` non ha un contratto JML e la lunghezza dell’hash non è dimostrabile.
 
 Con 12 metodi ancora da verificare, OpenJML termina con codice `6` e Maven riporta `BUILD FAILURE`.
 
 ## 4. Risultati RAC
 
-Sono passati **18 test RAC**. Gli 8 del Model coprono voti 1 e 5, quantità 0, hash di password vuota, nota, con caratteri non ASCII e ripetuta. RAC ha rilevato le violazioni attese per il voto 0 e la password `null`. Alcune clausole di `MessageDigest`, come le postcondizioni con `\fresh`, sono state saltate.
+Sono passati **19 test RAC**. I 9 del Model coprono voti 1 e 5, quantità 0, hash di password vuota, verificabile, con caratteri non ASCII, ripetuta e già salvata. RAC ha rilevato le violazioni attese per il voto 0 e la password `null`.
 
 Nei Services, 7 test coprono modifiche, aggiunte e ricerche di prodotto, inclusi prodotto o categoria assenti. Il test H2 controlla il salvataggio della nuova immagine. I 3 test di registrazione usano un DAO simulato: con ID `42` il metodo restituisce l’ID, con ID `0` RAC rileva la violazione della postcondizione e l’errore del DAO viene propagato.
 
@@ -55,4 +55,6 @@ In `aggiungiProdotto()`, `signals` specifica il messaggio «Categoria non esiste
 
 ## 5. Esito della verifica
 
-ESC ha dimostrato i vincoli del Model su quantità, importi e voti. RAC conferma i contratti nei casi eseguiti. Le prove ESC sull’hash e sui Services restano aperte. In una verifica separata, la suite Java ha superato tutti i **355 test**.
+ESC ha dimostrato i vincoli del Model su quantità, importi e voti. RAC conferma i contratti nei casi eseguiti. Le prove ESC sull’hash e sui Services restano aperte. In una verifica separata, la suite Java ha superato tutti i **387 test**.
+
+Dopo il passaggio da SHA-1 a PBKDF2 (Lab 7), ESC e RAC sono stati rieseguiti e i risultati aggiornati.
