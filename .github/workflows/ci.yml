@@ -153,12 +153,22 @@ jobs:
           java-version: '21'
           cache: maven
 
+      # Report JaCoCo prodotto da build-and-test: senza, SonarQube considera non coperto
+      # tutto il codice nuovo e il quality gate fallisce. I test non vengono rieseguiti.
+      - name: Download quality reports
+        uses: actions/download-artifact@v8
+        with:
+          name: quality-reports
+          path: target
+
       # "test-compile" compila codice e test senza eseguirli: l'analisi di Java ha bisogno
       # delle classi compilate. Il token è visibile solo a questo step.
       - name: SonarQube Cloud analysis
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: ./mvnw -B test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
+        run: >-
+          ./mvnw -B test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
+          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
 
   # Analisi statica con CodeQL (Java e JavaScript), definita in codeql-analysis.yml.
   # Parte solo dopo build e test, su pull request, push su master e avvio manuale:
