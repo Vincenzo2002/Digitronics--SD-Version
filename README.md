@@ -224,6 +224,10 @@ After `build-and-test`, the CI runs CodeQL ([`.github/workflows/codeql-analysis.
 
 The security configuration, policy and metrics are described in [`report/07_security.md`](report/07_security.md).
 
+The CI also runs three checks from other vendors, each in its own job after `build-and-test`: GitGuardian (`ggshield`) scans the commits of every push and pull request for secrets, Snyk tests the Maven dependencies and fails on high or critical vulnerabilities, and SonarQube Cloud analyses the code for security issues. They need the `GITGUARDIAN_API_KEY`, `SNYK_TOKEN` and `SONAR_TOKEN` repository secrets, and the Docker image is published only if all of them pass.
+
+The integration, the findings and how they were handled are described in [`report/08_Security_and_Quality.md`](report/08_Security_and_Quality.md).
+
 ---
 
 ## Project documentation
