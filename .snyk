@@ -1,0 +1,10 @@
+# File di policy di Snyk: indica cosa escludere dall'analisi del codice.
+version: v1.25.0
+
+# docs/ contiene il Javadoc generato dallo strumento javadoc (pagine HTML e
+# JavaScript di ricerca): non è codice dell'applicazione e viene sovrascritto
+# a ogni generazione, quindi non si analizza. È la stessa esclusione applicata
+# a CodeQL in .github/codeql/codeql-config.yml.
+exclude:
+  global:
+    - docs/**
