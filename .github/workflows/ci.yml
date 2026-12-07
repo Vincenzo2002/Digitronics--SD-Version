@@ -95,7 +95,7 @@ jobs:
 
       # Le variabili GITHUB_* indicano a ggshield quali commit analizzare.
       - name: GitGuardian secret scan
-        uses: GitGuardian/ggshield/actions/secret@v1.57.0
+        uses: GitGuardian/ggshield/actions/secret@aa9a0c3487fd1dc4f883543bddc4da1bc064ac2b # v1.57.0
         env:
           GITHUB_PUSH_BEFORE_SHA: ${{ github.event.before }}
           GITHUB_PUSH_BASE_SHA: ${{ github.event.base }}
@@ -120,7 +120,7 @@ jobs:
           persist-credentials: false
 
       - name: Snyk vulnerability scan
-        uses: snyk/actions/maven-3-jdk-21@v1
+        uses: snyk/actions/maven-3-jdk-21@9adf32b1121593767fc3c057af55b55db032dc04 # v1.0.0
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
@@ -223,7 +223,7 @@ jobs:
 
       # Un problema del servizio compare in questo job, separato dai controlli per Docker.
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: target/site/jacoco/jacoco.xml
