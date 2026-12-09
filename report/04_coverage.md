@@ -2,7 +2,7 @@
 
 ## 1. Configurazione
 
-La coverage è misurata con il plugin **JaCoCo 0.8.15**, configurato nel [`pom.xml`](../pom.xml) con tre esecuzioni:
+La coverage è misurata con il plugin **JaCoCo 0.8.16**, configurato nel [`pom.xml`](../pom.xml) con tre esecuzioni:
 
 | Esecuzione | Fase | Cosa fa |
 |---|---|---|
@@ -31,15 +31,15 @@ Con il quality gate attivo, la prima esecuzione falliva su 4 pacchetti:
 | `model.dao` | 43% | 29% | 8/8 |
 | `gestioneOrdine.service.IndirizzoAdapter` | 63% | 83% | 1/1 |
 
-Dopo i nuovi test (355 in totale, tutti verdi) tutti i pacchetti rispettano le soglie:
+Dopo i nuovi test tutti i pacchetti rispettano le soglie. Risultati nella versione finale del progetto (388 test, tutti verdi):
 
 | Metrica | Coperto | Percentuale |
 |---|---|---|
-| **Righe** | 1.656 / 1.702 | **97,3%** |
-| **Rami** | 405 / 445 | **91,0%** |
-| Istruzioni | 6.067 / 6.194 | 97,9% |
-| Metodi | 285 / 299 | 95,3% |
-| Classi | 46 / 46 | 100% |
+| **Righe** | 1.688 / 1.734 | **97,3%** |
+| **Rami** | 424 / 467 | **90,8%** |
+| Istruzioni | 6.205 / 6.332 | 98,0% |
+| Metodi | 295 / 309 | 95,5% |
+| Classi | 47 / 47 | 100% |
 
 **Classi con la coverage più bassa (righe):** `RimuoviProdottoCarrelloServlet` 81,8%, `ShowItemOrderServlet` 82,1%, `ConPool` 86,1%, `StoricoOrdiniServlet` 90,0%. Per i rami il pacchetto più basso è `model.bean` (75,0%, esattamente la soglia), seguito da `gestioneRecensione.controller` (83,3%) e `gestioneOrdine.controller` (86,2%).
 
@@ -59,7 +59,7 @@ Per renderli possibili sono stati separati in metodi sostituibili nei test la le
 ## 3. Piano di miglioramento
 
 1. **`doPost` delle servlet:** un test per servlet che verifichi la delega a `doGet`. Sono pochi test e chiudono quasi tutti i metodi scoperti.
-2. **Rami di `gestioneOrdine.controller`:** coprire il carrello assente in sessione. La condizione `carrelloSession.isEmpty() || carrelloSession == null` controlla `null` dopo averlo già usato: con il carrello assente produce una `NullPointerException`. Va prima corretta (invertendo i due controlli) e poi testata.
+2. **Rami di `gestioneOrdine.controller`:** in `GestioneOrdineServlet` coprire il checkout con il carrello assente in sessione (`carrelloSession == null`) e i controlli sui singoli campi nulli del modulo, oggi provati solo in parte.
 3. **`ShowItemOrderServlet`:** aggiungere i due percorsi di errore non coperti, cioè id dell'ordine non numerico e ordine senza elementi.
 4. **`ConPool`:** la creazione del pool MySQL vero resta scoperta perché richiede un database. Si può coprire con un test di integrazione su un MySQL in container (Testcontainers), eseguito solo in CI.
 5. **`model.bean`:** i rami del pacchetto sono esattamente al 75% per `Ordine.equals`. `OrdineTest` passa `null` e una stringa come primo argomento di `assertNotEquals`, quindi viene chiamato l'`equals` dell'altro oggetto e non quello di `Ordine`. Basta chiamare `ordine.equals(null)` e `ordine.equals("1")` direttamente.

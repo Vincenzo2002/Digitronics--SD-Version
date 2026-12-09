@@ -18,18 +18,18 @@ Comando: `./mvnw test-compile org.pitest:pitest-maven:mutationCoverage`. Il `tes
 
 ## 2. Analisi
 
-| Metrica | Prima esecuzione | Dopo i nuovi test |
+| Metrica | Prima esecuzione | Versione finale |
 |---|---|---|
-| Mutanti generati | 230 | 230 |
-| Uccisi | 217 | 227 |
+| Mutanti generati | 230 | 235 |
+| Uccisi | 217 | 232 |
 | Timeout (contati come rilevati) | 1 | 1 |
 | Sopravvissuti | 11 | **2** |
 | Senza coverage | 1 | 0 |
-| **Mutation score** | **95%** (218/230) | **99%** (228/230) |
+| **Mutation score** | **95%** (218/230) | **99%** (233/235) |
 | Test strength | 95% | 99% |
-| Line coverage delle classi mutate | 97% | 97% (1.442/1.483) |
+| Line coverage delle classi mutate | 97% | 97% (1.481/1.526) |
 
-Mutanti rilevati per operatore: `NEGATE_CONDITIONALS` 200 su 200 (1 in timeout), `MATH` 11 su 11, `CONDITIONALS_BOUNDARY` 17 su 19. `INVERT_NEGS` non ha generato mutanti.
+Mutanti rilevati per operatore: `NEGATE_CONDITIONALS` 205 su 205 (1 in timeout), `MATH` 11 su 11, `CONDITIONALS_BOUNDARY` 17 su 19. `INVERT_NEGS` non ha generato mutanti.
 
 **Schemi ricorrenti nei 12 mutanti non rilevati alla prima esecuzione:**
 - **Confini non provati (9 su 11):** `>` diventava `>=` senza che nessun test se ne accorgesse, perché mancavano i valori esattamente al limite. Riguardava la quantità pari alla scorta nel checkout, la lunghezza di 255 caratteri di nome, categoria e titolo della recensione, e il punteggio minimo 1. Due di questi, sui limiti della scorta nel carrello, sono equivalenti (vedi sotto).
@@ -37,9 +37,9 @@ Mutanti rilevati per operatore: `NEGATE_CONDITIONALS` 200 su 200 (1 in timeout),
 - **Effetti non verificati (1):** la scorta dopo l'ordine (`scorta - quantità`) non era controllata, quindi `scorta + quantità` sopravviveva.
 - **Codice non coperto (1):** la registrazione con un utente già autenticato. Il test ha rivelato un difetto: dopo l'inoltro alla pagina, il metodo continuava e registrava di nuovo l'utente. È stato corretto con un `return`.
 
-**Aree con mutation score più basso:** solo `gestioneCarrello.controller` (32/34, 94%). I 2 sopravvissuti sono **mutanti equivalenti**, in `AggiornaQuantitàCarrelloServlet` (riga 94) e `MostraCarrelloServlet` (riga 79). Il codice è `if (quantità > scorta) quantità = scorta;`: con `>=`, quando la quantità è uguale alla scorta, viene assegnato lo stesso valore. Il comportamento non cambia, quindi nessun test può distinguerli. Tutti gli altri pacchetti sono al 100%.
+**Aree con mutation score più basso:** solo `gestioneCarrello.controller` (33/35, 94%). I 2 sopravvissuti sono **mutanti equivalenti**, in `AggiornaQuantitàCarrelloServlet` (riga 96) e `MostraCarrelloServlet` (riga 79). Il codice è `if (quantità > scorta) quantità = scorta;`: con `>=`, quando la quantità è uguale alla scorta, viene assegnato lo stesso valore. Il comportamento non cambia, quindi nessun test può distinguerli. Tutti gli altri pacchetti sono al 100%.
 
-L'unico timeout è in `AggiungiProdottoServlet` (riga 131): invertendo la condizione del ciclo che rinomina il file caricato, il ciclo diventa infinito. PITest lo conta correttamente come rilevato.
+L'unico timeout è in `AggiungiProdottoServlet` (riga 132): invertendo la condizione del ciclo che rinomina il file caricato, il ciclo diventa infinito. PITest lo conta correttamente come rilevato.
 
 ## 3. Piano di miglioramento
 
