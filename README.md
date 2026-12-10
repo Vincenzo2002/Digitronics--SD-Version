@@ -143,6 +143,8 @@ The required tokens are GitHub repository secrets. Details are in the reports be
 
 ## 📑 Software Dependability reports
 
+All the lab reports are in the [`report/`](report/) folder.
+
 | Lab | Topic | Tools | Report |
 |---|---|---|---|
 | 1 | CI/CD | GitHub Actions | [01_CICD.md](report/01_CICD.md) |
