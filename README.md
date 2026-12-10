@@ -10,7 +10,25 @@ An e-commerce web application for consumer electronics, written in **Java 21** w
 
 We developed Digitronics as a team project for the Software Engineering course at the **University of Salerno**, with a focus on the design, implementation and testing of a complete web application using a layered architecture.
 
-In this repository we extend our project for the **Software Dependability (SD)** course. Each lab adds a practice that makes the application more dependable: a CI/CD pipeline, containers, automated tests, coverage and mutation testing, formal verification with JML, microbenchmarks, and security analysis. Each lab is documented in a report; see [Software Dependability reports](#software-dependability-reports).
+In this repository we extend our project for the **Software Dependability (SD)** course. Each lab adds a practice that makes the application more dependable: a CI/CD pipeline, containers, automated tests, coverage and mutation testing, formal verification with JML, microbenchmarks, and security analysis. Each lab is documented in a report, listed below.
+
+<a id="software-dependability-reports"></a>
+
+## 📑 Software Dependability reports
+
+All the lab reports are in the [`report/`](report/) folder.
+
+| Lab | Topic | Tools | Report |
+|---|---|---|---|
+| 1 | CI/CD | GitHub Actions | [01_CICD.md](report/01_CICD.md) |
+| 2a | Containerization | Docker, Docker Compose, DockerHub | [02_Docker.md](report/02_Docker.md) |
+| 3 | Unit and integration testing | JUnit, Mockito, H2 | [03_testing.md](report/03_testing.md) |
+| 4 | Code coverage | JaCoCo, Codecov | [04_coverage.md](report/04_coverage.md) |
+| 4 | Mutation testing | PITest | [04_mutation.md](report/04_mutation.md) |
+| 5 | Formal verification | JML, OpenJML (ESC and RAC) | [05_verification.md](report/05_verification.md) |
+| 6 | Microbenchmarking | JMH, JU2JMH, AMBER | [06_benchmarking.md](report/06_benchmarking.md) |
+| 7 | Code security on GitHub | CodeQL, secret scanning, Dependabot | [07_security.md](report/07_security.md) |
+| 8 | Secret scanning and vulnerability management | GitGuardian, Snyk, SonarQube Cloud | [08_Security_and_Quality.md](report/08_Security_and_Quality.md) |
 
 ## ✨ Features
 
@@ -137,29 +155,12 @@ java -jar target/benchmarks.jar -w 100ms -r 100ms
 * run the security checks: CodeQL, the Dependabot alerts gate, GitGuardian, Snyk and SonarQube Cloud;
 * validate the Docker build on pull requests and, on `master`, publish the image to [DockerHub](https://hub.docker.com/r/vincenzo200230/digitronics) only if all the checks pass.
 
-The required tokens are GitHub repository secrets. Details are in the reports below.
-
-<a id="software-dependability-reports"></a>
-
-## 📑 Software Dependability reports
-
-All the lab reports are in the [`report/`](report/) folder.
-
-| Lab | Topic | Tools | Report |
-|---|---|---|---|
-| 1 | CI/CD | GitHub Actions | [01_CICD.md](report/01_CICD.md) |
-| 2a | Containerization | Docker, Docker Compose, DockerHub | [02_Docker.md](report/02_Docker.md) |
-| 3 | Unit and integration testing | JUnit, Mockito, H2 | [03_testing.md](report/03_testing.md) |
-| 4 | Code coverage | JaCoCo, Codecov | [04_coverage.md](report/04_coverage.md) |
-| 4 | Mutation testing | PITest | [04_mutation.md](report/04_mutation.md) |
-| 5 | Formal verification | JML, OpenJML (ESC and RAC) | [05_verification.md](report/05_verification.md) |
-| 6 | Microbenchmarking | JMH, JU2JMH, AMBER | [06_benchmarking.md](report/06_benchmarking.md) |
-| 7 | Code security on GitHub | CodeQL, secret scanning, Dependabot | [07_security.md](report/07_security.md) |
-| 8 | Secret scanning and vulnerability management | GitGuardian, Snyk, SonarQube Cloud | [08_Security_and_Quality.md](report/08_Security_and_Quality.md) |
+The required tokens are GitHub repository secrets. Details are in the [Software Dependability reports](#software-dependability-reports).
 
 ## 📚 Project documentation
 
 * [`projectDocs/`](projectDocs/): Software Engineering documentation (RAD, SDD, ODD, traceability matrix, testing material)
+* [`report/`](report/): Software Dependability lab reports (see the [table](#software-dependability-reports))
 * [`docs/`](docs/): generated Javadoc
 
 > All users and other data in the SQL seed files are dummy data created for testing purposes only.
