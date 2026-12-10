@@ -6,7 +6,7 @@ Il workflow [`codeql-analysis.yml`](../.github/workflows/codeql-analysis.yml) an
 
 ## 2. Secret scanning
 
-Sono attivi il secret scanning e la **push protection**, che blocca i push contenenti segreti. Non sono stati definiti custom pattern perché Digitronics non usa segreti con un formato proprio da riconoscere: la password del database non è nel codice, ma arriva dai Docker secrets e il file `secrets/db_password.txt` è escluso da Git; i token DockerHub e Codecov sono GitHub secrets.
+Sono attivi il secret scanning e la **push protection**, che blocca i push contenenti segreti. Non sono stati definiti custom pattern perché Digitronics non usa segreti con un formato proprio da riconoscere: la password del database non è nel codice, ma arriva dai Docker secrets e il file `secrets/db_password.txt` è escluso da Git; i token di DockerHub, Codecov e degli strumenti descritti in [`08_Security_and_Quality.md`](08_Security_and_Quality.md) sono GitHub secrets.
 
 ## 3. Dependabot
 

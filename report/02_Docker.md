@@ -24,7 +24,7 @@ La [prima pubblicazione su DockerHub](https://github.com/Vincenzo2002/Digitronic
 
 La pipeline definita in [ci.yml](../.github/workflows/ci.yml) e [docker-build.yml](../.github/workflows/docker-build.yml) adotta le seguenti scelte di configurazione:
 
-1. **Attivazione.** `needs: build-and-test` consente la build Docker soltanto dopo il successo dei controlli Java. Il workflow riutilizzabile usa lo stesso commit della CI. Le PR eseguono una verifica senza pubblicazione. L'immagine viene caricata su DockerHub solo dopo un push su `master`, incluso il merge di una PR, oppure un avvio manuale della CI su `master`.
+1. **Attivazione.** `needs: build-and-test` consente la build Docker soltanto dopo il successo dei controlli Java. Il workflow riutilizzabile usa lo stesso commit della CI. Le PR eseguono una verifica senza pubblicazione. L'immagine viene caricata su DockerHub solo se passano anche i controlli di sicurezza descritti nei report [07](07_security.md) e [08](08_Security_and_Quality.md), dopo un push su `master`, incluso il merge di una PR, oppure un avvio manuale della CI su `master`.
 2. **Secrets e permessi.** Il login usa i GitHub Secrets DockerHub, passati solo alla pubblicazione. Le PR non ricevono queste credenziali. `GITHUB_TOKEN` ha `contents: read`; le action del workflow Docker sono fissate a SHA.
 3. **Piattaforme.** Le PR verificano AMD64; la pubblicazione produce immagini AMD64 e ARM64 tramite Buildx e QEMU, per supportare entrambe le architetture.
 4. **Cache.** La CI conserva le dipendenze Maven con `setup-java`. BuildKit usa la cache GitHub Actions e `mode=max` per riutilizzare anche gli stadi intermedi del Dockerfile.
