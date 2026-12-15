@@ -22,7 +22,7 @@
 | `MergeCarrelloTest` | `stessoProdotto_quantitaSommate`, `carrelliGrandi_metaInComune` |
 | `OpenStreetMapVerificaIndirizzoApiAdapterImplTest` | `contieneIndirizzo_corrispondenzaEsatta_true`, `…_secondoRisultatoCorrisponde_true`, `…_nessunRisultato_false` |
 
-I benchmark sono nel package della classe misurata perché i metodi, estratti dalle servlet senza cambi di comportamento, sono package-private. JU2JMH (modalità inlining) converte solo test `public`: lo sono i nuovi unit test dei metodi estratti.
+I benchmark sono nel package della classe misurata perché i metodi, estratti senza cambi di comportamento, sono package-private. JU2JMH (modalità inlining) converte solo test `public`: lo sono i nuovi unit test dei metodi estratti.
 
 ## 2. Perché questi metodi
 
@@ -33,14 +33,14 @@ Un metodo è misurato solo se è **isolato** (niente rete, database, neanche H2,
 - `datiRegistrazioneValidi`: a ogni registrazione;
 - `mergeCarrello`: a ogni login, per verificarne la scalabilità.
 
-Esclusi: DAO su H2 (misurano pool, driver e H2, non MySQL), hash della password e operazioni sul carrello (costo trascurabile), servlet e chiamata a Nominatim (non isolati). L'accesso ai dati richiede un test di carico sull'intero sistema.
+Esclusi: DAO su H2 (misurano pool, driver e H2, non MySQL), operazioni sul carrello (costo trascurabile), hash della password (PBKDF2, lento per scelta: ridurne il costo indebolirebbe la protezione), servlet e chiamata a Nominatim (non isolati). L'accesso ai dati richiede un test di carico sull'intero sistema.
 
 ## 3. Configurazione di warmup e misura
 
 - `@Fork(2)`, **`@Warmup(10 × 1 s)`**, `@Measurement(10 × 1 s)`, `Mode.AverageTime`; input in `@Setup(Level.Trial)`, risultati restituiti perché il JIT non elimini il calcolo.
-- Tutto è nel profilo `benchmarks` del [`pom.xml`](../pom.xml): build normale, CI e Docker non cambiano. Esecuzione in locale: in CI, facoltativa, le misure sarebbero rumorose.
+- Tutto è nel profilo `benchmarks` del [`pom.xml`](../pom.xml): build normale, CI e Docker non cambiano. Si esegue in locale: in CI le misure sarebbero rumorose.
 
-**Warmup ricavato da AMBER.** `@DynamicHalt(model = "oscnn")` è su tutti i benchmark, con iterazioni da 100 ms (`-w 100ms -r 100ms`); `-hmodel ""` lo disattiva. Il processor deve usare il `jmh-core` di AMBER, altrimenti il runner non legge i benchmark. AMBER ha giudicato stabile il warmup entro 10,7 s in 59 fork su 60 (uno a 12,2 s, stabile dalla terza iterazione); non può fermarsi prima di 10 s (finestra di 100 iterazioni), ma la curva è stabile entro 0,7 s. Il warmup fisso è stato portato da 5 a 10 s; con AMBER gli score differiscono in mediana dell'1,9%.
+**Warmup ricavato da AMBER.** `@DynamicHalt(model = "oscnn")` è su tutti i benchmark, con iterazioni da 100 ms (`-w 100ms -r 100ms`); `-hmodel ""` lo disattiva. Il processor deve usare il `jmh-core` di AMBER, altrimenti il runner non legge i benchmark. AMBER ha giudicato stabile il warmup entro 10,7 s in 59 fork su 60 (uno a 12,2 s); non può fermarsi prima di 10 s (finestra di 100 iterazioni), ma la curva è stabile entro 0,7 s. Il warmup fisso è stato portato da 5 a 10 s; con AMBER gli score differiscono in mediana dell'1,9%.
 
 ## 4. Risultati e analisi
 
@@ -60,7 +60,7 @@ Baseline in [`benchmarks/`](../benchmarks/):
 
 ## 5. Miglioramenti
 
-`risultatiInJson` usa ora il `JsonGenerator` di Jackson in streaming al posto di json-simple, senza una mappa per prodotto. Il JSON è equivalente e i test passano. Gli altri metodi non sono stati ottimizzati: il loro costo è trascurabile.
+`risultatiInJson` usa ora il `JsonGenerator` di Jackson in streaming al posto di json-simple, senza una mappa per prodotto. Il JSON è equivalente e i test passano. Gli altri metodi, dal costo trascurabile, restano invariati.
 
 | Risultati | Prima | Dopo | Variazione |
 |---|---|---|---|
@@ -68,4 +68,4 @@ Baseline in [`benchmarks/`](../benchmarks/):
 | 100 | 122,3 µs | 25,0 µs | −80% |
 | 1000 | 1190,8 µs | 236,2 µs | −80% |
 
-Il benchmark generato conferma il risparmio (−109 µs con 100 prodotti). Sul codice non modificato le misure variano di pochi punti: gli intervalli di JMH descrivono una sola esecuzione, quindi è significativa solo una variazione chiaramente maggiore, ad esempio oltre il 10%.
+Il benchmark generato conferma il risparmio (−109 µs con 100 prodotti). Sul codice non modificato le misure variano di pochi punti: gli intervalli di JMH descrivono una sola esecuzione, quindi conta solo una variazione oltre il 10% circa.
