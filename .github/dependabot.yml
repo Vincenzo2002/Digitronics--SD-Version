@@ -15,6 +15,13 @@ updates:
     commit-message:
       prefix: "deps"
       include: "scope"
+    # Il container usa Tomcat 10.1 (Servlet 6.0): Tomcat 11 e la Servlet API 6.1
+    # richiedono una migrazione a Jakarta EE 11. Restano le patch di 10.1.x e 6.0.x.
+    ignore:
+      - dependency-name: "org.apache.tomcat:*"
+        versions: [">= 11"]
+      - dependency-name: "jakarta.servlet:jakarta.servlet-api"
+        versions: [">= 6.1"]
 
   # Action usate dai workflow in .github/workflows.
   - package-ecosystem: "github-actions"
