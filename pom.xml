@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <junit.version>6.1.3</junit.version>
-        <mockito.version>5.24.0</mockito.version>
+        <mockito.version>5.25.0</mockito.version>
         <tomcat.version>10.1.63</tomcat.version>
         <!-- SonarQube Cloud: organizzazione e progetto a cui la CI invia l'analisi.
              Il token non sta qui: arriva dal secret SONAR_TOKEN. -->
