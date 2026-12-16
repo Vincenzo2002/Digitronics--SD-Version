@@ -59,7 +59,7 @@ The system is divided into subsystems, each in its own Java package: `registrazi
 | Frontend | JSP / JSTL, HTML, CSS, JavaScript |
 | Database | MySQL 8 (H2 for integration tests) |
 | Build | Maven (Maven Wrapper included) |
-| Testing | JUnit Jupiter 6.1.3, Mockito 5.24.0, H2 |
+| Testing | JUnit Jupiter 6.1.3, Mockito 5.25.0, H2 |
 | Runtime | Apache Tomcat 10.1, Docker, Docker Compose |
 | CI | GitHub Actions |
 
@@ -121,7 +121,7 @@ Reports are written to `target/surefire-reports/`, `target/site/jacoco/` and `ta
 
 ### Testing approach
 
-* **Unit tests** (JUnit 6.1.3, Mockito 5.24.0): services, servlets, the OpenStreetMap response parsing and password hashing with PBKDF2. DAOs, the Servlet API and the OpenStreetMap address API are replaced by mocks.
+* **Unit tests** (JUnit 6.1.3, Mockito 5.25.0): services, servlets, the OpenStreetMap response parsing and password hashing with PBKDF2. DAOs, the Servlet API and the OpenStreetMap address API are replaced by mocks.
 * **Integration tests** (JUnit 6.1.3, in-memory H2 in MySQL mode): services and controllers of the order, product and review modules. The address API is mocked here too, so no test needs network access.
 * **System tests** (Selenium IDE): the test cases in [`projectDocs/testing/`](projectDocs/testing/).
 

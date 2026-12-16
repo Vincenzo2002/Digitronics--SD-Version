@@ -4,7 +4,7 @@
 
 Il laboratorio ha esteso la suite automatica di Digitronics per individuare regressioni nei percorsi critici. Il [Test Plan](../projectDocs/testing/documenti/TP_Digitronics_2024-25.pdf) prevedeva test di unità e integrazione per checkout, modifica prodotto e aggiunta recensione. Le 12 classi esistenti sono state aggiornate e ne sono state aggiunte 18 per verificare autenticazione, registrazione, carrello, catalogo, gestione dei prodotti e accesso agli ordini.
 
-La suite usa JUnit Jupiter 6.1.3 e Mockito 5.24.0. I test ancora su JUnit 4 sono stati migrati a Jupiter e il motore Vintage è stato rimosso dal [pom.xml](../pom.xml). Maven Surefire, già usato dal progetto, è stato aggiornato alla versione 3.5.4. Mockito viene caricato all'avvio della JVM dei test con `-javaagent` per evitare l'avviso di aggancio dinamico su Java 21. Al termine del laboratorio la suite contava 238 test; nella versione finale del progetto, `./mvnw -B clean verify` su Java 21 supera tutti i **388 test** e produce il WAR.
+La suite usa JUnit Jupiter 6.1.3 e Mockito 5.25.0. I test ancora su JUnit 4 sono stati migrati a Jupiter e il motore Vintage è stato rimosso dal [pom.xml](../pom.xml). Maven Surefire, già usato dal progetto, è stato aggiornato alla versione 3.5.4. Mockito viene caricato all'avvio della JVM dei test con `-javaagent` per evitare l'avviso di aggancio dinamico su Java 21. Al termine del laboratorio la suite contava 238 test; nella versione finale del progetto, `./mvnw -B clean verify` su Java 21 supera tutti i **388 test** e produce il WAR.
 
 ## Strategia di testing
 
