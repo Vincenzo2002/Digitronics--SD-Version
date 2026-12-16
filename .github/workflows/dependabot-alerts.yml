@@ -1,0 +1,34 @@
+name: Dependabot Alert Check
+
+# Quality gate sulle dipendenze: fallisce se ci sono alert Dependabot aperti
+# di gravità high o critical. Si avvia a mano dalla tab Actions oppure da
+# ci.yml, che lo richiama su master prima di pubblicare l'immagine Docker.
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  dependabot-alerts:
+    name: Check Dependabot Alerts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Unico permesso necessario: lettura degli alert Dependabot.
+    permissions:
+      vulnerability-alerts: read
+
+    steps:
+      - name: Check open Dependabot alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        # Senza state=open l'API restituirebbe anche gli alert già risolti.
+        run: |
+          ALERTS=$(gh api "repos/$REPO/dependabot/alerts?state=open&severity=high,critical" --jq 'length')
+          if [ "$ALERTS" -gt 0 ]; then
+            echo "::error::$ALERTS alert Dependabot high o critical aperti (vedi la tab Security)."
+            exit 1
+          fi
+          echo "Nessun alert Dependabot high o critical aperto."

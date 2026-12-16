@@ -152,7 +152,7 @@ java -jar target/benchmarks.jar -w 100ms -r 100ms
 [`ci.yml`](.github/workflows/ci.yml) runs on every push, on pull requests to `master` and manually. After build, tests and PITest, separate jobs:
 
 * publish the coverage to [Codecov](https://app.codecov.io/github/vincenzo2002/digitronics--sd-version);
-* run the security checks: CodeQL, the Dependabot alerts gate, GitGuardian, Snyk and SonarQube Cloud;
+* run the security checks: CodeQL, the Dependabot alerts gate ([`dependabot-alerts.yml`](.github/workflows/dependabot-alerts.yml), which can also be run manually), GitGuardian, Snyk and SonarQube Cloud;
 * validate the Docker build on pull requests and, on `master`, publish the image to [DockerHub](https://hub.docker.com/r/vincenzo200230/digitronics) only if all the checks pass.
 
 The required tokens are GitHub repository secrets. Details are in the [Software Dependability reports](#software-dependability-reports).
