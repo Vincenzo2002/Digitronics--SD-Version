@@ -2,7 +2,7 @@
 
 ## 1. Configurazione
 
-Il mutation testing usa **PITest 1.31.0** con `pitest-junit5-plugin` 1.2.3, che esegue i test JUnit 6. Il plugin è configurato nel [`pom.xml`](../pom.xml):
+Il mutation testing usa **PITest 1.31.1** con `pitest-junit5-plugin` 1.2.3, che esegue i test JUnit 6. Il plugin è configurato nel [`pom.xml`](../pom.xml):
 
 | Parametro | Valore | Significato |
 |---|---|---|
